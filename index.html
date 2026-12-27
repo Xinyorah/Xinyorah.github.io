@@ -1029,6 +1029,8 @@ document.addEventListener('keydown', e => {
 
 /* ---------- 100 分模拟测试卷 ---------- */
 const EXAM_STORE = 'zgjds_exam_v1';
+const EX_DRAFT = 'zgjds_exam_draft_v1';
+const EX_CFG_STORE = 'zgjds_exam_cfg_v1';
 const EX_PRESETS = {
   standard: { c:[25,10,10], p:[2,3,2] },
   balanced: { c:[20,10,15], p:[2,3,2] },
@@ -1043,6 +1045,45 @@ const ex = {
   startedAt: 0, finishedAt: 0, timer: null,
   score: 0, correct: 0, onlyWrong: false, fromHistory: false
 };
+function exSaveCfg(){
+  try { localStorage.setItem(EX_CFG_STORE, JSON.stringify(ex.cfg)); } catch(e) {}
+}
+function exSaveDraft(){
+  try {
+    localStorage.setItem(EX_DRAFT, JSON.stringify({
+      stage: ex.stage, cfg: ex.cfg, qs: ex.qs, answers: ex.answers, marked: ex.marked,
+      earned: ex.earned, startedAt: ex.startedAt, finishedAt: ex.finishedAt,
+      score: ex.score, correct: ex.correct, onlyWrong: ex.onlyWrong, fromHistory: ex.fromHistory
+    }));
+  } catch(e) {}
+}
+function exClearDraft(){ try { localStorage.removeItem(EX_DRAFT); } catch(e) {} }
+function exLoadPersisted(){
+  try {
+    const cfg = JSON.parse(localStorage.getItem(EX_CFG_STORE) || 'null');
+    if(cfg && typeof cfg === 'object') Object.assign(ex.cfg, cfg);
+    if(!Array.isArray(ex.cfg.c) || ex.cfg.c.length !== 3) ex.cfg.c = EX_PRESETS.standard.c.slice();
+    if(!Array.isArray(ex.cfg.p) || ex.cfg.p.length !== 3) ex.cfg.p = EX_PRESETS.standard.p.slice();
+  } catch(e) {}
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(EX_DRAFT) || 'null'); } catch(e) {}
+  if(!d || (d.stage !== 'taking' && d.stage !== 'result') || !Array.isArray(d.qs) || !d.qs.length) return false;
+  if(!d.qs.every(x => x && BY_ID[x.id])) return false;
+  ex.qs = d.qs;
+  ex.answers = d.answers || {};
+  ex.marked = d.marked || {};
+  ex.earned = d.earned || {};
+  ex.score = Number(d.score) || 0;
+  ex.correct = Number(d.correct) || 0;
+  ex.startedAt = Number(d.startedAt) || Date.now();
+  ex.finishedAt = Number(d.finishedAt) || 0;
+  ex.onlyWrong = !!d.onlyWrong;
+  ex.fromHistory = !!d.fromHistory;
+  ex.stage = d.stage;
+  if(d.cfg && typeof d.cfg === 'object') Object.assign(ex.cfg, d.cfg);
+  return true;
+}
+const hasExamDraft = exLoadPersisted();
 function exPool(){
   const s = ex.cfg.source;
   if(s === 'paper') return PAPERS[ex.cfg.paper-1].ids.map(id => BY_ID[id]).filter(Boolean);
@@ -1123,6 +1164,7 @@ function exGenerate(){
   ex.qs = qs; ex.answers = {}; ex.marked = {}; ex.earned = {};
   ex.score = 0; ex.correct = 0; ex.onlyWrong = false; ex.fromHistory = false;
   ex.startedAt = Date.now(); ex.finishedAt = 0; ex.stage = 'taking';
+  exSaveDraft(); exSaveCfg();
   exClearTimer(); ex.timer = setInterval(exTick, 1000);
   render();
   window.scrollTo({top:0,behavior:'smooth'});
@@ -1185,6 +1227,7 @@ function renderExamHistory(){
   box.querySelectorAll('.ex-h').forEach(el => el.onclick = () => exViewHistory(Number(el.dataset.i)));
 }
 function renderExamSetup(){
+  exSaveCfg();
   document.getElementById('exSource').value = ex.cfg.source;
   document.getElementById('exPaperWrap').style.display = ex.cfg.source === 'paper' ? '' : 'none';
   const ps = document.getElementById('exPaper');
@@ -1277,7 +1320,7 @@ function renderExamTaking(){
   document.getElementById('examPaper').innerHTML = `
     <div class="ex-paper-head">
       <div><div class="ph-title">中国近现代史纲要 · 模拟测试卷</div>
-        <div class="ph-meta">共 ${n} 题 · 满分 100 分 · 题源：${exSourceName(ex.cfg.source, ex.cfg.paper)}${ex.cfg.limit?' · 限时 '+ex.cfg.limit+' 分钟':''} · 已答 <b id="exAnswered">${answered}</b>/${n}</div>
+        <div class="ph-meta">共 ${n} 题 · 满分 100 分 · 题源：${exSourceName(ex.cfg.source, ex.cfg.paper)}${ex.cfg.limit?' · 限时 '+ex.cfg.limit+' 分钟':''} · 已答 <b id="exAnswered">${answered}</b>/${n} · 作答自动保存</div>
       </div>
       <div class="ph-acts">
         <span class="ex-timer" id="exTimer">用时 00:00</span>
@@ -1293,7 +1336,7 @@ function renderExamTaking(){
   exTick();
   document.getElementById('btnExBackSetup').onclick = () => {
     if(answered > 0 && !confirm('放弃当前作答并返回组卷设置？')) return;
-    exClearTimer(); ex.stage = 'setup'; render();
+    exClearDraft(); exClearTimer(); ex.stage = 'setup'; render();
   };
   document.getElementById('btnExPrintBlank').onclick = () => { document.body.classList.remove('print-ans'); window.print(); };
   document.getElementById('btnExExportBlank').onclick = () => exExport(false);
@@ -1312,6 +1355,7 @@ function exUpdateQuestion(id){
 }
 function exToggleMark(id){
   ex.marked[id] = !ex.marked[id];
+  exSaveDraft();
   const card = document.querySelector('#examPaper .ex-q[data-id="'+id+'"]');
   if(card){
     card.classList.toggle('marked', !!ex.marked[id]);
@@ -1340,6 +1384,7 @@ document.getElementById('examPaper').addEventListener('click', e => {
       if(i >= 0) sel.splice(i,1); else sel.push(k);
     } else sel = [k];
     ex.answers[id] = sel;
+    exSaveDraft();
     exUpdateQuestion(id);
   }
 });
@@ -1394,6 +1439,7 @@ function exSubmit(auto){
   if(ex.cfg.sync) sync = exSyncWrongBook();
   exSaveHistory();
   ex.stage = 'result'; ex.fromHistory = false; ex.onlyWrong = false;
+  exSaveDraft();
   render();
   window.scrollTo({top:0,behavior:'smooth'});
   showToast(`交卷完成：${ex.score} 分${ex.cfg.sync && (sync.added||sync.removed) ? ` · 错题本新增 ${sync.added} 题，移出 ${sync.removed} 题` : ''}`);
@@ -1407,6 +1453,7 @@ function exViewHistory(i){
   ex.qs.forEach(x => { ex.earned[x.id] = sameAns(ex.answers[x.id]||[], BY_ID[x.id].ans) ? x.pts : 0; });
   ex.startedAt = r.ts - (r.dur||0)*1000; ex.finishedAt = r.ts;
   ex.onlyWrong = false; ex.fromHistory = true; ex.stage = 'result';
+  exSaveDraft();
   render();
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -1448,7 +1495,7 @@ function renderExamResult(){
   document.getElementById('btnExPrintAns').onclick = () => { document.body.classList.add('print-ans'); window.print(); document.body.classList.remove('print-ans'); };
   document.getElementById('btnExExportBlank').onclick = () => exExport(false);
   document.getElementById('btnExExportAns').onclick = () => exExport(true);
-  document.getElementById('btnExToggleWrong').onclick = () => { ex.onlyWrong = !ex.onlyWrong; renderExamResult(); };
+  document.getElementById('btnExToggleWrong').onclick = () => { ex.onlyWrong = !ex.onlyWrong; exSaveDraft(); renderExamResult(); };
 }
 function exExport(withAns){
   if(!ex.qs.length){ showToast('当前没有可导出的试卷'); return; }
@@ -1504,6 +1551,7 @@ document.getElementById('exPreset').onchange = e => {
 
 /* ---------- 支持 ?paper=N / ?id=XXX / ?view=book ---------- */
 const params = new URLSearchParams(location.search);
+if(hasExamDraft && !params.get('view') && !params.get('id')) state.view = 'exam';
 if(params.get('view') === 'book') state.view = 'book';
 if(params.get('view') === 'exam') state.view = 'exam';
 if(params.get('paper')) state.paper = Math.min(20, Math.max(0, Number(params.get('paper')) || 0));
