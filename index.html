@@ -166,7 +166,7 @@ kbd{background:#f1f5f9;border:1px solid var(--line);border-radius:4px;padding:1p
 .ex-n.mark{outline:2px solid var(--warn);outline-offset:0}
 .ex-sec-title{font-size:15px;font-weight:700;margin:20px 0 10px;padding-left:10px;border-left:4px solid var(--brand)}
 .ex-sec-title span{font-size:12px;color:var(--muted);font-weight:400;margin-left:8px}
-.ex-q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px;box-shadow:var(--shadow)}
+.ex-q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px;box-shadow:var(--shadow);scroll-margin-top:70px}
 .ex-q.marked{border-color:#fcd34d;box-shadow:0 0 0 2px rgba(217,119,6,.12)}
 .ex-q .eq-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:8px}
 .ex-q .eq-no{font-weight:700;color:var(--brand);font-size:14px}
@@ -203,26 +203,143 @@ kbd{background:#f1f5f9;border:1px solid var(--line);border-radius:4px;padding:1p
 .top-btn span{font-size:10px;letter-spacing:.5px;margin-top:2px}
 .top-btn:hover{background:#1d4ed8;transform:translateY(-2px)}
 .top-btn.show{opacity:1;visibility:visible;transform:none}
-/* 答题卡折叠 */
+/* 答题卡常驻侧栏（桌面） */
+.wrap.wide{max-width:1320px}
+#examPaper.ex-layout{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:14px;align-items:start}
+#examPaper.ex-layout .ex-paper-head{grid-column:1/-1}
+#examPaper.ex-layout .ex-main{grid-column:1;min-width:0}
+#examPaper.ex-layout .ex-side{grid-column:2;position:sticky;top:62px;max-height:calc(100vh - 76px);overflow:auto;scrollbar-width:thin}
+#examPaper.ex-layout .ex-sheet{margin-bottom:0;padding:14px}
+#examPaper.ex-layout .ex-sheet-toggle{display:none}
+.ex-sheet-stat{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--muted);padding:9px 0 6px;border-bottom:1px dashed var(--line)}
+.ex-sheet-stat b{color:var(--brand);font-variant-numeric:tabular-nums}
+.ex-sheet-stat .st-mark{margin-left:auto;color:var(--warn)}
+.ex-sheet-stat .st-mark b{color:var(--warn)}
+.ex-sheet-prog{height:5px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.ex-sheet-prog i{display:block;height:100%;background:var(--brand);width:0;transition:width .2s}
+.ex-sheet-group .sg-label{width:100%;min-width:0}
+.ex-sheet-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.ex-mobar,.ex-momask{display:none}
 .ex-sheet-toggle{margin-left:auto;font-size:12px;font-weight:500;color:var(--brand);cursor:pointer;user-select:none;white-space:nowrap}
 .ex-sheet-toggle:hover{text-decoration:underline}
-#exSheetGroups.collapsed{display:none}
+
+/* 平板 / 窄屏：答题卡改为底部抽屉 */
+@media (max-width:900px){
+  .wrap.wide{max-width:100%}
+  #examPaper.ex-layout{display:block}
+  #examPaper.ex-layout .ex-side{
+    position:fixed;left:0;right:0;bottom:0;z-index:80;max-height:76vh;overflow:auto;
+    padding-bottom:calc(16px + env(safe-area-inset-bottom));background:var(--card);
+    border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -10px 32px rgba(15,23,42,.2);
+    transform:translateY(105%);visibility:hidden;transition:transform .24s,visibility .24s;
+  }
+  #examPaper.ex-layout .ex-side.open{transform:none;visibility:visible}
+  #examPaper.ex-layout .ex-sheet{border:0;border-radius:0;box-shadow:none;margin:0;padding:14px 14px 4px}
+  #examPaper.ex-layout .ex-sheet-toggle{display:inline-flex;align-items:center}
+  .ex-mobar{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;gap:8px;align-items:center;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(15,23,42,.08)
+  }
+  .ex-mobar .mb-info{flex:1;min-width:0;font-size:12px;color:var(--muted)}
+  .ex-mobar .mb-info b{color:var(--brand);font-variant-numeric:tabular-nums}
+  .ex-mobar .btn{padding:9px 13px;font-size:13px;white-space:nowrap}
+  .ex-momask{display:block;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:75;opacity:0;visibility:hidden;transition:.2s}
+  body.sheet-open .ex-momask{opacity:1;visibility:visible}
+  body.sheet-open{overflow:hidden}
+  body.sheet-open .top-btn{display:none}
+  .wrap{padding-bottom:130px}
+  .toast{bottom:76px}
+  .top-btn{right:12px;bottom:74px;width:42px;height:42px}
+}
+
+/* 手机端完整布局重写 */
 @media (max-width:640px){
-  .wrap{padding:16px 12px 96px}
-  header h1{font-size:19px}
-  .topnav button{flex:1;justify-content:center;padding:9px 8px;font-size:13px}
-  .card{padding:16px}
-  .ex-q{padding:14px}
-  .ex-paper-head{padding:14px}
-  .ex-comp{grid-template-columns:1fr}
+  .wrap{padding:12px 10px 136px}
+  header{display:block;margin-bottom:10px;scroll-margin-top:60px}
+  header h1{font-size:18px;line-height:1.4}
+  header h1 span{display:block;font-size:12px;margin-top:2px}
+  header .sub{display:block;font-size:11px;margin-top:4px;line-height:1.5}
+  .topnav{margin:-2px -10px 12px;padding:8px 10px;gap:6px}
+  .topnav button{flex:1;min-width:0;justify-content:center;padding:9px 4px;font-size:13px;border-radius:9px;gap:4px}
+  .topnav .pill{font-size:10px;padding:0 5px;min-width:18px}
+  .note{font-size:11px;padding:8px 10px;line-height:1.6}
+  .tabs{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}
+  .tab{min-width:0;padding:10px 13px}
+  .tab .t-title{font-size:14px}
+  .picker,.toolbar,.book-head{padding:11px 12px;border-radius:11px;margin-bottom:10px}
+  .picker-head strong{font-size:13px}
+  .picker-row{flex-direction:column;align-items:stretch;gap:8px;margin-top:8px}
+  .picker-row label{display:flex;align-items:center;gap:8px;width:100%}
+  .picker-row label>select,.picker-row label>input{flex:1;min-width:0}
+  .picker-row>input[type=text],.picker-row>.btn{width:100%;min-width:0!important;flex:none;text-align:left}
+  .picker-row>.btn{text-align:center}
+  .grid{max-height:190px}
+  .gnum{width:31px;height:30px}
+  .toolbar{gap:8px}
+  .toolbar>div{width:100%}
+  .seg{flex:1}
+  .seg button{flex:1;padding:7px 4px;font-size:13px;white-space:nowrap}
+  .toolbar>div:last-child{display:flex;gap:8px;width:100%}
+  .toolbar>div:last-child .btn{flex:1;padding:8px 6px}
+  .card{padding:14px 13px;border-radius:12px}
+  .qhead{font-size:11px;margin-bottom:10px}
+  .qhead .qno{font-size:13px}
+  .qstem{font-size:16px;line-height:1.7;margin-bottom:14px}
+  .opts{gap:8px}
+  .opt{padding:11px 12px;min-height:44px}
+  .opt .key{flex-basis:24px;height:24px}
+  .opt .txt{font-size:14px}
+  .actions{gap:8px;margin-top:16px}
+  .actions .btn{flex:1;padding:9px 6px}
+  .qprog{width:100%;margin-left:0;text-align:center}
+  .feedback{padding:10px 12px;font-size:13px}
+  .footer{flex-direction:column;align-items:flex-start;gap:4px;font-size:11px;margin-top:10px}
+  .stats{font-size:11px;gap:8px 14px}
+  .book-head{align-items:stretch}
+  .book-head .book-actions{width:100%}
+  .master-set{width:100%;justify-content:space-between}
+  .chips{gap:6px}
+  .chip{padding:6px 12px;font-size:12px}
+  .brow{padding:12px}
+  .btime{margin-left:0;width:100%}
+  .exam-hero{padding:15px 16px;border-radius:12px}
+  .exam-hero h2{font-size:18px}
+  .ex-comp{grid-template-columns:1fr;gap:8px}
+  .ex-row{padding:9px 11px}
+  .ex-total{gap:8px}
   .ex-total .spacer{margin-left:0}
-  .toast{bottom:78px}
-  .top-btn{right:14px;bottom:16px;width:44px;height:44px}
+  .ex-total .btn{flex:1}
+  .ex-paper-head{padding:13px;border-radius:12px}
+  .ex-paper-head .ph-title{font-size:15px}
+  .ex-paper-head .ph-acts{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .ex-paper-head .ph-acts .ex-timer{grid-column:1/-1;text-align:center}
+  .ex-paper-head .ph-acts .btn.primary{grid-column:1/-1;padding:10px}
+  .ex-paper-head .ph-acts .btn{padding:8px 6px}
+  .ex-sec-title{font-size:14px;margin:16px 0 8px;padding-left:8px}
+  .ex-sec-title span{display:block;margin-left:0;margin-top:2px;font-size:11px}
+  .ex-q{padding:12px;border-radius:11px;margin-bottom:8px}
+  .ex-q .eq-stem{font-size:15px;margin-bottom:10px}
+  .ex-q .opts{grid-template-columns:1fr;gap:7px}
+  .ex-q .opt{min-height:42px;padding:9px 11px}
+  .ex-q .opt .txt{font-size:14px}
+  .ex-result{padding:16px;border-radius:12px}
+  .ex-result .score-big{font-size:34px}
+  .ex-breakdown{gap:7px}
+  .ex-bd{font-size:12px;padding:7px 11px}
+  .ex-hist{flex-direction:column}
+  .ex-h{width:100%}
+  .toast{font-size:12px;padding:9px 12px}
+  .top-btn{right:10px;bottom:72px;width:40px;height:40px;font-size:17px}
+  .ex-mobar .mb-info{font-size:11px}
+  .ex-mobar .btn{padding:9px 10px;font-size:12px}
 }
 @media print{
-  .topnav,.top-btn,.note,.toolbar,.ex-paper-head .ph-acts,.ex-sheet,.eq-mark,.eq-fb,.toast,.btn{display:none!important}
+  .topnav,.top-btn,.note,.toolbar,.ex-paper-head .ph-acts,.ex-sheet,.ex-mobar,.ex-momask,.eq-mark,.eq-fb,.toast,.btn{display:none!important}
+  #examPaper.ex-layout{display:block!important}
   body{background:#fff}
-  .wrap{max-width:100%;padding:0}
+  .wrap,.wrap.wide{max-width:100%;padding:0}
   .card,.ex-q{box-shadow:none;break-inside:avoid}
   .ex-q{border:1px solid #ccc;border-radius:0;margin-bottom:8px}
   body.print-ans .eq-fb{display:block!important}
@@ -622,6 +739,8 @@ function updateCardSelection(){
 
 /* ---------- 渲染：主视图 ---------- */
 function render(){
+  document.body.classList.remove('sheet-open'); exSheetOpen = false;
+  document.querySelector('.wrap').classList.toggle('wide', state.view === 'exam' && (ex.stage === 'taking' || ex.stage === 'result'));
   document.getElementById('viewQuiz').style.display = state.view === 'quiz' ? '' : 'none';
   document.getElementById('viewBook').style.display = state.view === 'book' ? '' : 'none';
   document.getElementById('viewExam').style.display = state.view === 'exam' ? '' : 'none';
@@ -1058,6 +1177,7 @@ document.getElementById('btnExport').onclick = () => {
   showToast(`已导出 ${ids.length} 题到 TXT`);
 };
 document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && document.body.classList.contains('sheet-open')){ exSetSheet(false); return; }
   if(state.view !== 'quiz') return;
   if(['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName)) return;
   const arr = visible(); if(!arr.length) return;
@@ -1137,7 +1257,26 @@ function exLoadPersisted(){
 }
 const hasExamDraft = exLoadPersisted();
 if(hasExamDraft) showToast(ex.stage === 'taking' ? '已恢复上次未完成的测试卷作答' : '已恢复上次测试卷成绩单');
-let exSheetOpen = true;
+let exSheetOpen = false; /* 手机端答题卡抽屉状态；桌面端答题卡常驻右侧 */
+function exSetSheet(open){
+  const side = document.getElementById('exSide');
+  if(!side) return;
+  exSheetOpen = open;
+  side.classList.toggle('open', open);
+  document.body.classList.toggle('sheet-open', open);
+}
+function exSyncSheetStat(){
+  if(ex.stage !== 'taking') return;
+  const n = ex.qs.length;
+  const answered = ex.qs.filter(x => (ex.answers[x.id]||[]).length > 0).length;
+  const marked = Object.values(ex.marked).filter(Boolean).length;
+  const set = (id, v) => { const el = document.getElementById(id); if(el) el.textContent = v; };
+  set('exAnswered', answered); set('exSideDone', answered); set('exMbDone', answered); set('exSideMark', marked);
+  const bar = document.getElementById('exSideProg');
+  if(bar) bar.style.width = (n ? answered / n * 100 : 0) + '%';
+  const mb = document.querySelector('.ex-mobar .mb-info');
+  if(mb) mb.innerHTML = `答题卡 · 已答 <b>${answered}</b>/${n}${marked ? ` · ★${marked}` : ''}`;
+}
 function exPool(){
   const s = ex.cfg.source;
   if(s === 'paper') return PAPERS[ex.cfg.paper-1].ids.map(id => BY_ID[id]).filter(Boolean);
@@ -1371,7 +1510,11 @@ function exQuestionsHtml(isResult){
 function renderExamTaking(){
   const n = ex.qs.length;
   const answered = ex.qs.filter(x => (ex.answers[x.id]||[]).length > 0).length;
-  document.getElementById('examPaper').innerHTML = `
+  const marked = Object.values(ex.marked).filter(Boolean).length;
+  document.body.classList.toggle('sheet-open', exSheetOpen);
+  const paper = document.getElementById('examPaper');
+  paper.className = 'ex-layout';
+  paper.innerHTML = `
     <div class="ex-paper-head">
       <div><div class="ph-title">中国近现代史纲要 · 模拟测试卷</div>
         <div class="ph-meta">共 ${n} 题 · 满分 100 分 · 题源：${exSourceName(ex.cfg.source, ex.cfg.paper)}${ex.cfg.limit?' · 限时 '+ex.cfg.limit+' 分钟':''} · 已答 <b id="exAnswered">${answered}</b>/${n} · 作答自动保存</div>
@@ -1384,21 +1527,33 @@ function renderExamTaking(){
         <button class="btn primary" id="btnExSubmit">交卷并判分</button>
       </div>
     </div>
-    <div class="ex-sheet"><div class="ex-sheet-head"><span>答题卡（点击题号定位）☆ 可标记待复查</span>
-      <span class="sub" style="font-size:11px;color:var(--muted)">蓝底 = 已作答 · 黄框 = 已标记</span>
-      <span class="ex-sheet-toggle" id="exSheetToggle">${exSheetOpen ? '收起答题卡 ▴' : '展开答题卡 ▾'}</span></div>
-      <div id="exSheetGroups" class="${exSheetOpen ? '' : 'collapsed'}">${exSheetHtml(false)}</div></div>
-    <div class="card" id="exQuestionList">${exQuestionsHtml(false)}</div>`;
+    <div class="ex-main"><div class="card" id="exQuestionList">${exQuestionsHtml(false)}</div></div>
+    <div class="ex-side${exSheetOpen ? ' open' : ''}" id="exSide">
+      <div class="ex-sheet">
+        <div class="ex-sheet-head"><span>答题卡 · 点击题号定位</span>
+          <span class="ex-sheet-toggle" id="exSheetToggle">收起 ✕</span></div>
+        <div class="ex-sheet-stat"><span>已答 <b id="exSideDone">${answered}</b>/${n}</span>
+          <span class="st-mark">★ 标记 <b id="exSideMark">${marked}</b></span></div>
+        <div class="ex-sheet-prog"><i id="exSideProg" style="width:${n ? answered/n*100 : 0}%"></i></div>
+        <div id="exSheetGroups">${exSheetHtml(false)}</div>
+        <div class="ex-sheet-legend"><span>蓝底 = 已作答</span><span>黄框 = 已标记</span></div>
+      </div>
+    </div>
+    <div class="ex-mobar">
+      <div class="mb-info">答题卡 · 已答 <b id="exMbDone">${answered}</b>/${n}${marked ? ` · ★${marked}` : ''}</div>
+      <button class="btn" id="btnMbSheet">答题卡</button>
+      <button class="btn primary" id="btnMbSubmit">交卷</button>
+    </div>
+    <div class="ex-momask" id="exMomask"></div>`;
   exTick();
-  document.getElementById('exSheetToggle').onclick = () => {
-    exSheetOpen = !exSheetOpen;
-    document.getElementById('exSheetGroups').classList.toggle('collapsed', !exSheetOpen);
-    document.getElementById('exSheetToggle').textContent = exSheetOpen ? '收起答题卡 ▴' : '展开答题卡 ▾';
-  };
+  document.getElementById('exSheetToggle').onclick = () => exSetSheet(false);
+  document.getElementById('btnMbSheet').onclick = () => exSetSheet(true);
+  document.getElementById('btnMbSubmit').onclick = () => { exSetSheet(false); exSubmit(false); };
+  document.getElementById('exMomask').onclick = () => exSetSheet(false);
   document.getElementById('btnExBackSetup').onclick = () => {
     const markedCnt = Object.values(ex.marked).filter(Boolean).length;
     if((answered > 0 || markedCnt > 0) && !confirm('放弃当前作答并返回组卷设置？')) return;
-    exClearDraft(); exClearTimer(); ex.stage = 'setup'; render();
+    exSetSheet(false); exClearDraft(); exClearTimer(); ex.stage = 'setup'; render();
   };
   document.getElementById('btnExPrintBlank').onclick = () => { document.body.classList.remove('print-ans'); window.print(); };
   document.getElementById('btnExExportBlank').onclick = () => exExport(false);
@@ -1410,10 +1565,8 @@ function exUpdateQuestion(id){
   if(!card || !item) return;
   const sel = ex.answers[id] || [];
   card.querySelectorAll('.opt').forEach(el => el.classList.toggle('sel', sel.includes(el.dataset.k)));
-  const answered = ex.qs.filter(x => (ex.answers[x.id]||[]).length > 0).length;
-  const cnt = document.getElementById('exAnswered');
-  if(cnt) cnt.textContent = answered;
   document.querySelectorAll('#examPaper .ex-n[data-id="'+id+'"]').forEach(el => el.classList.toggle('done', sel.length > 0));
+  exSyncSheetStat();
 }
 function exToggleMark(id){
   ex.marked[id] = !ex.marked[id];
@@ -1425,12 +1578,16 @@ function exToggleMark(id){
     if(b) b.textContent = ex.marked[id] ? '★ 已标记' : '☆ 标记';
   }
   document.querySelectorAll('#examPaper .ex-n[data-id="'+id+'"]').forEach(el => el.classList.toggle('mark', !!ex.marked[id]));
+  exSyncSheetStat();
 }
 document.getElementById('examPaper').addEventListener('click', e => {
   const n = e.target.closest('.ex-n');
   if(n){
+    exSetSheet(false);
     const card = document.querySelector('#examPaper .ex-q[data-id="'+n.dataset.id+'"]');
-    if(card) card.scrollIntoView({behavior:'smooth',block:'center'});
+    if(card){
+      card.scrollIntoView({behavior:'smooth',block:'start'});
+    }
     return;
   }
   if(ex.stage !== 'taking') return;
@@ -1531,7 +1688,11 @@ function renderExamResult(){
     const max = items.reduce((s,x) => s + x.pts, 0);
     return `<div class="ex-bd">${t}：<b>${got}/${max}</b> 分（${items.filter(x => ex.earned[x.id]>0).length}/${items.length} 题正确）</div>`;
   }).join('');
-  document.getElementById('examPaper').innerHTML = `
+  document.body.classList.toggle('sheet-open', exSheetOpen);
+  const wrongCnt = n - ex.correct;
+  const paper = document.getElementById('examPaper');
+  paper.className = 'ex-layout';
+  paper.innerHTML = `
     <div class="ex-paper-head">
       <div><div class="ph-title">${ex.fromHistory ? '历史试卷回看' : '测试卷成绩单'}</div>
         <div class="ph-meta">共 ${n} 题 · 满分 100 分 · 题源：${exSourceName(ex.cfg.source, ex.cfg.paper)} · 用时 ${exFmtDur((ex.finishedAt||Date.now())-ex.startedAt)}</div>
@@ -1544,16 +1705,38 @@ function renderExamResult(){
         <button class="btn" id="btnExExportAns">导出答案与解析 TXT</button>
       </div>
     </div>
-    <div class="ex-result">
-      <div class="score-big">${ex.score}<small> / 100 分 · ${grade}</small></div>
-      <div class="res-meta">答对 ${ex.correct}/${n} 题 · 正确率 ${n?Math.round(ex.correct/n*100):0}%${ex.fromHistory?' · 历史记录（不再重复计入错题本）':(ex.cfg.sync?' · 错题已同步至错题本':'')}</div>
-      <div class="ex-breakdown">${bd}</div>
+    <div class="ex-main">
+      <div class="ex-result">
+        <div class="score-big">${ex.score}<small> / 100 分 · ${grade}</small></div>
+        <div class="res-meta">答对 ${ex.correct}/${n} 题 · 正确率 ${n?Math.round(ex.correct/n*100):0}%${ex.fromHistory?' · 历史记录（不再重复计入错题本）':(ex.cfg.sync?' · 错题已同步至错题本':'')}</div>
+        <div class="ex-breakdown">${bd}</div>
+      </div>
+      <div class="card" id="exQuestionList">${exQuestionsHtml(true) || '<div class="empty">全部答对，没有错题 🎉</div>'}</div>
     </div>
-    <div class="ex-sheet"><div class="ex-sheet-head"><span>答题卡（绿 = 正确 · 红 = 错误，点击定位）</span>
-      <button class="btn sm no-print" id="btnExToggleWrong">${ex.onlyWrong?'显示全部题目':'只看错题'}</button></div>${exSheetHtml(true)}</div>
-    <div class="card" id="exQuestionList">${exQuestionsHtml(true) || '<div class="empty">全部答对，没有错题 🎉</div>'}</div>`;
-  document.getElementById('btnExBackSetup').onclick = () => { ex.stage = 'setup'; render(); };
-  document.getElementById('btnExRegen').onclick = () => { ex.stage = 'setup'; render(); exGenerate(); };
+    <div class="ex-side${exSheetOpen ? ' open' : ''}" id="exSide">
+      <div class="ex-sheet">
+        <div class="ex-sheet-head"><span>答题卡 · 点击题号定位</span>
+          <span class="ex-sheet-toggle" id="exSheetToggle">收起 ✕</span></div>
+        <div class="ex-sheet-stat"><span>答对 <b>${ex.correct}</b>/${n}</span>
+          <span class="st-mark">错题 <b>${wrongCnt}</b></span></div>
+        <div class="ex-sheet-prog"><i style="width:${n ? ex.correct/n*100 : 0}%;background:var(--ok)"></i></div>
+        <div id="exSheetGroups">${exSheetHtml(true)}</div>
+        <div class="ex-sheet-legend"><span>绿底 = 正确</span><span>红底 = 错误</span><span>黄框 = 已标记</span></div>
+        <button class="btn sm no-print" id="btnExToggleWrong" style="width:100%;margin-top:10px;padding:8px">${ex.onlyWrong?'显示全部题目':'只看错题'}</button>
+      </div>
+    </div>
+    <div class="ex-mobar">
+      <div class="mb-info">答对 <b>${ex.correct}</b>/${n} · ${ex.score} 分</div>
+      <button class="btn" id="btnMbSheet">答题卡</button>
+      <button class="btn primary" id="btnMbWrong">${ex.onlyWrong?'显示全部':'只看错题'}</button>
+    </div>
+    <div class="ex-momask" id="exMomask"></div>`;
+  document.getElementById('exSheetToggle').onclick = () => exSetSheet(false);
+  document.getElementById('btnMbSheet').onclick = () => exSetSheet(true);
+  document.getElementById('exMomask').onclick = () => exSetSheet(false);
+  document.getElementById('btnMbWrong').onclick = () => { exSetSheet(false); ex.onlyWrong = !ex.onlyWrong; exSaveDraft(); renderExamResult(); };
+  document.getElementById('btnExBackSetup').onclick = () => { exSetSheet(false); ex.stage = 'setup'; render(); };
+  document.getElementById('btnExRegen').onclick = () => { exSetSheet(false); ex.stage = 'setup'; render(); exGenerate(); };
   document.getElementById('btnExPrintAns').onclick = () => { document.body.classList.add('print-ans'); window.print(); document.body.classList.remove('print-ans'); };
   document.getElementById('btnExExportBlank').onclick = () => exExport(false);
   document.getElementById('btnExExportAns').onclick = () => exExport(true);
