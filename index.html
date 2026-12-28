@@ -651,15 +651,15 @@ html[data-theme="dark"] .kp-point.cv .kp-point-txt::after{color:#cbd5e1;backgrou
 .md-toggle{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink3);border-radius:6px;padding:2px 9px;font-size:11px;cursor:pointer;font-family:inherit}
 .md-toggle:hover{border-color:var(--brand);color:var(--brand)}
 .md-stage.collapsed .md-stage-body{display:none}
-.md-events,.md-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
-.md-events li{display:flex;gap:9px;align-items:baseline;padding:3px 0;font-size:calc(13px * var(--fs))}
-.md-events li::before{content:'-';color:var(--muted);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;flex-shrink:0}
-.md-year{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;color:var(--kw-y-fg);background:var(--kw-y-bg);border-radius:5px;padding:1px 6px;white-space:nowrap;font-variant-numeric:tabular-nums;flex-shrink:0}
+.md-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.md-items li{display:flex;gap:9px;align-items:flex-start;border-left:2px solid var(--kw-h-line);background:var(--soft2);border-radius:0 7px 7px 0;padding:6px 11px;font-size:calc(13px * var(--fs))}
+.md-items li::before{content:'-';color:var(--muted);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;flex-shrink:0;opacity:.7;line-height:1.7}
+.md-items li.event{background:var(--kw-e-bg);border-left-color:var(--kw-e-line)}
+.md-items li.event::before{content:'-';color:var(--kw-e-fg);opacity:1;font-weight:700}
+.md-year{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;color:var(--kw-y-fg);background:var(--kw-y-bg);border-radius:5px;padding:1px 6px;white-space:nowrap;font-variant-numeric:tabular-nums;flex-shrink:0;margin-top:2px}
 .md-year.approx{opacity:.6}
-.md-event{font-weight:650;color:var(--kw-e-fg)}
-.md-cnt{font-size:11px;color:var(--muted);white-space:nowrap}
-.md-points li{display:flex;gap:9px;align-items:flex-start;border-left:2px solid var(--kw-h-line);background:var(--soft2);border-radius:0 7px 7px 0;padding:7px 11px}
-.md-points li::before{content:'>';color:var(--muted);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;flex-shrink:0;opacity:.7}
+.md-event{font-weight:700;color:var(--kw-e-fg)}
+.md-cnt{font-size:11px;color:var(--muted);white-space:nowrap;align-self:center}
 .md-point-txt{flex:1;color:var(--ink2);line-height:var(--lh);min-width:0}
 .md-ref{border:1px solid var(--line);background:var(--surface);color:var(--brand);border-radius:6px;padding:1px 7px;font-size:11px;cursor:pointer;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap;flex-shrink:0}
 .md-ref:hover{border-color:var(--brand);background:var(--brand-soft)}
@@ -670,7 +670,10 @@ html[data-theme="dark"] .kp-point.cv .kp-point-txt::after{color:#cbd5e1;backgrou
   .md-toc ol{columns:1}
   .md-timeline{padding-left:20px}
   .md-node{left:-18px}
-  .md-points li{flex-wrap:wrap}
+  .md-items li{flex-wrap:nowrap}
+  .md-items li .md-cnt{display:none}
+  .md-items li .md-point-txt{min-width:0}
+  .md-ref{padding:1px 5px;font-size:10px}
 }
 /* 错因标签 */
 .cause-tag{font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--ink3);white-space:nowrap}
@@ -3523,7 +3526,8 @@ function kpTimeline(){
   kpTlCache = topics.map((t, i) => {
     const r = kpStageRange(t.era, i);
     const events = evWords.filter(w => owner[w] === i)
-      .map(w => ({ w, n:hit[w][i], year:yearOf[w] }))
+      .map(w => ({ w, n:hit[w][i], year:yearOf[w],
+        qid: t.ids.find(id => (BY_ID[id].stem + ' ' + (BY_ID[id].exp || '')).includes(w)) || 0 }))
       .sort((a,b) => a.year.y - b.year.y || b.n - a.n);
     const seen = new Set(), points = [];
     t.ids.forEach(id => {
@@ -3545,7 +3549,13 @@ function kpTimeline(){
       points.push({ id, exp:q.exp, year });
     });
     points.sort((a,b) => a.year.y - b.year.y || a.id - b.id);
-    return Object.assign({}, t, { idx:i, start:r.start, end:r.end, events, points });
+    // 事件与考点不再分区，统一按年份混入同一条题库条目流
+    const items = [
+      ...events.map(e => ({ kind:'event', w:e.w, n:e.n, id:e.qid, year:e.year })),
+      ...points.map(p => ({ kind:'point', exp:p.exp, id:p.id, year:p.year }))
+    ].sort((a,b) => a.year.y - b.year.y
+      || (a.kind === b.kind ? (a.id - b.id) : (a.kind === 'event' ? -1 : 1)));
+    return Object.assign({}, t, { idx:i, start:r.start, end:r.end, events, points, items });
   });
   return kpTlCache;
 }
@@ -3557,22 +3567,28 @@ function kpModeBarHtml(){
         <button data-mode="topics" class="${tl ? '' : 'on'}">专题速记</button>
         <button data-mode="timeline" class="${tl ? 'on' : ''}">历史时间线</button>
       </div>
-      <span class="sub">${tl ? '按年代 → 事件 → 考点组织 · 全部取自题库真实解析' : '13 个教材专题 · 卡片速记'}</span>
+      <span class="sub">${tl ? '按历史时间顺序混排 · 全部取自题库真实解析' : '13 个教材专题 · 卡片速记'}</span>
       <button class="btn sm" id="kpExportMd" title="导出完整 Markdown 时间线文档">导出 Markdown ↓</button>
     </div>`;
 }
+function kpItemHtml(it){
+  const y = `<span class="md-year${it.year.approx ? ' approx' : ''}">${kpMdYear(it.year)}</span>`;
+  if(it.kind === 'event')
+    return `<li class="event">${y}<div class="md-point-txt"><span class="md-event">${kpHl(it.w)}</span></div>
+      <span class="md-cnt">出现 ${it.n} 题</span>${it.id ? `<button class="md-ref" data-id="${it.id}">#${it.id}</button>` : ''}</li>`;
+  return `<li class="point">${y}<div class="md-point-txt">${kpHl(it.exp)}</div><button class="md-ref" data-id="${it.id}">#${it.id}</button></li>`;
+}
 function kpTimelineHtml(){
   const stages = kpTimeline();
-  const evN = stages.reduce((a,s) => a + s.events.length, 0);
-  const ptN = stages.reduce((a,s) => a + s.points.length, 0);
+  const itemN = stages.reduce((a,s) => a + s.items.length, 0);
   return `${kpModeBarHtml()}
     ${kpToolsHtml()}
     <div id="kpResults"></div>
     ${kpView.focus ? `<div class="kp-focus-bar"><span>已聚焦关键词「${esc(kpView.focus)}」，其余高亮已淡化</span><button class="btn sm" id="kpClearFocus">取消聚焦</button></div>` : ''}
     <div class="md-doc">
       <div class="md-h1"><span class="md-mark">#</span>中国近现代史纲要 · 知识点时间线</div>
-      <div class="md-quote">按历史时间顺序编排 · ${stages.length} 个历史阶段 · ${evN} 个关键事件 · ${ptN} 条核心考点<br>
-        考点全部取自 596 题题库的真实解析，点击 <code>#题号</code> 可回到原题；年代前带 <code>~</code> 表示依据阶段推定。</div>
+      <div class="md-quote">按历史时间顺序编排 · ${stages.length} 个历史阶段 · ${itemN} 条知识点，全部取自 596 题题库的真实解析与高频关键词<br>
+        事件锚点与考点条目混排在同一条时间流里，点击 <code>#题号</code> 可回到原题；年代前带 <code>~</code> 表示依据阶段推定。</div>
       <div class="md-rule"></div>
       <div class="md-toc">
         <div class="md-h3"><span class="md-mark">##</span>目录</div>
@@ -3582,21 +3598,18 @@ function kpTimelineHtml(){
       <div class="md-timeline">${stages.map(s => {
         const collapsed = kpView.mdCollapsed.has(s.idx);
         const expand = kpView.mdExpand.has(s.idx);
-        const pts = (uiPref.kpWrong ? s.points.filter(p => inBook(p.id)) : s.points);
-        const shown = expand ? pts : pts.slice(0, 8);
+        const its = (uiPref.kpWrong ? s.items.filter(it => it.kind === 'point' && inBook(it.id)) : s.items);
+        const shown = expand ? its : its.slice(0, 8);
         return `<section class="md-stage${collapsed ? ' collapsed' : ''}" id="mdStage${s.idx}" style="--accent:${s.accent}">
           <div class="md-node"></div>
           <div class="md-stage-head"><span class="md-num">${String(s.idx+1).padStart(2,'0')}</span>
-            <span class="md-era">${esc(s.era)}</span><span class="md-stat">${s.ids.length} 题 · ${s.events.length} 事件 · ${pts.length} 考点</span>
+            <span class="md-era">${esc(s.era)}</span><span class="md-stat">${s.ids.length} 题 · ${its.length} 条知识点</span>
             <button class="md-toggle" data-toggle="${s.idx}">${collapsed ? '展开' : '收起'}</button></div>
           <div class="md-h2"><span class="md-mark">##</span>${esc(s.name)}</div>
           <div class="md-quote">${esc(s.desc)}</div>
           <div class="md-stage-body">
-            <div class="md-h3"><span class="md-mark">###</span>关键事件</div>
-            ${s.events.length ? `<ul class="md-events">${s.events.map(e => `<li><span class="md-year${e.year.approx ? ' approx' : ''}">${kpMdYear(e.year)}</span><span class="md-event">${esc(e.w)}</span><span class="md-cnt">出现 ${e.n} 题</span></li>`).join('')}</ul>` : `<div class="md-empty">${s.idx === 0 ? '总论 · 贯穿近现代史全程的基本理论与历史主线，不绑定具体年代' : '本阶段无独立事件条目'}</div>`}
-            <div class="md-h3"><span class="md-mark">###</span>核心考点</div>
-            ${shown.length ? `<ul class="md-points">${shown.map(p => `<li><span class="md-year${p.year.approx ? ' approx' : ''}">${kpMdYear(p.year)}</span><div class="md-point-txt">${kpHl(p.exp)}</div><button class="md-ref" data-id="${p.id}">#${p.id}</button></li>`).join('')}</ul>` : '<div class="md-empty">当前筛选下暂无考点</div>'}
-            ${pts.length > 8 ? `<div class="md-more"><button class="btn sm" data-more="${s.idx}">${expand ? '收起考点' : '展开全部 ' + pts.length + ' 条考点'}</button></div>` : ''}
+            ${shown.length ? `<ul class="md-items">${shown.map(kpItemHtml).join('')}</ul>` : '<div class="md-empty">当前筛选下暂无知识点</div>'}
+            ${its.length > 8 ? `<div class="md-more"><button class="btn sm" data-more="${s.idx}">${expand ? '收起部分条目' : '展开全部 ' + its.length + ' 条'}</button></div>` : ''}
           </div>
         </section>`;
       }).join('')}</div>
@@ -3604,31 +3617,42 @@ function kpTimelineHtml(){
 }
 function kpMdText(){
   const stages = kpTimeline();
-  const evN = stages.reduce((a,s) => a + s.events.length, 0);
-  const ptN = stages.reduce((a,s) => a + s.points.length, 0);
+  const itemN = stages.reduce((a,s) => a + s.items.length, 0);
   const d = new Date();
   const stamp = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   const out = [];
   out.push('# 中国近现代史纲要 · 知识点时间线', '');
-  out.push(`> 按历史时间顺序编排 · ${stages.length} 个历史阶段 · ${evN} 个关键事件 · ${ptN} 条核心考点`);
-  out.push('> 考点全部取自 596 题题库的真实解析，`#题号` 可回原题查看；年代前带 `~` 表示依据阶段推定。');
+  out.push(`> 按历史时间顺序编排 · ${stages.length} 个历史阶段 · ${itemN} 条知识点`);
+  out.push('> 事件锚点与考点条目混排在同一条时间流里，全部取自 596 题题库的真实解析，`#题号` 可回原题查看；年代前带 `~` 表示依据阶段推定。');
   out.push(`> 导出时间：${stamp}`, '', '---', '');
   out.push('## 目录', '');
-  stages.forEach(s => out.push(`${s.idx+1}. ${s.name} \`${s.era}\` — ${s.ids.length} 题 / ${s.points.length} 考点`));
+  stages.forEach(s => out.push(`${s.idx+1}. ${s.name} \`${s.era}\` — ${s.ids.length} 题 / ${s.items.length} 条知识点`));
   out.push('', '---', '');
   const mdClean = t => String(t || '').replace(/`/g, "'").replace(/\s+/g, ' ').trim();
   stages.forEach(s => {
     out.push(`## ${String(s.idx+1).padStart(2,'0')} ${s.name} \`${s.era}\``, '');
     out.push(`> ${s.desc} · 共 ${s.ids.length} 题 · 已刷 ${s.done} · 正确率 ${s.done ? s.rate + '%' : '—'} · 错题 ${s.wb}`, '');
-    out.push('### 关键事件', '');
-    if(s.events.length) s.events.forEach(e => out.push(`- \`${kpMdYear(e.year)}\` **${e.w}** — 出现于 ${e.n} 题`));
-    else out.push('- （本阶段无独立事件条目）');
-    out.push('', '### 核心考点', '');
-    s.points.forEach(p => out.push(`> - \`${kpMdYear(p.year)}\` ${mdClean(p.exp)} （\`#${p.id}\`）`));
+    s.items.forEach(it => {
+      if(it.kind === 'event') out.push(`- \`${kpMdYear(it.year)}\` **${it.w}** — 出现于 ${it.n} 题${it.id ? ` （\`#${it.id}\`）` : ''}`);
+      else out.push(`- \`${kpMdYear(it.year)}\` ${mdClean(it.exp)} （\`#${it.id}\`）`);
+    });
     out.push('', '---', '');
   });
   return out.join('\n');
 }
+/* 打印时临时展开全部条目，打印完恢复用户的展开状态 */
+let mdPrintExpand = null;
+window.addEventListener('beforeprint', () => {
+  if(state.view !== 'points' || uiPref.kpMode !== 'timeline') return;
+  mdPrintExpand = new Set(kpView.mdExpand);
+  kpTimeline().forEach(s => { kpView.mdCollapsed.delete(s.idx); kpView.mdExpand.add(s.idx); });
+  renderPointsView();
+});
+window.addEventListener('afterprint', () => {
+  if(!mdPrintExpand) return;
+  kpView.mdExpand = mdPrintExpand; mdPrintExpand = null;
+  renderPointsView();
+});
 function kpExportMd(){
   try {
     const blob = new Blob(['\ufeff', kpMdText()], { type:'text/markdown;charset=utf-8' });
