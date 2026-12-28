@@ -290,6 +290,8 @@ html[data-theme="dark"] .ex-q .opt.wrong .key{color:#422006}
 .st-ex{display:flex;flex-wrap:wrap;gap:8px}
 .st-ex .ex-chip{background:var(--soft2);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:12px}
 .st-ex .ex-chip b{color:var(--brand);font-size:14px;margin-right:5px}
+.st-ex-sum{font-size:12.5px;color:var(--ink2);background:var(--soft2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin-bottom:11px;line-height:1.8}
+.st-ex-sum b{color:var(--brand)}
 /* 错题随机再测 */
 .rt-setup{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;box-shadow:var(--shadow);margin-bottom:12px}
 .rt-setup h3{margin:0 0 4px;font-size:18px}
@@ -600,7 +602,7 @@ html[data-theme="dark"] .kp-card-x:hover{background:rgba(255,255,255,.12)}
 .kp-q-head b{color:var(--brand);font-variant-numeric:tabular-nums}
 .kp-q-stem{font-size:calc(13.5px * var(--fs));line-height:var(--lh);color:var(--ink)}
 .kp-q-ans{font-size:12px;color:var(--ans-deep);font-weight:600;margin-top:5px;line-height:1.55}
-.kp-q-ans span{color:var(--muted);margin-right:4px}
+.kp-q-ans span{color:var(--ans-deep);background:var(--ans-soft);border:1px solid var(--ans-line);border-radius:4px;padding:0 5px;margin-right:5px;font-size:10.5px;font-weight:700;white-space:nowrap}
 /* 关键词高亮：五类语义色 + 可点击聚焦 */
 mark.kw{--kw-bg:var(--kw-c-bg);--kw-fg:var(--kw-c-fg);--kw-line:var(--kw-c-line);
   background:var(--kw-bg);color:var(--kw-fg);border-bottom:1.5px solid var(--kw-line);
@@ -686,6 +688,8 @@ html[data-theme="dark"] .kp-point.cv .kp-point-txt::after{color:#cbd5e1;backgrou
 .kd-box.open{display:block}
 .md-items li .kd-box{flex:0 0 100%;width:100%;margin:4px 0 2px}
 .kd-meta{font-size:11px;color:var(--muted);margin-bottom:7px}
+.kd-err{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--ans-soft);border:1px solid var(--ans-line);color:var(--ans-deep);white-space:nowrap}
+.kd-err.soft{background:var(--soft);border-color:var(--line);color:var(--ink3);font-weight:600}
 .kd-stem{font-size:calc(13.5px * var(--fs));line-height:var(--lh-stem);color:var(--ink);font-weight:600;margin-bottom:9px}
 .kd-opts{display:flex;flex-direction:column;gap:5px}
 .kd-opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:calc(12.5px * var(--fs));line-height:1.6;background:var(--soft2);transition:.12s}
@@ -2347,7 +2351,7 @@ function renderStatsView(){
   const bars = days.map(x => {
     const h = x.d.q ? Math.max(6, Math.round(x.d.q / maxQ * 100)) : 0;
     const rate = x.d.q ? Math.round(x.d.right / x.d.q * 100) : 0;
-    return `<div class="st-bar" title="${x.key}：${x.d.q} 题 · 正确率 ${rate}%">
+    return `<div class="st-bar" title="${x.key}：${x.d.q} 题 · 正确率 ${rate}%${x.d.exam ? ' · 测试卷 ' + x.d.exam + ' 卷' : ''}">
       <div class="st-track"><div class="st-fill${h ? '' : ' zero'}" style="height:${h}%"></div></div>
       <span class="st-day">${x.label}</span></div>`;
   }).join('');
@@ -2359,9 +2363,22 @@ function renderStatsView(){
     return `<div class="st-t"><b>${t}</b> · 已刷 ${done}/${total} · 正确率 ${rate}% · 错题 <b style="color:var(--bad)">${bookList(t).length}</b>
       <div class="t-bar"><i style="width:${rate}%"></i></div></div>`;
   }).join('');
-  const hist = examHist.slice(0, 10).map(r =>
-    `<div class="ex-chip"><b>${r.score} 分</b>${dateKey(new Date(r.ts))} · ${r.count} 题 · 正确 ${r.correct}</div>`
-  ).join('') || '<span class="sub">还没有测试卷记录，可在「测试卷」中生成一卷</span>';
+  const exSum = (() => {
+    const n = examHist.length;
+    if(!n) return null;
+    const scores = examHist.map(r => Number(r.score) || 0);
+    const qSum = examHist.reduce((a,r) => a + (Number(r.count) || 0), 0);
+    const cSum = examHist.reduce((a,r) => a + (Number(r.correct) || 0), 0);
+    return { n, avg: Math.round(scores.reduce((a,b) => a+b, 0)/n), best: Math.max(...scores),
+      q:qSum, c:cSum, rate: qSum ? Math.round(cSum/qSum*100) : 0,
+      examDays: days.reduce((a,x) => a + (x.d.exam || 0), 0) };
+  })();
+  const srcLabel = s => ({all:'全部题库', wrong:'仅错题本', undone:'未做过的题'}[s] || '全部题库');
+  const durLabel = s => { const v = Number(s) || 0; if(v <= 0 || v > 86400) return '—'; return v >= 60 ? Math.floor(v/60) + '分' + String(v%60).padStart(2,'0') + '秒' : v + '秒'; };
+  const hist = examHist.slice(0, 10).map(r => {
+    const cnt = Number(r.count) || 0, cor = Number(r.correct) || 0;
+    return `<div class="ex-chip"><b>${r.score} 分</b>${dateKey(new Date(r.ts))} · ${cnt} 题 · 正确 ${cor} · 正确率 ${cnt ? Math.round(cor/cnt*100) : 0}%${r.dur ? ' · 用时 ' + durLabel(r.dur) : ''} · ${esc(srcLabel(r.source))}${r.paper ? ' · 第' + String(r.paper).padStart(2,'0') + '套' : ''}</div>`;
+  }).join('') || '<span class="sub">还没有测试卷记录，可在「测试卷」中生成一卷</span>';
   const today = daily[dateKey()] || { q:0, right:0 };
   const dg = diagnose(), weak = dg.weakPapers[0], cs = causeStat();
   const highFreq = dg.top.filter(x => x.w >= 3).length;
@@ -2393,7 +2410,7 @@ function renderStatsView(){
       <div class="st-kpi"><div class="k-label">连续打卡</div><div class="k-val">${streak} 天</div><div class="k-sub">累计打卡 ${Object.keys(daily).filter(k=>daily[k].q>0).length} 天</div></div>
     </div>
     <div class="st-panel"><h3>近 14 天刷题量</h3><div class="st-bars">${bars}</div>
-      <div class="sub" style="margin-top:8px">悬停柱条可查看当天题量与正确率；提交答案即计入打卡</div></div>
+      <div class="sub" style="margin-top:8px">悬停柱条可查看当天题量、正确率与测试卷数；刷题提交与测试卷交卷都计入打卡</div></div>
     <div class="st-panel"><h3>各题型掌握度</h3><div class="st-type">${typeRows}</div></div>
     <div class="st-panel"><h3>薄弱项诊断 <span class="sub" style="font-weight:400">基于已刷记录与错题本</span></h3>
       <div class="dg-summary">${sum}</div>
@@ -2414,7 +2431,9 @@ function renderStatsView(){
       <div class="dg-btns"><button class="btn primary" id="btnDgCause">专攻「${cs.top.label}」（${cs.top.n} 题）</button>
       <button class="btn" id="btnDgCauseFilter">在错题本中筛选此错因</button></div>` : ''}
     </div>
-    <div class="st-panel"><h3>最近测试卷成绩</h3><div class="st-ex">${hist}</div></div>
+    <div class="st-panel"><h3>测试卷统计 <span class="sub" style="font-weight:400">交卷后答题结果同步计入上方掌握度与薄弱项诊断</span></h3>
+      ${exSum ? `<div class="st-ex-sum">共 <b>${exSum.n}</b> 卷（最多保留最近 20 卷） · 平均 <b>${exSum.avg}</b> 分 · 最高 <b>${exSum.best}</b> 分 · 平均正确率 <b>${exSum.rate}%</b> · 累计答题 <b>${exSum.q}</b> 题 / 答对 <b>${exSum.c}</b> 题 · 近 14 天 <b>${exSum.examDays}</b> 卷</div>` : ''}
+      <div class="st-ex">${hist}</div></div>
     ${due ? `<div class="st-panel" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
       <div><b>今日有 ${due} 道错题到期复习</b><div class="sub">按 1 / 3 / 7 天间隔安排，答对推进下次复习时间</div></div>
       <button class="btn primary" id="btnStatsDue">开始今日复习 →</button></div>` : ''}`;
@@ -2646,6 +2665,21 @@ const EX_PRESETS = {
 };
 let examHist = [];
 try { examHist = JSON.parse(localStorage.getItem(EXAM_STORE) || '[]') || []; } catch(e) { examHist = []; }
+/* 旧版本测试卷未写入 saved.done，这里按历史成绩补录（只补尚无作答记录的题，不覆盖后来的刷题结果） */
+function exBackfillDone(){
+  let changed = false;
+  examHist.slice().reverse().forEach(r => {
+    (r.qs || []).forEach(x => {
+      if(saved.done[x.id] !== undefined) return;
+      const q = BY_ID[x.id]; if(!q) return;
+      saved.done[x.id] = sameAns((r.answers || {})[x.id] || [], q.ans) ? 1 : 0;
+      changed = true;
+    });
+  });
+  if(changed) persist();
+  return changed;
+}
+exBackfillDone();
 const ex = {
   stage: 'setup',
   cfg: { source:'all', paper:1, limit:0, preset:'standard', c:[25,10,10], p:[2,3,2], sync:true },
@@ -3090,6 +3124,8 @@ function exSubmit(auto){
   exClearTimer();
   ex.finishedAt = Date.now();
   exCompute();
+  /* 测试卷作答结果计入 saved.done，让看板/诊断/掌握度能统计到测试卷 */
+  ex.qs.forEach(x => { saved.done[x.id] = ex.earned[x.id] > 0 ? 1 : 0; });
   let sync = { added:0, removed:0 };
   if(ex.cfg.sync) sync = exSyncWrongBook();
   logDaily(ex.qs.length, ex.correct, ex.qs.length - ex.correct, 1);
@@ -3649,7 +3685,11 @@ function kpDetailBoxHtml(id){
   const multi = q.type === '多选题';
   const rightKeys = q.type === '判断题' ? q.opts.filter(o => o[1] === q.ans).map(o => o[0]) : q.ans.split('');
   const opts = q.opts.map(o => `<div class="kd-opt${rightKeys.includes(o[0]) ? ' ans' : ''}" data-k="${esc(o[0])}" data-q="${id}"><span class="kd-key">${esc(o[0])}</span><span>${kpHl(o[1])}</span></div>`).join('');
-  return `<div class="kd-meta">#${id} · ${esc(q.type)} · ${multi ? '多选，选完点提交' : '点击选项立即判分'} · 作答会同步到错题本与学习看板</div>
+  const r = saved.rec[id];
+  const errTag = (r && r.inBook) ? `<span class="kd-err">错题本 · 已错 ${r.w || 0} 次</span>` : '';
+  const cause = causeLabel(id);
+  const causeTag = cause ? `<span class="kd-err soft">错因：${cause}</span>` : '';
+  return `<div class="kd-meta">#${id} · ${esc(q.type)} · ${multi ? '多选，选完点提交' : '点击选项立即判分'} · 作答会同步到错题本与学习看板${errTag}${causeTag}</div>
     <div class="kd-stem">${kpHl(q.stem)}</div>
     <div class="kd-opts">${opts}</div>
     ${multi ? `<div class="kd-acts"><button class="kd-grade" data-grade="${id}">提交答案</button><span class="kd-hint">可多选</span></div>` : ''}
