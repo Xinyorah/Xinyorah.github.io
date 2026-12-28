@@ -652,7 +652,7 @@ html[data-theme="dark"] .kp-point.cv .kp-point-txt::after{color:#cbd5e1;backgrou
 .md-toggle:hover{border-color:var(--brand);color:var(--brand)}
 .md-stage.collapsed .md-stage-body{display:none}
 .md-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
-.md-items li{display:flex;gap:9px;align-items:flex-start;border-left:2px solid var(--kw-h-line);background:var(--soft2);border-radius:0 7px 7px 0;padding:6px 11px;font-size:calc(13px * var(--fs))}
+.md-items li{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-start;border-left:2px solid var(--kw-h-line);background:var(--soft2);border-radius:0 7px 7px 0;padding:6px 11px;font-size:calc(13px * var(--fs))}
 .md-items li::before{content:'-';color:var(--muted);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;flex-shrink:0;opacity:.7;line-height:1.7}
 .md-items li.event{background:var(--kw-e-bg);border-left-color:var(--kw-e-line)}
 .md-items li.event::before{content:'-';color:var(--kw-e-fg);opacity:1;font-weight:700}
@@ -665,15 +665,44 @@ html[data-theme="dark"] .kp-point.cv .kp-point-txt::after{color:#cbd5e1;backgrou
 .md-ref:hover{border-color:var(--brand);background:var(--brand-soft)}
 .md-more{margin-top:9px}
 .md-empty{font-size:12.5px;color:var(--muted);padding:6px 0}
+/* 知识点原题详解卡 */
+.kd-ans{display:flex;gap:7px;align-items:baseline;margin-top:6px;font-size:calc(12px * var(--fs));color:var(--ok-deep);line-height:1.65}
+.kd-ans > span{flex-shrink:0;font-weight:700;font-size:10.5px;padding:1px 6px;border-radius:5px;background:var(--ok-soft);border:1px solid var(--ok);color:var(--ok-deep)}
+.kd-btn{border:1px solid var(--brand);background:var(--brand-soft);color:var(--brand);border-radius:7px;padding:2px 9px;font-size:11px;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0}
+.kd-btn:hover{filter:brightness(.96)}
+.kd-box{display:none;margin-top:8px;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.kd-box.open{display:block}
+.md-items li .kd-box{flex:0 0 100%;width:100%;margin:4px 0 2px}
+.kd-meta{font-size:11px;color:var(--muted);margin-bottom:7px}
+.kd-stem{font-size:calc(13.5px * var(--fs));line-height:var(--lh-stem);color:var(--ink);font-weight:600;margin-bottom:9px}
+.kd-opts{display:flex;flex-direction:column;gap:5px}
+.kd-opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:calc(12.5px * var(--fs));line-height:1.6;background:var(--soft2);transition:.12s}
+.kd-opt:hover{border-color:var(--brand)}
+.kd-opt .kd-key{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700;color:var(--brand);flex-shrink:0;min-width:14px}
+.kd-opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.kd-opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.kd-opt.correct .kd-key{color:var(--ok-deep)}
+.kd-opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.kd-opt.wrong .kd-key{color:var(--bad-deep)}
+.kd-box.answered .kd-opt{cursor:default}
+.kd-fb{margin-top:9px;border-radius:8px;padding:9px 11px;font-size:12.5px;line-height:1.7}
+.kd-fb.ok{background:var(--ok-soft);border:1px solid var(--ok);color:var(--ok-deep)}
+.kd-fb.bad{background:var(--bad-soft);border:1px solid var(--bad);color:var(--bad-deep)}
+.kd-fb b{font-weight:700}
+.kd-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:9px}
+.kd-grade{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:7px;padding:4px 12px;font-size:11.5px;cursor:pointer;font-family:inherit}
+.kd-hint{font-size:11px;color:var(--muted)}
 @media (max-width:640px){
   .md-doc{padding:15px 14px}
   .md-toc ol{columns:1}
   .md-timeline{padding-left:20px}
   .md-node{left:-18px}
-  .md-items li{flex-wrap:nowrap}
+  .md-items li{flex-wrap:wrap}
   .md-items li .md-cnt{display:none}
-  .md-items li .md-point-txt{min-width:0}
+  .md-items li .md-point-txt{min-width:62%}
   .md-ref{padding:1px 5px;font-size:10px}
+  .kd-box{padding:9px 10px}
+  .md-items li .kd-btn{margin-left:auto}
 }
 /* 错因标签 */
 .cause-tag{font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--ink3);white-space:nowrap}
@@ -722,7 +751,7 @@ html[data-theme="dark"] .cause-tag.c-memory{background:#3b0764;border-color:#a21
     --kw-s-bg:#fef9c3;--kw-s-fg:#854d0e;--kw-s-line:#fde047;
   }
   .kp-tools,.kp-acts,.kp-bar,.kp-card,.kp-card-x,.kp-ref,.kp-sec-acts,.kp-self,.kp-cover-note,.cause-pick,.auto-tip,
-  .md-modebar,.md-toggle,.md-more,.md-ref,.md-seg{display:none!important}
+  .md-modebar,.md-toggle,.md-more,.md-ref,.md-seg,.kd-btn,.kd-grade{display:none!important}
   .md-doc{border:0;box-shadow:none;padding:0;border-radius:0}
   .md-stage{break-inside:avoid}
   .md-stage.collapsed .md-stage-body{display:block!important}
@@ -974,6 +1003,7 @@ html[data-theme="dark"] .cause-tag.c-memory{background:#3b0764;border-color:#a21
         <div><kbd>←</kbd><kbd>→</kbd> 切题 / 翻卡切题</div><div><kbd>Enter</kbd> 提交答案 / 下一题</div>
         <div><kbd>1</kbd>–<kbd>4</kbd> 选 A–D 答案</div><div><kbd>Alt</kbd>+<kbd>N</kbd> 自动下一题开关</div>
         <div><kbd>空格</kbd> 翻卡翻面 · <kbd>Esc</kbd> 关弹窗</div><div><kbd>Alt</kbd>+<kbd>T</kbd> 专题 / 时间线互切</div>
+        <div><kbd>Alt</kbd>+<kbd>D</kbd> 原题详解开关</div><div><kbd>Alt</kbd>+<kbd>N</kbd> 自动下一题</div>
       </div>
       <div class="ui-foot">在输入框中打字时数字与字母快捷键自动暂停，不会干扰搜索与记笔记。</div>
     </div>
@@ -1229,8 +1259,8 @@ function resetPos(){ state.idx = 0; state.sel = []; state.checked = false; state
 /* ---------- 界面偏好记忆 ---------- */
 const UI_STORE = 'zgjds_ui_v1';
 const uiPref = { theme:'light', size:'md', spacing:'normal', kpHl:true, kpWrong:false, kpTopic:'', kpOrder:{}, kpHidden:{},
-  kpCover:false, kpMode:'topics', autoNext:false, autoDelay:1500, autoWrong:'stay' };
-function uiSave(){ try { localStorage.setItem(UI_STORE, JSON.stringify({ view: state.view, pickerOpen: state.pickerOpen, shuffleOpts: state.shuffleOpts, bookPaper: state.bookPaper, bookType: state.bookType, theme: uiPref.theme, size: uiPref.size, spacing: uiPref.spacing, kpHl: uiPref.kpHl, kpWrong: uiPref.kpWrong, kpTopic: uiPref.kpTopic, kpOrder: uiPref.kpOrder, kpHidden: uiPref.kpHidden, kpCover: uiPref.kpCover, kpMode: uiPref.kpMode, autoNext: uiPref.autoNext, autoDelay: uiPref.autoDelay, autoWrong: uiPref.autoWrong })); } catch(e) {} }
+  kpCover:false, kpMode:'topics', kpDetail:false, autoNext:false, autoDelay:1500, autoWrong:'stay' };
+function uiSave(){ try { localStorage.setItem(UI_STORE, JSON.stringify({ view: state.view, pickerOpen: state.pickerOpen, shuffleOpts: state.shuffleOpts, bookPaper: state.bookPaper, bookType: state.bookType, theme: uiPref.theme, size: uiPref.size, spacing: uiPref.spacing, kpHl: uiPref.kpHl, kpWrong: uiPref.kpWrong, kpTopic: uiPref.kpTopic, kpOrder: uiPref.kpOrder, kpHidden: uiPref.kpHidden, kpCover: uiPref.kpCover, kpMode: uiPref.kpMode, kpDetail: uiPref.kpDetail, autoNext: uiPref.autoNext, autoDelay: uiPref.autoDelay, autoWrong: uiPref.autoWrong })); } catch(e) {} }
 function applyDisplay(){
   const r = document.documentElement;
   r.dataset.theme = uiPref.theme === 'auto'
@@ -1267,6 +1297,7 @@ try {
     if(ui.kpHidden && typeof ui.kpHidden === 'object') uiPref.kpHidden = ui.kpHidden;
     if(typeof ui.kpCover === 'boolean') uiPref.kpCover = ui.kpCover;
     if(['topics','timeline'].includes(ui.kpMode)) uiPref.kpMode = ui.kpMode;
+    if(typeof ui.kpDetail === 'boolean') uiPref.kpDetail = ui.kpDetail;
     if(typeof ui.autoNext === 'boolean') uiPref.autoNext = ui.autoNext;
     if([800,1500,2500].includes(ui.autoDelay)) uiPref.autoDelay = ui.autoDelay;
     if(['stay','auto'].includes(ui.autoWrong)) uiPref.autoWrong = ui.autoWrong;
@@ -3362,7 +3393,8 @@ const KP_KW = {
 };
 const KP_CLS_ORDER = ['h','c','p','e','y'];
 const kpView = { focus:'', query:'', showAll:false, showAllPoints:false,
-  revealed:new Set(), known:new Set(), again:new Set(), mdExpand:new Set(), mdCollapsed:new Set() };
+  revealed:new Set(), known:new Set(), again:new Set(), mdExpand:new Set(), mdCollapsed:new Set(),
+  detailOn:new Set(), detailOff:new Set() };
 let kpCache = null, kpReCacheKey = null, kpReCache = null, kpWordMap = null, kpDragMoved = false;
 function kpEscRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 function kpBuildMap(){
@@ -3567,16 +3599,114 @@ function kpModeBarHtml(){
         <button data-mode="topics" class="${tl ? '' : 'on'}">专题速记</button>
         <button data-mode="timeline" class="${tl ? 'on' : ''}">历史时间线</button>
       </div>
-      <span class="sub">${tl ? '按历史时间顺序混排 · 全部取自题库真实解析' : '13 个教材专题 · 卡片速记'}</span>
+      <span class="sub">${tl ? '按历史时间顺序混排 · 结论 + 答案 + 原题详解' : '13 个教材专题 · 结论 + 答案 + 原题详解'}</span>
       <button class="btn sm" id="kpExportMd" title="导出完整 Markdown 时间线文档">导出 Markdown ↓</button>
     </div>`;
+}
+/* ---------- 知识点原题详解卡：答案 / 题干 / 选项 / 即时自测 ---------- */
+function kpAnswerText(q){
+  if(q.type === '判断题') return q.ans;
+  if(q.ansText && q.ansText.trim()) return q.ansText;
+  return q.opts.filter(o => q.ans.includes(o[0])).map(o => o[0] + '.' + o[1]).join('；');
+}
+function kpAnswerHtml(id){
+  const q = BY_ID[id];
+  return q ? `<div class="kd-ans"><span>答案</span><div>${kpHl(kpAnswerText(q))}</div></div>` : '';
+}
+function kpDetailOpen(id){
+  return uiPref.kpDetail ? !kpView.detailOff.has(id) : kpView.detailOn.has(id);
+}
+function kpDetailBtnHtml(id){
+  return `<button class="kd-btn" data-detail="${id}">${kpDetailOpen(id) ? '收起原题' : '看原题 · 练这题'}</button>`;
+}
+function kpDetailBoxTag(id){
+  const open = kpDetailOpen(id);
+  return `<div class="kd-box${open ? ' open' : ''}" data-box="${id}">${open ? kpDetailBoxHtml(id) : ''}</div>`;
+}
+function kpDetailBoxHtml(id){
+  const q = BY_ID[id]; if(!q) return '';
+  const multi = q.type === '多选题';
+  const opts = q.opts.map(o => `<div class="kd-opt" data-k="${esc(o[0])}" data-q="${id}"><span class="kd-key">${esc(o[0])}</span><span>${kpHl(o[1])}</span></div>`).join('');
+  return `<div class="kd-meta">#${id} · ${esc(q.type)} · ${multi ? '多选，选完点提交' : '点击选项立即判分'} · 作答会同步到错题本与学习看板</div>
+    <div class="kd-stem">${kpHl(q.stem)}</div>
+    <div class="kd-opts">${opts}</div>
+    ${multi ? `<div class="kd-acts"><button class="kd-grade" data-grade="${id}">提交答案</button><span class="kd-hint">可多选</span></div>` : ''}
+    <div class="kd-fb" data-fb="${id}" style="display:none"></div>
+    <div class="kd-acts"><button class="md-ref" data-id="${id}">去刷题页 #${id}</button>
+      <button class="kd-btn" data-kbook="${id}">${inBook(id) ? '移出错题本' : '加入错题本'}</button></div>`;
+}
+function kpToggleDetail(id){
+  if(uiPref.kpDetail){ kpView.detailOff.has(id) ? kpView.detailOff.delete(id) : kpView.detailOff.add(id); }
+  else { kpView.detailOn.has(id) ? kpView.detailOn.delete(id) : kpView.detailOn.add(id); }
+  const open = kpDetailOpen(id);
+  const box = document.querySelector(`.kd-box[data-box="${id}"]`);
+  const btn = document.querySelector(`.kd-btn[data-detail="${id}"]`);
+  if(box){ box.innerHTML = open ? kpDetailBoxHtml(id) : ''; box.classList.toggle('open', open); }
+  if(btn) btn.textContent = open ? '收起原题' : '看原题 · 练这题';
+}
+function kpRecordAnswer(id, right){
+  saved.done[id] = right ? 1 : 0;
+  let r = saved.rec[id];
+  if(!r) r = saved.rec[id] = { w:0, r:0, s:0, t:0, inBook:false };
+  if(right){ r.r++; if(r.inBook){ r.s++; if(r.s >= masterN()) r.inBook = false; } }
+  else { r.w++; r.s = 0; r.t = Date.now(); if(!r.inBook) r.inBook = true; }
+  setNextReview(r, !right);
+  logDaily(1, right ? 1 : 0, right ? 0 : 1, 0);
+  persist();
+}
+function kpDetailPick(el){
+  const id = Number(el.dataset.q), q = BY_ID[id];
+  const box = el.closest('.kd-box');
+  if(!q || !box || box.classList.contains('answered')) return;
+  if(q.type === '多选题'){ el.classList.toggle('sel'); return; }
+  box.querySelectorAll('.kd-opt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+  kpDetailGrade(id, box);
+}
+function kpDetailGrade(id, box){
+  box = box || document.querySelector(`.kd-box[data-box="${id}"]`);
+  const q = BY_ID[id];
+  if(!q || !box || box.classList.contains('answered')) return;
+  const picked = [...box.querySelectorAll('.kd-opt.sel')].map(o => o.dataset.k).sort().join('');
+  if(!picked){ showToast('请先选择答案'); return; }
+  const norm = k => q.type === '判断题' ? ((q.opts.find(o => o[0] === k) || [])[1] || '') : k;
+  const right = q.type === '多选题' ? picked === q.ans.split('').sort().join('') : norm(picked) === q.ans;
+  const correctKeys = q.type === '判断题' ? q.opts.filter(o => o[1] === q.ans).map(o => o[0]) : q.ans.split('');
+  box.querySelectorAll('.kd-opt').forEach(o => {
+    o.classList.remove('sel');
+    if(correctKeys.includes(o.dataset.k)) o.classList.add('correct');
+    else if(picked.includes(o.dataset.k)) o.classList.add('wrong');
+  });
+  box.classList.add('answered');
+  const fb = box.querySelector('[data-fb]');
+  if(fb){
+    fb.style.display = 'block';
+    fb.className = 'kd-fb ' + (right ? 'ok' : 'bad');
+    fb.innerHTML = `<b>${right ? '✓ 答对了' : '✗ 答错了'}</b> · 正确答案：${esc(kpAnswerText(q))}
+      <div style="margin-top:5px;color:var(--ink2)">${kpHl(q.exp)}</div>
+      ${!right && inBook(id) ? '<div style="margin-top:6px;font-size:11.5px">已自动加入错题本，可在错题本里标错因</div>' : ''}`;
+  }
+  kpRecordAnswer(id, right);
+  const kb = box.querySelector('[data-kbook]');
+  if(kb) kb.textContent = inBook(id) ? '移出错题本' : '加入错题本';
+}
+function kpToggleBook(id){
+  let r = saved.rec[id];
+  if(!r) r = saved.rec[id] = { w:0, r:0, s:0, t:0, inBook:false };
+  r.inBook = !r.inBook;
+  if(!r.inBook) r.s = 0;
+  persist();
+  const b = document.querySelector(`[data-kbook="${id}"]`);
+  if(b) b.textContent = r.inBook ? '移出错题本' : '加入错题本';
+  showToast(r.inBook ? `已把 #${id} 加入错题本` : `已把 #${id} 移出错题本`);
 }
 function kpItemHtml(it){
   const y = `<span class="md-year${it.year.approx ? ' approx' : ''}">${kpMdYear(it.year)}</span>`;
   if(it.kind === 'event')
     return `<li class="event">${y}<div class="md-point-txt"><span class="md-event">${kpHl(it.w)}</span></div>
       <span class="md-cnt">出现 ${it.n} 题</span>${it.id ? `<button class="md-ref" data-id="${it.id}">#${it.id}</button>` : ''}</li>`;
-  return `<li class="point">${y}<div class="md-point-txt">${kpHl(it.exp)}</div><button class="md-ref" data-id="${it.id}">#${it.id}</button></li>`;
+  return `<li class="point">${y}<div class="md-point-txt">${kpHl(it.exp)}${kpAnswerHtml(it.id)}</div>
+    <button class="md-ref" data-id="${it.id}">#${it.id}</button>${kpDetailBtnHtml(it.id)}${kpDetailBoxTag(it.id)}</li>`;
 }
 function kpTimelineHtml(){
   const stages = kpTimeline();
@@ -3587,8 +3717,8 @@ function kpTimelineHtml(){
     ${kpView.focus ? `<div class="kp-focus-bar"><span>已聚焦关键词「${esc(kpView.focus)}」，其余高亮已淡化</span><button class="btn sm" id="kpClearFocus">取消聚焦</button></div>` : ''}
     <div class="md-doc">
       <div class="md-h1"><span class="md-mark">#</span>中国近现代史纲要 · 知识点时间线</div>
-      <div class="md-quote">按历史时间顺序编排 · ${stages.length} 个历史阶段 · ${itemN} 条知识点，全部取自 596 题题库的真实解析与高频关键词<br>
-        事件锚点与考点条目混排在同一条时间流里，点击 <code>#题号</code> 可回到原题；年代前带 <code>~</code> 表示依据阶段推定。</div>
+      <div class="md-quote">按历史时间顺序编排 · ${stages.length} 个历史阶段 · ${itemN} 条知识点，全部取自 596 题题库真实数据<br>
+        事件锚点与考点条目混排在同一条时间流里；每条附<strong>正确答案</strong>，点「看原题 · 练这题」可展开<strong>完整题干与选项并直接作答</strong>，或开启工具栏「原题详解」一次展开全部。点击 <code>#题号</code> 回原题；年代前带 <code>~</code> 表示推定。</div>
       <div class="md-rule"></div>
       <div class="md-toc">
         <div class="md-h3"><span class="md-mark">##</span>目录</div>
@@ -3623,7 +3753,7 @@ function kpMdText(){
   const out = [];
   out.push('# 中国近现代史纲要 · 知识点时间线', '');
   out.push(`> 按历史时间顺序编排 · ${stages.length} 个历史阶段 · ${itemN} 条知识点`);
-  out.push('> 事件锚点与考点条目混排在同一条时间流里，全部取自 596 题题库的真实解析，`#题号` 可回原题查看；年代前带 `~` 表示依据阶段推定。');
+  out.push('> 事件锚点与考点条目混排在同一条时间流里，每条含结论、正确答案与原题题干，全部取自 596 题题库真实数据；`#题号` 可回原题查看；年代前带 `~` 表示依据阶段推定。');
   out.push(`> 导出时间：${stamp}`, '', '---', '');
   out.push('## 目录', '');
   stages.forEach(s => out.push(`${s.idx+1}. ${s.name} \`${s.era}\` — ${s.ids.length} 题 / ${s.items.length} 条知识点`));
@@ -3634,23 +3764,34 @@ function kpMdText(){
     out.push(`> ${s.desc} · 共 ${s.ids.length} 题 · 已刷 ${s.done} · 正确率 ${s.done ? s.rate + '%' : '—'} · 错题 ${s.wb}`, '');
     s.items.forEach(it => {
       if(it.kind === 'event') out.push(`- \`${kpMdYear(it.year)}\` **${it.w}** — 出现于 ${it.n} 题${it.id ? ` （\`#${it.id}\`）` : ''}`);
-      else out.push(`- \`${kpMdYear(it.year)}\` ${mdClean(it.exp)} （\`#${it.id}\`）`);
+      else {
+        const q = BY_ID[it.id];
+        out.push(`- \`${kpMdYear(it.year)}\` ${mdClean(it.exp)} （\`#${it.id}\`）`);
+        if(q) out.push(`    - **答案**：${mdClean(kpAnswerText(q))}`, `    - 题干：${mdClean(q.stem)}`);
+      }
     });
     out.push('', '---', '');
   });
   return out.join('\n');
 }
 /* 打印时临时展开全部条目，打印完恢复用户的展开状态 */
-let mdPrintExpand = null;
+let mdPrintState = null;
 window.addEventListener('beforeprint', () => {
-  if(state.view !== 'points' || uiPref.kpMode !== 'timeline') return;
-  mdPrintExpand = new Set(kpView.mdExpand);
-  kpTimeline().forEach(s => { kpView.mdCollapsed.delete(s.idx); kpView.mdExpand.add(s.idx); });
+  if(state.view !== 'points') return;
+  mdPrintState = { expand:new Set(kpView.mdExpand), collapsed:new Set(kpView.mdCollapsed),
+    detail:uiPref.kpDetail, cover:uiPref.kpCover, on:new Set(kpView.detailOn), off:new Set(kpView.detailOff) };
+  if(uiPref.kpMode === 'timeline')
+    kpTimeline().forEach(s => { kpView.mdCollapsed.delete(s.idx); kpView.mdExpand.add(s.idx); });
+  uiPref.kpDetail = true; uiPref.kpCover = false;
+  kpView.detailOn.clear(); kpView.detailOff.clear();
   renderPointsView();
 });
 window.addEventListener('afterprint', () => {
-  if(!mdPrintExpand) return;
-  kpView.mdExpand = mdPrintExpand; mdPrintExpand = null;
+  if(!mdPrintState) return;
+  kpView.mdExpand = mdPrintState.expand; kpView.mdCollapsed = mdPrintState.collapsed;
+  kpView.detailOn = mdPrintState.on; kpView.detailOff = mdPrintState.off;
+  uiPref.kpDetail = mdPrintState.detail; uiPref.kpCover = mdPrintState.cover;
+  mdPrintState = null;
   renderPointsView();
 });
 function kpExportMd(){
@@ -3789,6 +3930,7 @@ function kpToolsHtml(){
       <input type="text" id="kpSearch" placeholder="跨全部考点与题干检索关键词，实时高亮…" value="${esc(kpView.query)}">
       <label class="kp-switch"><input type="checkbox" id="kpHlOn" ${uiPref.kpHl ? 'checked' : ''}>关键词高亮</label>
       <label class="kp-switch"><input type="checkbox" id="kpWrongOn" ${uiPref.kpWrong ? 'checked' : ''}>只看错题范围</label>
+      <label class="kp-switch" title="展开每条知识点的完整题干、选项、答案，可直接作答"><input type="checkbox" id="kpDetailOn" ${uiPref.kpDetail ? 'checked' : ''}>原题详解</label>
       ${tl ? '' : `<label class="kp-switch"><input type="checkbox" id="kpCoverOn" ${uiPref.kpCover ? 'checked' : ''}>遮盖背诵</label>`}
     </div>`;
 }
@@ -3846,14 +3988,14 @@ function kpPointsHtml(t){
       <div class="kp-cloud" id="kpCloud">${cw.vis.map(w => `<div class="kp-card kw-${w.cls}${kpView.focus === w.w ? ' on' : ''}" data-kw="${esc(w.w)}" tabindex="0" title="按住拖动可排序，点击聚焦「${esc(w.w)}」"><span class="kp-handle" aria-hidden="true">⋮⋮</span><span>${esc(w.w)}</span><small>×${w.n}</small><button class="kp-card-x" data-hide="${esc(w.w)}" title="隐藏此词" aria-label="隐藏此词">×</button></div>`).join('') || '<span class="kp-empty">暂无高频词，可点右上角恢复隐藏词</span>'}</div>
     </div>
     <div class="kp-sec">
-      <div class="kp-sec-title"><h3>核心考点速记</h3><span class="sub">按题眼与错题权重排序 · 点击 #题号 定位原题${uiPref.kpCover ? ' · 先回忆再点开对照，自评后可直接专攻' : ''}</span></div>
+      <div class="kp-sec-title"><h3>核心考点速记</h3><span class="sub">按题眼与错题权重排序 · 附正确答案 · 可展开原题自测${uiPref.kpCover ? ' · 先回忆再点开对照，自评后可直接专攻' : ''}</span></div>
       ${uiPref.kpCover ? '<div class="kp-cover-note" id="kpCoverBar"></div>' : ''}
       <div class="kp-points">${shownPoints.map(p => `
         <div class="kp-point${uiPref.kpCover && !kpView.revealed.has(p.id) ? ' cv' : ''}${kpView.known.has(p.id) ? ' known' : ''}${kpView.again.has(p.id) ? ' again' : ''}" data-cid="${p.id}">
-          <div class="kp-point-txt">${kpHl(p.exp)}</div>
+          <div class="kp-point-txt">${kpHl(p.exp)}${kpAnswerHtml(p.id)}</div>
           <div class="kp-point-meta"><button class="kp-ref" data-id="${p.id}">#${p.id}</button>${inBook(p.id) ? '<span class="kp-err">易错</span>' : ''}
-            ${uiPref.kpCover ? `<div class="kp-self"><button data-self="known" class="${kpView.known.has(p.id) ? 'on' : ''}">✓ 记住了</button><button data-self="again" class="${kpView.again.has(p.id) ? 'again-on' : ''}">再练</button></div>` : ''}</div>
-        </div>`).join('') || '<div class="kp-empty">当前筛选下暂无考点条目</div>'}</div>
+            ${uiPref.kpCover ? `<div class="kp-self"><button data-self="known" class="${kpView.known.has(p.id) ? 'on' : ''}">✓ 记住了</button><button data-self="again" class="${kpView.again.has(p.id) ? 'again-on' : ''}">再练</button></div>` : kpDetailBtnHtml(p.id)}</div>
+        </div>${uiPref.kpCover ? '' : kpDetailBoxTag(p.id)}`).join('') || '<div class="kp-empty">当前筛选下暂无考点条目</div>'}</div>
       ${points.length > 18 ? `<div style="margin-top:12px"><button class="btn sm" id="kpTogglePoints">${kpView.showAllPoints ? '收起部分考点' : '展开全部 ' + points.length + ' 条考点'}</button></div>` : ''}
     </div>
     <div class="kp-sec">
@@ -3946,6 +4088,13 @@ function renderPointsView(){
   if(hlOn) hlOn.onchange = e => { uiPref.kpHl = e.target.checked; uiSave(); renderPointsView(); };
   const woOn = document.getElementById('kpWrongOn');
   if(woOn) woOn.onchange = e => { uiPref.kpWrong = e.target.checked; uiSave(); renderPointsView(); };
+  const dtOn = document.getElementById('kpDetailOn');
+  if(dtOn) dtOn.onchange = e => {
+    uiPref.kpDetail = e.target.checked;
+    kpView.detailOn.clear(); kpView.detailOff.clear();
+    uiSave(); renderPointsView();
+    showToast(uiPref.kpDetail ? '已开启原题详解：每条知识点展开题干、选项与答案，可直接作答' : '已收起原题详解，仅显示结论与答案');
+  };
   const cvOn = document.getElementById('kpCoverOn');
   if(cvOn) cvOn.onchange = e => {
     uiPref.kpCover = e.target.checked; kpView.revealed.clear(); uiSave(); renderPointsView();
@@ -4002,6 +4151,14 @@ function renderPointsView(){
     if(rtDraw()){ renderBookView(); window.scrollTo({top:0,behavior:'smooth'}); showToast(`已抽取本专题错题 ${rt.qs.length} 题开始再测`); }
   };
   box.onclick = e => {
+    const db = e.target.closest('[data-detail]');
+    if(db){ kpToggleDetail(Number(db.dataset.detail)); return; }
+    const kdOpt = e.target.closest('.kd-opt');
+    if(kdOpt){ kpDetailPick(kdOpt); return; }
+    const gd = e.target.closest('[data-grade]');
+    if(gd){ kpDetailGrade(Number(gd.dataset.grade)); return; }
+    const kb = e.target.closest('[data-kbook]');
+    if(kb){ kpToggleBook(Number(kb.dataset.kbook)); return; }
     const ca = e.target.closest('[data-cover]');
     if(ca){
       const act = ca.dataset.cover;
@@ -4078,6 +4235,12 @@ document.addEventListener('keydown', e => {
     switchView(['quiz','book','exam','points','stats'][Number(e.key) - 1]);
   } else if(e.altKey && (e.key === 'n' || e.key === 'N')){
     e.preventDefault(); toggleAutoNext();
+  } else if(e.altKey && (e.key === 'd' || e.key === 'D')){
+    e.preventDefault();
+    uiPref.kpDetail = !uiPref.kpDetail;
+    kpView.detailOn.clear(); kpView.detailOff.clear();
+    if(state.view !== 'points') switchView('points'); else { uiSave(); renderPointsView(); }
+    showToast(uiPref.kpDetail ? '已开启原题详解' : '已关闭原题详解');
   } else if(e.altKey && (e.key === 't' || e.key === 'T')){
     e.preventDefault();
     if(state.view !== 'points') switchView('points');
