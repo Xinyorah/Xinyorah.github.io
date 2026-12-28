@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>中国近现代史纲要 · 刷题页（错题本版）</title>
+<title>中国近现代史纲要 · 刷题与知识点速记</title>
 <script>
 /* 首屏前应用显示偏好，避免深色模式闪白 */
 (function(){try{
@@ -22,6 +22,12 @@
   --surface:#fff; --soft:#f1f5f9; --soft2:#f8fafc; --nav-bg:rgba(245,247,250,.92); --line-soft:rgba(226,232,240,.85);
   --ink2:#334155; --ink3:#475569; --warn-soft:#fffbeb; --warn-line:#fde68a; --warn-deep:#b45309;
   --exp-bg:#e0e7ff; --exp-ink:#3730a3; --bar-bg:#e2e8f0; --ok-deep:#166534; --bad-deep:#991b1b;
+  --kw-y-bg:#eef2ff; --kw-y-fg:#4338ca; --kw-y-line:#c7d2fe;
+  --kw-e-bg:#fff7ed; --kw-e-fg:#c2410c; --kw-e-line:#fed7aa;
+  --kw-c-bg:#eff6ff; --kw-c-fg:#1d4ed8; --kw-c-line:#bfdbfe;
+  --kw-p-bg:#ecfdf5; --kw-p-fg:#047857; --kw-p-line:#a7f3d0;
+  --kw-h-bg:#fef2f2; --kw-h-fg:#b91c1c; --kw-h-line:#fecaca;
+  --kw-s-bg:#fef9c3; --kw-s-fg:#854d0e; --kw-s-line:#fde047;
   --fs:1; --lh:1.65; --lh-stem:1.75;
 }
 /* 显示偏好：字号与行距 */
@@ -38,6 +44,12 @@ html[data-theme="dark"]{
   --bad:#f87171; --bad-soft:#451e24; --bad-deep:#fca5a5; --warn:#fbbf24;
   --warn-soft:#3d2e12; --warn-line:#78561b; --warn-deep:#fcd34d; --exp-bg:#312e81; --exp-ink:#c7d2fe;
   --ink2:#cbd5e1; --ink3:#94a3b8; --bar-bg:#334155; --shadow:0 2px 12px rgba(0,0,0,.35);
+  --kw-y-bg:#312e81; --kw-y-fg:#c7d2fe; --kw-y-line:#6366f1;
+  --kw-e-bg:#4a2a12; --kw-e-fg:#fdba74; --kw-e-line:#9a3412;
+  --kw-c-bg:#183659; --kw-c-fg:#93c5fd; --kw-c-line:#2563eb;
+  --kw-p-bg:#123a32; --kw-p-fg:#6ee7b7; --kw-p-line:#059669;
+  --kw-h-bg:#451e24; --kw-h-fg:#fca5a5; --kw-h-line:#b91c1c;
+  --kw-s-bg:#42340f; --kw-s-fg:#fde68a; --kw-s-line:#a16207;
   color-scheme:dark;
 }
 html[data-theme="dark"] .opt{background:var(--surface)}
@@ -403,7 +415,8 @@ kbd{background:var(--soft);border:1px solid var(--line);border-radius:4px;paddin
   header .h-acts{margin-top:8px}
   .modal-acts .btn{flex:1;justify-content:center}
   .topnav{margin:-2px -10px 12px;padding:8px 10px;gap:6px}
-  .topnav button{flex:1;min-width:0;justify-content:center;padding:9px 4px;font-size:13px;border-radius:9px;gap:4px}
+  .topnav button{flex:1;min-width:0;justify-content:center;padding:9px 3px;font-size:12.5px;border-radius:9px;gap:3px;white-space:nowrap}
+  .topnav .ex-hide-sm{display:none}
   .topnav .pill{font-size:10px;padding:0 5px;min-width:18px}
   .note{font-size:11px;padding:8px 10px;line-height:1.6}
   .tabs{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}
@@ -504,7 +517,157 @@ body{font-size:calc(13px * var(--fs));line-height:var(--lh)}
   .ex-q .eq-stem{font-size:calc(15px * var(--fs));line-height:var(--lh-stem)}
   .feedback{font-size:calc(13px * var(--fs))}
 }
+/* ---------- 知识点速记 · 关键词高亮 ---------- */
+.kp-hero{background:linear-gradient(135deg,var(--brand-soft),var(--surface));border:1px solid var(--line);border-radius:14px;padding:20px 24px;box-shadow:var(--shadow);margin-bottom:14px}
+.kp-hero h2{margin:0 0 6px;font-size:19px;letter-spacing:.3px}
+.kp-hero .sub{margin-bottom:12px}
+.kp-legend{display:flex;flex-wrap:wrap;gap:8px}
+.kp-lg{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink3);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:3px 9px}
+.kp-lg i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.kp-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:14px;box-shadow:var(--shadow)}
+.kp-tools input[type=text]{flex:1;min-width:190px}
+.kp-switch{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink3);cursor:pointer;user-select:none;white-space:nowrap}
+.kp-switch input{accent-color:var(--brand);width:15px;height:15px;cursor:pointer}
+.kp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.kp-bar .sub{font-size:12px}
+.kp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.kp-tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px 17px;cursor:pointer;box-shadow:var(--shadow);transition:.15s;overflow:hidden;text-align:left;color:var(--ink);font-family:inherit}
+.kp-tile::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--brand))}
+.kp-tile:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,23,42,.1)}
+.kp-tile-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kp-tile-head .kp-idx{font-size:11px;font-weight:700;color:var(--accent,var(--brand));font-variant-numeric:tabular-nums}
+.kp-era{font-size:11px;color:var(--muted);background:var(--soft);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.kp-tile h3{margin:8px 0 4px;font-size:15px;line-height:1.4}
+.kp-desc{font-size:12px;color:var(--muted);min-height:34px;line-height:1.55}
+.kp-tile-stats{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--ink3);margin:9px 0 7px}
+.kp-tile-stats b{color:var(--ink)}
+.kp-tile-stats .kp-wb{color:var(--bad)}
+.kp-mini-track{height:5px;border-radius:99px;background:var(--bar-bg);overflow:hidden;margin-bottom:9px}
+.kp-mini-fill{height:100%;border-radius:99px;background:var(--ok)}
+.kp-tags{display:flex;flex-wrap:wrap;gap:5px}
+.kp-tag{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--soft2);border:1px solid var(--line);color:var(--ink3)}
+.kp-focus-bar{background:var(--warn-soft);border:1px solid var(--warn-line);color:var(--warn-deep);border-radius:9px;padding:7px 12px;font-size:12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kp-detail-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.kp-detail-head h2{margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:9px}
+.kp-detail-head h2 .kp-dot{width:9px;height:9px;border-radius:3px;background:var(--accent,var(--brand));display:inline-block}
+.kp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.kp-sec{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.kp-sec-title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.kp-sec-title h3{margin:0;font-size:15px;display:flex;align-items:center;gap:7px}
+.kp-cloud{display:flex;flex-wrap:wrap;gap:9px;align-items:stretch;min-height:42px}
+.kp-card{--kw-bg:var(--kw-c-bg);--kw-fg:var(--kw-c-fg);--kw-line:var(--kw-c-line);
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--kw-line);border-left:3px solid var(--kw-fg);
+  background:var(--kw-bg);color:var(--kw-fg);border-radius:9px;padding:6px 7px 6px 8px;font-size:12.5px;
+  cursor:grab;user-select:none;touch-action:none;font-family:inherit;box-shadow:0 1px 3px rgba(15,23,42,.05);
+  transition:transform .12s,box-shadow .12s,opacity .12s}
+.kp-card:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(15,23,42,.1)}
+.kp-card.on{outline:2px solid var(--kw-fg);outline-offset:1px;font-weight:700}
+.kp-card small{opacity:.7;font-size:10px;font-variant-numeric:tabular-nums}
+.kp-handle{font-size:12px;letter-spacing:-2px;opacity:.45;line-height:1;padding:0 1px}
+.kp-card-x{border:0;background:transparent;color:inherit;opacity:.4;font-size:14px;line-height:1;cursor:pointer;padding:0 3px;border-radius:4px}
+.kp-card-x:hover{opacity:1;background:rgba(0,0,0,.08)}
+html[data-theme="dark"] .kp-card-x:hover{background:rgba(255,255,255,.12)}
+.kp-cloud.drag-on .kp-card{cursor:grabbing;transition:none}
+.kp-card.dragging{opacity:.95;cursor:grabbing;transform:scale(1.04);box-shadow:0 12px 28px rgba(15,23,42,.22);z-index:999}
+.kp-card-ph{border:2px dashed var(--brand);background:var(--brand-soft);border-radius:9px;flex-shrink:0;opacity:.75}
+.kp-sec-acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.keys-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:13px}
+.keys-list div{display:flex;align-items:center;gap:8px;color:var(--ink2)}
+.keys-list kbd{background:var(--soft);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-family:inherit;font-size:11px;min-width:28px;text-align:center;color:var(--ink)}
+@media (max-width:640px){.keys-list{grid-template-columns:1fr}}
+.kp-points{display:flex;flex-direction:column;gap:9px}
+.kp-point{display:flex;gap:10px;align-items:flex-start;border-left:3px solid var(--kw-h-line);background:var(--soft2);border-radius:0 9px 9px 0;padding:9px 12px;font-size:calc(13.5px * var(--fs));line-height:var(--lh)}
+.kp-point-txt{flex:1;color:var(--ink2)}
+.kp-point-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.kp-ref{border:1px solid var(--line);background:var(--surface);color:var(--brand);border-radius:6px;padding:1px 7px;font-size:11px;cursor:pointer;font-family:inherit;font-variant-numeric:tabular-nums}
+.kp-ref:hover{border-color:var(--brand);background:var(--brand-soft)}
+.kp-err{font-size:10px;color:var(--bad);font-weight:700;background:var(--bad-soft);border-radius:99px;padding:1px 6px}
+.kp-qs{display:flex;flex-direction:column;gap:7px}
+.kp-q{background:var(--soft2);border:1px solid var(--line);border-radius:9px;padding:10px 12px;cursor:pointer;transition:.12s}
+.kp-q:hover{border-color:var(--brand);background:var(--brand-soft)}
+.kp-q-head{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:11px;color:var(--muted);margin-bottom:5px}
+.kp-q-head b{color:var(--brand);font-variant-numeric:tabular-nums}
+.kp-q-stem{font-size:calc(13.5px * var(--fs));line-height:var(--lh);color:var(--ink)}
+.kp-q-ans{font-size:12px;color:var(--ok-deep);margin-top:5px;line-height:1.55}
+.kp-q-ans span{color:var(--muted);margin-right:4px}
+/* 关键词高亮：五类语义色 + 可点击聚焦 */
+mark.kw{--kw-bg:var(--kw-c-bg);--kw-fg:var(--kw-c-fg);--kw-line:var(--kw-c-line);
+  background:var(--kw-bg);color:var(--kw-fg);border-bottom:1.5px solid var(--kw-line);
+  border-radius:4px;padding:0 3px;margin:0 1px;font-weight:600;cursor:pointer;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:opacity .12s,box-shadow .12s}
+mark.kw:hover{box-shadow:0 0 0 2px var(--kw-line)}
+mark.kw-y{--kw-bg:var(--kw-y-bg);--kw-fg:var(--kw-y-fg);--kw-line:var(--kw-y-line)}
+mark.kw-e{--kw-bg:var(--kw-e-bg);--kw-fg:var(--kw-e-fg);--kw-line:var(--kw-e-line)}
+mark.kw-c{--kw-bg:var(--kw-c-bg);--kw-fg:var(--kw-c-fg);--kw-line:var(--kw-c-line)}
+mark.kw-p{--kw-bg:var(--kw-p-bg);--kw-fg:var(--kw-p-fg);--kw-line:var(--kw-p-line)}
+mark.kw-h{--kw-bg:var(--kw-h-bg);--kw-fg:var(--kw-h-fg);--kw-line:var(--kw-h-line)}
+mark.kw-s{--kw-bg:var(--kw-s-bg);--kw-fg:var(--kw-s-fg);--kw-line:var(--kw-s-line)}
+mark.kw.dim{opacity:.28}
+mark.kw.focus{opacity:1;box-shadow:0 0 0 2px var(--kw-fg);font-weight:700}
+.kp-empty{font-size:13px;color:var(--muted);padding:12px 2px}
+/* 考点遮盖背诵 */
+.kp-point.cv .kp-point-txt{position:relative;cursor:pointer;color:transparent;font-size:0;min-height:40px}
+.kp-point.cv .kp-point-txt mark{color:transparent;background:transparent;border-color:transparent;font-size:0}
+.kp-point.cv .kp-point-txt::after{content:'点击揭开 · 先自己回忆一遍';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--ink2);text-shadow:0 0 5px var(--surface),0 0 3px var(--surface);background:repeating-linear-gradient(135deg,var(--soft),var(--soft) 7px,var(--soft2) 7px,var(--soft2) 14px);border-radius:6px;border:1px dashed var(--line)}
+html[data-theme="dark"] .kp-point.cv .kp-point-txt::after{color:#cbd5e1;background:repeating-linear-gradient(135deg,rgba(148,163,184,.13),rgba(148,163,184,.13) 7px,rgba(148,163,184,.04) 7px,rgba(148,163,184,.04) 14px)}
+.kp-point.known{border-left-color:var(--ok)}
+.kp-point.again{border-left-color:var(--bad)}
+.kp-self{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;margin-top:3px}
+.kp-self button{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:1px 6px;font-size:10px;cursor:pointer;font-family:inherit;color:var(--ink3);white-space:nowrap}
+.kp-self button:hover{border-color:var(--brand)}
+.kp-self button.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok-deep);font-weight:700}
+.kp-self button.again-on{background:var(--bad-soft);border-color:var(--bad);color:var(--bad-deep);font-weight:700}
+.kp-cover-note{font-size:12px;color:var(--warn-deep);background:var(--warn-soft);border:1px solid var(--warn-line);border-radius:8px;padding:7px 11px;margin-bottom:11px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+/* 错因标签 */
+.cause-tag{font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--ink3);white-space:nowrap}
+.cause-tag.c-concept{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.cause-tag.c-time{background:#eef2ff;border-color:#c7d2fe;color:#4338ca}
+.cause-tag.c-careless{background:#fff7ed;border-color:#fed7aa;color:#c2410c}
+.cause-tag.c-memory{background:#fdf4ff;border-color:#f5d0fe;color:#a21caf}
+html[data-theme="dark"] .cause-tag.c-concept{background:#172554;border-color:#1e40af;color:#93c5fd}
+html[data-theme="dark"] .cause-tag.c-time{background:#1e1b4b;border-color:#4338ca;color:#c4b5fd}
+html[data-theme="dark"] .cause-tag.c-careless{background:#431407;border-color:#9a3412;color:#fdba74}
+html[data-theme="dark"] .cause-tag.c-memory{background:#3b0764;border-color:#a21caf;color:#f0abfc}
+.cause-pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px}
+.cause-pick .cp-label{font-size:12px;color:var(--muted);margin-right:2px}
+.cp-chip{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:99px;padding:3px 10px;font-size:11.5px;cursor:pointer;font-family:inherit}
+.cp-chip:hover{border-color:var(--brand)}
+.cp-chip.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.cp-chip.cp-clear{color:var(--muted)}
+.st-cause{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.st-cause-row{display:flex;align-items:center;gap:10px;font-size:12.5px}
+.st-cause-row .lbl{width:78px;flex-shrink:0;color:var(--ink2)}
+.st-cause-row .t-bar{flex:1;display:block;height:7px;background:var(--bar-bg);border-radius:99px;overflow:hidden}
+.st-cause-row .t-bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.st-cause-row .num{width:96px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+/* 自动下一题倒计时 */
+.auto-tip{display:none;margin-top:9px;padding:7px 10px;background:var(--brand-soft);border:1px solid var(--brand);color:var(--brand);border-radius:8px;font-size:12px;align-items:center;justify-content:space-between;gap:10px}
+.auto-tip.show{display:flex}
+.auto-tip .btn{background:var(--surface);color:var(--ink2)}
+#kpBanner{background:var(--brand-soft);border:1px solid var(--brand);color:var(--brand);border-radius:10px;padding:8px 12px;font-size:12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#kpBanner b{font-weight:700}
+@media (max-width:640px){
+  .kp-hero{padding:15px 16px}
+  .kp-hero h2{font-size:17px}
+  .kp-grid{grid-template-columns:1fr}
+  .kp-detail-head,.kp-sec{padding:14px 15px}
+  .kp-point{padding:8px 10px}
+  .kp-bar{align-items:flex-start}
+}
 @media print{
+  html[data-theme="dark"]{
+    --kw-y-bg:#eef2ff;--kw-y-fg:#4338ca;--kw-y-line:#c7d2fe;
+    --kw-e-bg:#fff7ed;--kw-e-fg:#c2410c;--kw-e-line:#fed7aa;
+    --kw-c-bg:#eff6ff;--kw-c-fg:#1d4ed8;--kw-c-line:#bfdbfe;
+    --kw-p-bg:#ecfdf5;--kw-p-fg:#047857;--kw-p-line:#a7f3d0;
+    --kw-h-bg:#fef2f2;--kw-h-fg:#b91c1c;--kw-h-line:#fecaca;
+    --kw-s-bg:#fef9c3;--kw-s-fg:#854d0e;--kw-s-line:#fde047;
+  }
+  .kp-tools,.kp-acts,.kp-bar,.kp-card,.kp-card-x,.kp-ref,.kp-sec-acts,.kp-self,.kp-cover-note,.cause-pick,.auto-tip{display:none!important}
+  .kp-point.cv .kp-point-txt{color:var(--ink2);font-size:calc(13.5px * var(--fs));min-height:0}
+  .kp-point.cv .kp-point-txt mark{color:inherit;font-size:inherit}
+  .kp-point.cv .kp-point-txt::after{display:none}
+  .kp-tile,.kp-sec,.kp-detail-head{break-inside:avoid;box-shadow:none!important}
   html[data-theme="dark"]{
     --bg:#fff;--card:#fff;--surface:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;
     --soft:#f1f5f9;--soft2:#f8fafc;--ink2:#334155;--ink3:#475569;--bar-bg:#e2e8f0;
@@ -526,23 +689,26 @@ body{font-size:calc(13px * var(--fs));line-height:var(--lh)}
 <body>
 <div class="wrap" id="top">
   <header>
-    <h1>中国近现代史纲要 · 刷题页 <span style="font-size:13px;color:var(--brand);font-weight:600">错题本 + 测试卷版</span></h1>
-    <div class="sub">596 题 · 20 套独立卷 · 错题计数 / 连对达标自动移出 / 错题重练 / 100 分模拟测试卷</div>
+    <h1>中国近现代史纲要 · 刷题页 <span style="font-size:13px;color:var(--brand);font-weight:600">错题本 + 知识点版</span></h1>
+    <div class="sub">596 题 · 20 套独立卷 · 错题计数 / 连对达标自动移出 / 100 分模拟测试卷 · 13 个知识点专题与关键词高亮</div>
     <div class="h-acts" style="display:flex;gap:8px;align-items:center">
       <button class="btn sm" id="btnDisplay">显示设置</button>
       <button class="btn sm" id="btnData">数据备份 / 恢复</button>
+      <button class="btn sm" id="btnKeys" title="查看键盘快捷键">快捷键 ?</button>
     </div>
   </header>
 
   <div class="topnav">
     <button id="navQuiz" class="on">刷题</button>
     <button id="navBook">错题本 <span class="pill" id="bookBadge">0</span></button>
-    <button id="navExam">测试卷 <span style="font-size:11px;opacity:.85">100分</span></button>
+    <button id="navExam">测试卷 <span class="ex-hide-sm" style="font-size:11px;opacity:.85">100分</span></button>
+    <button id="navPoints">知识点</button>
     <button id="navStats">看板</button>
   </div>
 
   <div id="viewQuiz">
     <div class="note">提示：超星考试会随机打乱选项顺序，同一题的正确答案字母可能变化，复习时请记<strong>答案内容</strong>而非字母。</div>
+    <div id="kpBanner" style="display:none"></div>
     <div class="tabs" id="tabs"></div>
 
     <div class="picker" id="picker">
@@ -586,6 +752,7 @@ body{font-size:calc(13px * var(--fs));line-height:var(--lh)}
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn" id="btnShuffleOpts">选项乱序：关</button>
+        <button class="btn" id="btnAutoNext">自动下一题：关</button>
         <button class="btn" id="btnReveal">看答案</button>
         <button class="btn danger" id="btnReset">重置本类作答</button>
       </div>
@@ -632,6 +799,7 @@ body{font-size:calc(13px * var(--fs));line-height:var(--lh)}
       </div>
     </div>
     <div class="chips" id="bookChips"></div>
+    <div class="chips" id="causeChips"></div>
     <div id="flipWrap" style="display:none"></div>
     <div id="bookList"></div>
     </div>
@@ -678,6 +846,7 @@ body{font-size:calc(13px * var(--fs));line-height:var(--lh)}
     <div id="examPaper"></div>
   </div>
 
+  <div id="viewPoints" style="display:none"></div>
   <div id="viewStats" style="display:none"></div>
 
   <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastUndo" style="display:none">撤销</button></div>
@@ -691,7 +860,7 @@ body{font-size:calc(13px * var(--fs));line-height:var(--lh)}
         <button class="btn primary" id="btnDataExport">导出 JSON 备份</button>
         <label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">导入备份文件<input type="file" id="inpDataImport" accept=".json,application/json" style="display:none"></label>
       </div>
-      <div class="rt-hint">备份包含错题本、连对与复习进度、每日打卡、测试卷成绩与组卷设置、个人笔记及显示偏好（主题 / 字号 / 行距）。导入会覆盖当前数据，建议先导出一份留底；全程在本地浏览器完成，不上传任何服务器。</div>
+      <div class="rt-hint">备份包含错题本与错因标签、连对与复习进度、每日打卡、测试卷成绩与组卷设置、个人笔记及显示偏好（主题 / 字号 / 行距 / 自动下一题）。导入会覆盖当前数据，建议先导出一份留底；全程在本地浏览器完成，不上传任何服务器。</div>
     </div>
   </div>
 </div>
@@ -721,7 +890,29 @@ body{font-size:calc(13px * var(--fs));line-height:var(--lh)}
       <div class="ui-row"><div class="ui-label">行距</div><div class="ui-opts" id="uiSpacingOpts">
         <button class="ui-opt" data-v="compact">紧凑</button><button class="ui-opt" data-v="normal">标准</button><button class="ui-opt" data-v="loose">宽松</button>
       </div></div>
-      <div class="ui-foot">偏好会自动保存，并随「数据备份 / 恢复」一起导出；深色模式下打印试卷仍自动使用白底。</div>
+      <div class="ui-row"><div class="ui-label">自动下一题</div><div class="ui-opts" id="uiAutoOpts">
+        <button class="ui-opt" data-v="off">关闭</button><button class="ui-opt" data-v="800">0.8 秒</button><button class="ui-opt" data-v="1500">1.5 秒</button><button class="ui-opt" data-v="2500">2.5 秒</button>
+      </div></div>
+      <div class="ui-row"><div class="ui-label">答错时</div><div class="ui-opts" id="uiWrongOpts">
+        <button class="ui-opt" data-v="stay">停留看解析</button><button class="ui-opt" data-v="auto">也自动切题</button>
+      </div></div>
+      <div class="ui-foot">偏好会自动保存，并随「数据备份 / 恢复」一起导出；深色模式下打印试卷仍自动使用白底。自动下一题仅在刷题视图生效，倒计时内可随时暂停。</div>
+    </div>
+  </div>
+</div>
+<div class="modal-mask" id="keysModal" style="display:none">
+  <div class="modal">
+    <div class="modal-head"><strong style="font-size:15px">键盘快捷键</strong><button class="btn sm" id="btnKeysClose">关闭 ✕</button></div>
+    <div class="modal-body">
+      <div class="keys-list">
+        <div><kbd>Alt</kbd>+<kbd>1</kbd> 刷题</div><div><kbd>Alt</kbd>+<kbd>2</kbd> 错题本</div>
+        <div><kbd>Alt</kbd>+<kbd>3</kbd> 测试卷</div><div><kbd>Alt</kbd>+<kbd>4</kbd> 知识点速记</div>
+        <div><kbd>Alt</kbd>+<kbd>5</kbd> 学习看板</div><div><kbd>/</kbd> 快速搜索关键词</div>
+        <div><kbd>←</kbd><kbd>→</kbd> 切题 / 翻卡切题</div><div><kbd>Enter</kbd> 提交答案 / 下一题</div>
+        <div><kbd>1</kbd>–<kbd>4</kbd> 选 A–D 答案</div><div><kbd>Alt</kbd>+<kbd>N</kbd> 自动下一题开关</div>
+        <div><kbd>空格</kbd> 翻卡翻面 · <kbd>Esc</kbd> 关弹窗</div>
+      </div>
+      <div class="ui-foot">在输入框中打字时数字与字母快捷键自动暂停，不会干扰搜索与记笔记。</div>
     </div>
   </div>
 </div>
@@ -874,6 +1065,76 @@ function sortIds(ids, mode){
   return arr;
 }
 
+/* ---------- 错题错因标签 ---------- */
+const CAUSES = [
+  { k:'concept',  label:'概念混淆', tip:'相近概念、会议、条约或文件记混，建议回知识点专题对照辨析' },
+  { k:'time',     label:'时间记错', tip:'年代、先后顺序、历史阶段记错，建议按时间轴梳理专题' },
+  { k:'careless', label:'审题失误', tip:'看漏"不属于/不正确"、多选漏选等，建议放慢读题圈题眼' },
+  { k:'memory',   label:'记忆模糊', tip:'有印象但记不牢，建议用翻卡背诵 + 遮盖背诵反复过' },
+];
+const CAUSE_MAP = Object.fromEntries(CAUSES.map(c => [c.k, c]));
+function causeOf(id){ const r = saved.rec[id]; return r && CAUSE_MAP[r.c] ? r.c : ''; }
+function causeLabel(id){ const c = causeOf(id); return c ? CAUSE_MAP[c].label : ''; }
+function setCause(id, c){
+  const r = saved.rec[id]; if(!r) return;
+  if(c && CAUSE_MAP[c]) r.c = c; else delete r.c;
+  persist();
+}
+/* 复用的错因选择器 */
+function causeChipsHtml(id, compact, hidden){
+  const cur = causeOf(id);
+  return `<div class="cause-pick" data-pick="${id}"${hidden ? ' style="display:none"' : ''}>
+    <span class="cp-label">${compact ? '错因' : '错因归类（可随时修改）'}：</span>
+    ${CAUSES.map(c => `<button class="cp-chip${cur === c.k ? ' on' : ''}" data-cid="${id}" data-cause="${c.k}" title="${esc(c.tip)}">${c.label}</button>`).join('')}
+    ${cur ? `<button class="cp-chip cp-clear" data-cid="${id}" data-cause="">清除</button>` : ''}
+  </div>`;
+}
+function causeTagHtml(id){
+  const c = causeOf(id);
+  return c ? `<span class="cause-tag c-${c}" title="错因：${CAUSE_MAP[c].label}">${CAUSE_MAP[c].label}</span>` : '';
+}
+/* 错题本按错因筛选后的题号（叠加题型 + 套卷） */
+function causeFilteredIds(){
+  const ids = bookIds();
+  if(!state.bookCause) return ids;
+  return ids.filter(id => state.bookCause === '__none__' ? !causeOf(id) : causeOf(id) === state.bookCause);
+}
+/* 当前错题本范围内的错因分布 */
+function causeStat(){
+  const ids = bookList(null);
+  const counts = {}; CAUSES.forEach(c => counts[c.k] = 0);
+  let untagged = 0;
+  ids.forEach(id => { const c = causeOf(id); if(c) counts[c]++; else untagged++; });
+  const tagged = ids.length - untagged;
+  const rows = CAUSES.map(c => ({ ...c, n:counts[c.k], pct: tagged ? Math.round(counts[c.k]/tagged*100) : 0 }))
+    .sort((a,b) => b.n - a.n);
+  return { rows, total:ids.length, tagged, untagged, top: tagged ? rows[0] : null };
+}
+/* 全局委托：所有错因选择按钮 */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.cp-chip[data-cid]');
+  if(!b) return;
+  const id = Number(b.dataset.cid), c = b.dataset.cause;
+  setCause(id, c);
+  document.querySelectorAll(`.cp-chip[data-cid="${id}"]`).forEach(x => x.classList.toggle('on', !!c && x.dataset.cause === c));
+  const pick = b.closest('.cause-pick');
+  if(pick){
+    let clr = pick.querySelector('.cp-clear');
+    if(c && !clr){ clr = document.createElement('button'); clr.className = 'cp-chip cp-clear'; clr.dataset.cid = String(id); clr.dataset.cause = ''; clr.textContent = '清除'; pick.appendChild(clr); }
+    if(!c && clr) clr.remove();
+  }
+  const row = document.querySelector(`.brow[data-id="${id}"]`);
+  if(row){
+    const tag = row.querySelector('.cause-slot');
+    if(tag) tag.innerHTML = causeTagHtml(id);
+    const cb = row.querySelector('[data-act="cause"]');
+    if(cb) cb.textContent = c ? '错因：' + CAUSE_MAP[c].label : '标错因';
+  }
+  if(state.view === 'stats') renderStatsView();
+  if(state.view === 'book' && state.bookCause && state.bookCause !== c) renderBook();
+  showToast(c ? `已把 #${id} 归为「${CAUSE_MAP[c].label}」` : `已清除 #${id} 的错因标签`);
+});
+
 /* ---------- 状态 ---------- */
 const state = {
   view: 'quiz',
@@ -896,14 +1157,17 @@ const state = {
   bookSort: 'recent',
   bookPaper: 0,
   wrongPaper: 0,
+  bookCause: '',
+  kpQueue: null,
 };
 
 function resetPos(){ state.idx = 0; state.sel = []; state.checked = false; state.revealed = false; state.answeredRight = false; state.autoRemoved = false; }
 
 /* ---------- 界面偏好记忆 ---------- */
 const UI_STORE = 'zgjds_ui_v1';
-const uiPref = { theme:'light', size:'md', spacing:'normal' };
-function uiSave(){ try { localStorage.setItem(UI_STORE, JSON.stringify({ view: state.view, pickerOpen: state.pickerOpen, shuffleOpts: state.shuffleOpts, bookPaper: state.bookPaper, bookType: state.bookType, theme: uiPref.theme, size: uiPref.size, spacing: uiPref.spacing })); } catch(e) {} }
+const uiPref = { theme:'light', size:'md', spacing:'normal', kpHl:true, kpWrong:false, kpTopic:'', kpOrder:{}, kpHidden:{},
+  kpCover:false, autoNext:false, autoDelay:1500, autoWrong:'stay' };
+function uiSave(){ try { localStorage.setItem(UI_STORE, JSON.stringify({ view: state.view, pickerOpen: state.pickerOpen, shuffleOpts: state.shuffleOpts, bookPaper: state.bookPaper, bookType: state.bookType, theme: uiPref.theme, size: uiPref.size, spacing: uiPref.spacing, kpHl: uiPref.kpHl, kpWrong: uiPref.kpWrong, kpTopic: uiPref.kpTopic, kpOrder: uiPref.kpOrder, kpHidden: uiPref.kpHidden, kpCover: uiPref.kpCover, autoNext: uiPref.autoNext, autoDelay: uiPref.autoDelay, autoWrong: uiPref.autoWrong })); } catch(e) {} }
 function applyDisplay(){
   const r = document.documentElement;
   r.dataset.theme = uiPref.theme === 'auto'
@@ -914,6 +1178,13 @@ function applyDisplay(){
   [['uiThemeOpts','theme'],['uiSizeOpts','size'],['uiSpacingOpts','spacing']].forEach(([box,key]) => {
     document.querySelectorAll('#'+box+' .ui-opt').forEach(b => b.classList.toggle('on', b.dataset.v === uiPref[key]));
   });
+  document.querySelectorAll('#uiAutoOpts .ui-opt').forEach(b => b.classList.toggle('on', b.dataset.v === (uiPref.autoNext ? String(uiPref.autoDelay) : 'off')));
+  document.querySelectorAll('#uiWrongOpts .ui-opt').forEach(b => b.classList.toggle('on', b.dataset.v === (uiPref.autoWrong === 'auto' ? 'auto' : 'stay')));
+  const an = document.getElementById('btnAutoNext');
+  if(an){
+    an.textContent = '自动下一题：' + (uiPref.autoNext ? (uiPref.autoDelay/1000).toFixed(1).replace(/\.0$/,'') + 's' : '关');
+    an.classList.toggle('primary', uiPref.autoNext);
+  }
 }
 try {
   const ui = JSON.parse(localStorage.getItem(UI_STORE) || 'null');
@@ -922,14 +1193,24 @@ try {
     if(typeof ui.shuffleOpts === 'boolean') state.shuffleOpts = ui.shuffleOpts;
     if(Number.isInteger(ui.bookPaper) && ui.bookPaper >= 0 && ui.bookPaper <= 20) state.bookPaper = ui.bookPaper;
     if(['全部',...TYPES].includes(ui.bookType)) state.bookType = ui.bookType;
-    if(['quiz','book','exam','stats'].includes(ui.view)) state.view = ui.view;
+    if(['quiz','book','exam','points','stats'].includes(ui.view)) state.view = ui.view;
     if(['light','dark','auto'].includes(ui.theme)) uiPref.theme = ui.theme;
     if(['sm','md','lg','xl'].includes(ui.size)) uiPref.size = ui.size;
     if(['compact','normal','loose'].includes(ui.spacing)) uiPref.spacing = ui.spacing;
+    if(typeof ui.kpHl === 'boolean') uiPref.kpHl = ui.kpHl;
+    if(typeof ui.kpWrong === 'boolean') uiPref.kpWrong = ui.kpWrong;
+    if(typeof ui.kpTopic === 'string') uiPref.kpTopic = ui.kpTopic;
+    if(ui.kpOrder && typeof ui.kpOrder === 'object') uiPref.kpOrder = ui.kpOrder;
+    if(ui.kpHidden && typeof ui.kpHidden === 'object') uiPref.kpHidden = ui.kpHidden;
+    if(typeof ui.kpCover === 'boolean') uiPref.kpCover = ui.kpCover;
+    if(typeof ui.autoNext === 'boolean') uiPref.autoNext = ui.autoNext;
+    if([800,1500,2500].includes(ui.autoDelay)) uiPref.autoDelay = ui.autoDelay;
+    if(['stay','auto'].includes(ui.autoWrong)) uiPref.autoWrong = ui.autoWrong;
   }
 } catch(e) {}
 applyDisplay();
 function switchView(v){
+  if(v === 'points') kpCache = null;
   state.view = v; uiSave(); render();
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -964,6 +1245,7 @@ function buildWrongQueue(){
   return sortIds(ids, 'count');
 }
 function visible(){
+  if(state.kpQueue) return state.kpQueue.map(id => BY_ID[id]).filter(Boolean);
   if(state.filter === 'wrong'){
     if(!state.queue) state.queue = buildWrongQueue();
     return state.queue.map(id => BY_ID[id]).filter(Boolean);
@@ -978,6 +1260,7 @@ function updateNav(){
   document.getElementById('navQuiz').classList.toggle('on', state.view === 'quiz');
   document.getElementById('navBook').classList.toggle('on', state.view === 'book');
   document.getElementById('navExam').classList.toggle('on', state.view === 'exam');
+  document.getElementById('navPoints').classList.toggle('on', state.view === 'points');
   document.getElementById('navStats').classList.toggle('on', state.view === 'stats');
   document.getElementById('bookBadge').textContent = bookList(null).length;
 }
@@ -1006,6 +1289,7 @@ function renderTabs(){
     </div>`;
   }).join('');
   document.querySelectorAll('.tab').forEach(el => el.onclick = () => {
+    state.kpQueue = null; kpQueueName = '';
     state.type = el.dataset.t;
     if(state.filter === 'wrong'){ state.wrongScope = el.dataset.t; state.queue = null; }
     resetPos(); render();
@@ -1057,6 +1341,7 @@ function renderPicker(){
 function jumpTo(id){
   const q = BY_ID[id];
   if(!q) return;
+  state.kpQueue = null; kpQueueName = '';
   if(state.paper && !(q.papers.includes(state.paper))){
     if(!confirm('第 ' + id + ' 题不在当前套卷中，是否切换到「全部题目」？')) return;
     state.paper = 0;
@@ -1091,16 +1376,27 @@ function updateCardSelection(){
 
 /* ---------- 渲染：主视图 ---------- */
 function render(){
+  clearAutoNext();
   document.body.classList.remove('sheet-open'); exSheetOpen = false;
   if(state.view !== 'book') rtOpen = false;
   document.querySelector('.wrap').classList.toggle('wide', state.view === 'exam' && (ex.stage === 'taking' || ex.stage === 'result'));
   document.getElementById('viewQuiz').style.display = state.view === 'quiz' ? '' : 'none';
   document.getElementById('viewBook').style.display = state.view === 'book' ? '' : 'none';
   document.getElementById('viewExam').style.display = state.view === 'exam' ? '' : 'none';
+  document.getElementById('viewPoints').style.display = state.view === 'points' ? '' : 'none';
   document.getElementById('viewStats').style.display = state.view === 'stats' ? '' : 'none';
+  const kb = document.getElementById('kpBanner');
+  if(state.kpQueue && state.view === 'quiz'){
+    kb.style.display = 'flex';
+    kb.innerHTML = `<span>当前为 <b>${esc(kpQueueName || '知识点专题')}</b> 专项练习 · 共 ${state.kpQueue.length} 题</span><button class="btn sm" id="btnKpQuit">退出专项</button>`;
+    document.getElementById('btnKpQuit').onclick = () => { state.kpQueue = null; kpQueueName = ''; resetPos(); render(); };
+  } else kb.style.display = 'none';
+  document.getElementById('tabs').style.display = state.kpQueue ? 'none' : '';
+  document.getElementById('picker').style.display = state.kpQueue ? 'none' : '';
   updateNav();
   if(state.view === 'book'){ renderBookView(); return; }
   if(state.view === 'exam'){ renderExam(); return; }
+  if(state.view === 'points'){ renderPointsView(); return; }
   if(state.view === 'stats'){ renderStatsView(); return; }
 
   renderTabs();
@@ -1181,6 +1477,8 @@ function render(){
       ${q.exp ? `<div class="exp"><span class="exp-tag">解析</span>${esc(q.exp)}</div>` : ''}
       ${noteOf(q.id) ? `<div class="exp"><span class="exp-tag">我的笔记</span>${esc(noteOf(q.id))}</div>` : ''}
       ${extra}
+      <div class="auto-tip" id="autoNextTip"></div>
+      ${(!state.revealed && !state.answeredRight) ? causeChipsHtml(q.id) : ''}
       <div style="margin-top:9px"><button class="btn sm" id="btnCardNote">${noteOf(q.id) ? '编辑笔记' : '记笔记'}</button></div>
       </div>`;
   }
@@ -1235,6 +1533,40 @@ function render(){
   renderStats();
 }
 
+/* ---------- 自动下一题 ---------- */
+let autoNextTimer = null;
+function clearAutoNext(){
+  if(autoNextTimer){ clearInterval(autoNextTimer); autoNextTimer = null; }
+  const el = document.getElementById('autoNextTip');
+  if(el){ el.classList.remove('show'); el.innerHTML = ''; }
+}
+function startAutoNext(right){
+  if(!uiPref.autoNext || state.view !== 'quiz' || !state.checked) return;
+  if(uiPref.autoWrong !== 'auto' && !right) return;
+  clearAutoNext();
+  const el = document.getElementById('autoNextTip');
+  if(!el) return;
+  const end = Date.now() + (Number(uiPref.autoDelay) || 1500);
+  const tick = () => {
+    const left = Math.max(0, end - Date.now());
+    el.classList.add('show');
+    el.innerHTML = `<span>⏱ ${(left/1000).toFixed(1)}s 后自动进入下一题（${right ? '答对' : '答错'}）</span><button class="btn sm" id="btnAutoPause">暂停</button>`;
+    const b = document.getElementById('btnAutoPause');
+    if(b) b.onclick = () => { clearAutoNext(); showToast('已暂停自动下一题，本题仍可手动切题'); };
+    if(left <= 0){ clearAutoNext(); leave(1); }
+  };
+  tick();
+  autoNextTimer = setInterval(tick, 100);
+}
+function toggleAutoNext(){
+  uiPref.autoNext = !uiPref.autoNext;
+  applyDisplay(); uiSave(); render();
+  if(uiPref.autoNext && state.checked) startAutoNext(state.answeredRight);
+  showToast(uiPref.autoNext
+    ? `已开启自动下一题（${(uiPref.autoDelay/1000).toFixed(1)}s${uiPref.autoWrong === 'auto' ? '，答错也自动切题' : '，答错时停留看解析'}）`
+    : '已关闭自动下一题');
+}
+
 /* ---------- 提交 & 切题 ---------- */
 function submit(){
   const arr = visible();
@@ -1261,6 +1593,7 @@ function submit(){
   state.answeredRight = right;
   state.checked = true;
   render();
+  startAutoNext(right);
 }
 function leave(dir){
   const arr = visible();
@@ -1417,12 +1750,28 @@ function renderBook(){
   document.querySelectorAll('#bookChips .chip').forEach(el => el.onclick = () => {
     state.bookType = el.dataset.t; uiSave(); renderBook();
   });
+  const cc = {}; CAUSES.forEach(c => cc[c.k] = 0);
+  let untagged = 0;
+  paperIds.forEach(id => { const c = causeOf(id); if(c) cc[c]++; else untagged++; });
+  const causeBox = document.getElementById('causeChips');
+  causeBox.innerHTML = `<button class="chip${state.bookCause === '' ? ' on' : ''}" data-c="">按错因：全部<b>${paperIds.length}</b></button>`
+    + CAUSES.map(c => `<button class="chip${state.bookCause === c.k ? ' on' : ''}" data-c="${c.k}" title="${esc(c.tip)}">${c.label}<b>${cc[c.k]}</b></button>`).join('')
+    + `<button class="chip${state.bookCause === '__none__' ? ' on' : ''}" data-c="__none__">未归类<b>${untagged}</b></button>`;
+  causeBox.querySelectorAll('.chip').forEach(el => el.onclick = () => {
+    state.bookCause = el.dataset.c; renderBook();
+  });
   document.getElementById('selBookSort').value = state.bookSort;
   const list = document.getElementById('bookList');
-  const ids = sortIds(bookIds(), state.bookSort);
+  const ids = sortIds(causeFilteredIds(), state.bookSort);
   if(!ids.length){
-    list.innerHTML = `<div class="empty">${state.bookPaper ? paperLabel + '暂无' + (state.bookType === '全部' ? '' : state.bookType) + '错题，保持住' : (state.bookType === '全部' ? '错题本还是空的，先去刷题吧' : '本类暂无错题，保持住')}<br><br>
+    const emptyMsg = state.bookCause
+      ? `当前错因「${state.bookCause === '__none__' ? '未归类' : CAUSE_MAP[state.bookCause].label}」下暂无错题，可点上方标签切换`
+      : (state.bookPaper ? paperLabel + '暂无' + (state.bookType === '全部' ? '' : state.bookType) + '错题，保持住' : (state.bookType === '全部' ? '错题本还是空的，先去刷题吧' : '本类暂无错题，保持住'));
+    list.innerHTML = `<div class="empty">${emptyMsg}<br><br>
+      ${state.bookCause ? '<button class="btn" id="clearCause">查看全部错因</button> ' : ''}
       <button class="btn primary" id="goQuiz">${state.bookPaper ? '去刷第 ' + state.bookPaper + ' 套' : '去刷题'}</button></div>`;
+    const ccb = document.getElementById('clearCause');
+    if(ccb) ccb.onclick = () => { state.bookCause = ''; renderBook(); };
     document.getElementById('goQuiz').onclick = () => {
       if(state.bookPaper){
         state.paper = state.bookPaper; state.filter = 'all'; state.queue = null; state.wrongPaper = 0;
@@ -1449,6 +1798,7 @@ function renderBook(){
       <div class="btop">
         <span class="bid">#${id}</span><span class="btype">${q.type}</span>${paperTagHtml(id)}
         <span class="wcnt">错 ${r.w} 次</span>
+        <span class="cause-slot">${causeTagHtml(id)}</span>
         ${noteOf(id) ? '<span class="ntag">有笔记</span>' : ''}
         ${r.s ? `<span class="scnt" title="再连续答对 ${left} 次自动移出错题本">已连对 ${r.s}/${need} 次 ${progDots(r.s, need)}</span>`
               : `<span class="btime" style="margin-left:0;color:var(--warn)">已连对 0/${need} 次 · 还需连对 ${need} 次</span>`}
@@ -1460,8 +1810,10 @@ function renderBook(){
         <button class="btn sm primary" data-act="redo">重做这道</button>
         <button class="btn sm" data-act="toggle">答案 / 解析</button>
         <button class="btn sm" data-act="note">${noteOf(id) ? '编辑笔记' : '记笔记'}</button>
+        <button class="btn sm" data-act="cause">${r.c && CAUSE_MAP[r.c] ? '错因：' + CAUSE_MAP[r.c].label : '标错因'}</button>
         <button class="btn sm danger" data-act="remove">移出错题本</button>
       </div>
+      ${causeChipsHtml(id, true, true)}
       ${detail}
     </div>`;
   }).join('');
@@ -1475,6 +1827,12 @@ function renderBook(){
     };
     row.querySelector('[data-act="note"]').onclick = () => openNote(id);
     row.querySelector('[data-act="remove"]').onclick = () => removeFromBook(id);
+    row.querySelector('[data-act="cause"]').onclick = e => {
+      const p = row.querySelector('.cause-pick');
+      p.style.display = p.style.display === 'none' ? '' : 'none';
+      e.target.textContent = p.style.display === 'none'
+        ? (causeLabel(id) ? '错因：' + causeLabel(id) : '标错因') : '收起错因';
+    };
   });
 }
 function practiceOne(id){
@@ -1517,7 +1875,7 @@ function startWrongPractice(order){
 const RT_STORE = 'zgjds_wrong_retest_v1';
 let rtOpen = false, rtTimer = null;
 const rt = {
-  stage: 'setup', scope: '全部', paper: 0, count: 10, mode: 'rand',
+  stage: 'setup', scope: '全部', paper: 0, count: 10, mode: 'rand', ids: null,
   qs: [], answers: {}, score: 0, correct: 0, added: 0, removed: 0,
   startedAt: 0, finishedAt: 0
 };
@@ -1537,6 +1895,7 @@ function rtLoad(){
     rt.added = Number(d.added) || 0; rt.removed = Number(d.removed) || 0;
     rt.startedAt = Number(d.startedAt) || Date.now(); rt.finishedAt = Number(d.finishedAt) || 0;
     if(typeof d.scope === 'string') rt.scope = d.scope;
+    if(Array.isArray(d.ids) && d.ids.length) rt.ids = d.ids; else rt.ids = null;
     if(Number.isInteger(d.paper)) rt.paper = d.paper;
     if(d.count) rt.count = Number(d.count);
     if(d.mode) rt.mode = d.mode;
@@ -1550,6 +1909,7 @@ function rtTick(){
   el.textContent = '用时 ' + exFmtDur(Math.floor((Date.now() - rt.startedAt)/1000));
 }
 function rtScopeIds(scope, paper){
+  if(rt.ids && rt.ids.length) return rt.ids.filter(id => inBook(id));
   const p = paper === undefined ? (rt.paper || 0) : paper;
   return bookList(scope === '全部' ? null : scope).filter(id => inPaper(id, p));
 }
@@ -1660,6 +2020,7 @@ function renderRtSetup(){
   box.innerHTML = `<div class="rt-setup">
     <h3>随机错题再测</h3>
     <div class="sub">从错题本抽题组成一轮小测，交卷后统一判分并同步连对进度；作答自动保存，刷新不丢</div>
+    ${rt.ids ? `<div class="rt-hint" style="margin-top:10px">当前限定：${esc(rt.scope)} 专题错题（共 ${rtScopeIds(rt.scope, rt.paper).length} 题） <button class="btn sm" id="btnRtClearIds">取消专题限定</button></div>` : ''}
     ${rt.paper ? `<div class="rt-hint" style="margin-top:10px">当前限定：第 ${String(rt.paper).padStart(2,'0')} 套错题（共 ${rtScopeIds('全部', rt.paper).length} 题） <button class="btn sm" id="btnRtClearPaper">取消套卷限定</button></div>` : ''}
     <div class="rt-row"><span class="rt-label">范围</span>
       <div class="rt-quicks">${['全部', ...TYPES].map(t => `<button class="rt-quick ${rt.scope === t ? 'on' : ''}" data-t="${t}">${t}（${rtScopeIds(t, rt.paper).length}）</button>`).join('')}</div>
@@ -1681,7 +2042,9 @@ function renderRtSetup(){
   </div>`;
   const cp = box.querySelector('#btnRtClearPaper');
   if(cp) cp.onclick = () => { rt.paper = 0; renderRtSetup(); };
-  box.querySelectorAll('.rt-quick[data-t]').forEach(b => b.onclick = () => { rt.scope = b.dataset.t; renderRtSetup(); });
+  const ci = box.querySelector('#btnRtClearIds');
+  if(ci) ci.onclick = () => { rt.ids = null; rt.scope = '全部'; rt.paper = 0; renderRtSetup(); };
+  box.querySelectorAll('.rt-quick[data-t]').forEach(b => b.onclick = () => { rt.ids = null; rt.scope = b.dataset.t; renderRtSetup(); });
   box.querySelectorAll('#rtQuickCount .rt-quick').forEach(b => b.onclick = () => { rt.count = b.dataset.n === 'all' ? Math.max(1, avail) : Number(b.dataset.n); renderRtSetup(); });
   box.querySelector('#rtCount').oninput = e => { rt.count = Math.max(1, Number(e.target.value) || 1); };
   box.querySelectorAll('#rtModeSeg button').forEach(b => b.onclick = () => { rt.mode = b.dataset.v; renderRtSetup(); });
@@ -1884,7 +2247,7 @@ function renderStatsView(){
     `<div class="ex-chip"><b>${r.score} 分</b>${dateKey(new Date(r.ts))} · ${r.count} 题 · 正确 ${r.correct}</div>`
   ).join('') || '<span class="sub">还没有测试卷记录，可在「测试卷」中生成一卷</span>';
   const today = daily[dateKey()] || { q:0, right:0 };
-  const dg = diagnose(), weak = dg.weakPapers[0];
+  const dg = diagnose(), weak = dg.weakPapers[0], cs = causeStat();
   const highFreq = dg.top.filter(x => x.w >= 3).length;
   const sum = doneTotal === 0 && wb.length === 0
     ? '还没有作答记录，先去刷几道题，诊断会随记录自动更新。'
@@ -1924,6 +2287,17 @@ function renderStatsView(){
       </div>
       ${dgActs.length ? `<div class="dg-btns">${dgActs.join('')}</div>` : ''}
     </div>
+    <div class="st-panel"><h3>错因诊断 <span class="sub" style="font-weight:400">答错后顺手标一个错因，这里会告诉你该改什么习惯</span></h3>
+      <div class="st-cause">${cs.rows.map(c => `<div class="st-cause-row"><span class="lbl">${c.label}</span>
+        <span class="t-bar"><i style="width:${c.pct}%"></i></span>
+        <span class="num">${c.n} 题 · ${c.pct}%</span></div>`).join('')}</div>
+      <div class="sub" style="margin-top:10px">${cs.tagged
+        ? `已归类 <b>${cs.tagged}</b> / ${cs.total} 题，未归类 <b>${cs.untagged}</b> 题。${cs.top && cs.top.n ? '占比最高：' + cs.top.label + '（' + cs.top.pct + '%）' : ''}`
+        : '还没有标注过错因。答错后在反馈区点一下「概念混淆 / 时间记错 / 审题失误 / 记忆模糊」，或在错题本每行点「标错因」。'}</div>
+      ${cs.top && cs.top.n ? `<div class="dg-summary" style="margin-top:9px">${cs.top.label}：${esc(cs.top.tip)}。</div>
+      <div class="dg-btns"><button class="btn primary" id="btnDgCause">专攻「${cs.top.label}」（${cs.top.n} 题）</button>
+      <button class="btn" id="btnDgCauseFilter">在错题本中筛选此错因</button></div>` : ''}
+    </div>
     <div class="st-panel"><h3>最近测试卷成绩</h3><div class="st-ex">${hist}</div></div>
     ${due ? `<div class="st-panel" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
       <div><b>今日有 ${due} 道错题到期复习</b><div class="sub">按 1 / 3 / 7 天间隔安排，答对推进下次复习时间</div></div>
@@ -1943,6 +2317,21 @@ function renderStatsView(){
     rtSave(); rtOpen = true; renderBookView();
     window.scrollTo({top:0,behavior:'smooth'});
     showToast(`已按「错得多优先」准备 ${highFreq} 道高频错题再测`);
+  };
+  const bc = document.getElementById('btnDgCause');
+  if(bc) bc.onclick = () => {
+    const ids = bookList(null).filter(id => causeOf(id) === cs.top.k);
+    if(!ids.length) return;
+    state.kpQueue = shuffle(ids); kpQueueName = '错因专攻 · ' + cs.top.label;
+    state.paper = 0; state.filter = 'all'; state.order = 'seq';
+    syncSeg('filterSeg','all'); syncSeg('orderSeg','seq');
+    resetPos(); uiSave(); switchView('quiz');
+    showToast(`已抽取 ${ids.length} 道「${cs.top.label}」错题开始专攻`);
+  };
+  const bf = document.getElementById('btnDgCauseFilter');
+  if(bf) bf.onclick = () => {
+    state.bookCause = cs.top.k; state.bookType = '全部'; state.bookPaper = 0;
+    fc.open = false; rtOpen = false; uiSave(); switchView('book');
   };
   const b = document.getElementById('btnStatsDue');
   if(b) b.onclick = () => { state.bookPaper = 0; document.getElementById('btnDueReview').click(); };
@@ -1968,12 +2357,14 @@ function syncSeg(id, val){
 
 /* ---------- 事件绑定 ---------- */
 document.getElementById('navQuiz').onclick = () => {
+  state.kpQueue = null; kpQueueName = '';
   if(state.filter === 'wrong') state.queue = null;
   else state.wrongPaper = 0;
   switchView('quiz');
 };
 document.getElementById('navBook').onclick = () => switchView('book');
 document.getElementById('navExam').onclick = () => switchView('exam');
+document.getElementById('navPoints').onclick = () => switchView('points');
 document.getElementById('navStats').onclick = () => switchView('stats');
 document.querySelectorAll('#orderSeg button').forEach(b => b.onclick = () => {
   state.order = b.dataset.v; syncSeg('orderSeg', state.order);
@@ -1981,12 +2372,14 @@ document.querySelectorAll('#orderSeg button').forEach(b => b.onclick = () => {
   resetPos(); render();
 });
 document.querySelectorAll('#filterSeg button').forEach(b => b.onclick = () => {
+  state.kpQueue = null; kpQueueName = '';
   state.filter = b.dataset.v; syncSeg('filterSeg', state.filter);
   if(state.filter === 'wrong'){ state.paper = 0; state.wrongScope = state.type; state.queue = null; }
   else { state.wrongPaper = 0; state.queue = null; }
   resetPos(); render();
 });
 document.getElementById('selPaper').onchange = e => {
+  state.kpQueue = null; kpQueueName = '';
   state.paper = Number(e.target.value); resetPos(); render();
 };
 document.getElementById('btnJump').onclick = () => {
@@ -2027,6 +2420,7 @@ document.getElementById('btnShuffleOpts').onclick = () => {
   uiSave(); syncShuffleBtn(); render();
   showToast(state.shuffleOpts ? '已开启选项乱序：选项字母重新编号，请按答案内容记忆' : '已关闭选项乱序，恢复原选项顺序');
 };
+document.getElementById('btnAutoNext').onclick = toggleAutoNext;
 document.getElementById('btnReveal').onclick = () => {
   const arr = visible(); if(!arr.length) return;
   state.revealed = !state.revealed;
@@ -2070,7 +2464,7 @@ document.getElementById('btnWrongRetest').onclick = () => {
 document.getElementById('btnPracticeSeq').onclick = () => startWrongPractice('seq');
 document.getElementById('btnPracticeRand').onclick = () => startWrongPractice('rand');
 document.getElementById('btnClearBook').onclick = () => {
-  const ids = bookIds();
+  const ids = causeFilteredIds();
   if(!ids.length){ showToast('没有可清空的错题'); return; }
   const label = (state.bookPaper ? '第 ' + state.bookPaper + ' 套 · ' : '') + (state.bookType === '全部' ? '全部' : state.bookType);
   if(!confirm(`确定把【${label}】错题本里的 ${ids.length} 题移出？\n（累计答错次数记录会保留，可撤销）`)) return;
@@ -2079,13 +2473,13 @@ document.getElementById('btnClearBook').onclick = () => {
   showToast(`已移出 ${ids.length} 道错题`, () => { ids.forEach(id => { saved.rec[id].inBook = true; }); persist(); render(); });
 };
 document.getElementById('btnExport').onclick = () => {
-  const ids = sortIds(bookIds(), 'count');
+  const ids = sortIds(causeFilteredIds(), 'count');
   if(!ids.length){ showToast('没有可导出的错题'); return; }
   const label = state.bookType + (state.bookPaper ? ' · 第' + state.bookPaper + '套' : '');
   const lines = [`中国近现代史纲要 · 错题本（${label}）共 ${ids.length} 题`, `导出时间：${new Date().toLocaleString('zh-CN')}`, ''];
   ids.forEach((id, i) => {
     const q = BY_ID[id], r = saved.rec[id];
-    lines.push(`${i+1}. 【${q.type} · 题号 #${id} · 错 ${r.w} 次 · 已连对 ${r.s}/${masterN()} 次】`);
+    lines.push(`${i+1}. 【${q.type} · 题号 #${id} · 错 ${r.w} 次 · 已连对 ${r.s}/${masterN()} 次${causeLabel(id) ? ' · 错因：' + causeLabel(id) : ''}】`);
     lines.push(q.stem);
     if(q.type === '判断题') lines.push('对    错');
     else q.opts.forEach(([k,v]) => lines.push(`${k}. ${v}`));
@@ -2745,7 +3139,7 @@ if(params.get('id')){
 /* ---------- 数据备份 / 恢复 ---------- */
 const DATA_KEYS = [STORE, EXAM_STORE, EX_CFG_STORE, EX_DRAFT, UI_STORE, RT_STORE, NOTES_STORE];
 function dataSummaryHtml(){
-  return `当前数据：错题本 <b>${bookList(null).length}</b> 题 · 已作答 <b>${Object.keys(saved.done || {}).length}</b>/596 题 · 考试记录 <b>${examHist.length}</b> 条 · 打卡 <b>${Object.keys(saved.daily || {}).length}</b> 天 · 个人笔记 <b>${Object.values(notes).filter(v => typeof v === 'string' && v.trim()).length}</b> 条`;
+  return `当前数据：错题本 <b>${bookList(null).length}</b> 题 · 已标错因 <b>${causeStat().tagged}</b> 题 · 已作答 <b>${Object.keys(saved.done || {}).length}</b>/596 题 · 考试记录 <b>${examHist.length}</b> 条 · 打卡 <b>${Object.keys(saved.daily || {}).length}</b> 天 · 个人笔记 <b>${Object.values(notes).filter(v => typeof v === 'string' && v.trim()).length}</b> 条`;
 }
 document.getElementById('btnData').onclick = () => {
   document.getElementById('dataSummary').innerHTML = dataSummaryHtml();
@@ -2755,7 +3149,7 @@ document.getElementById('btnDataClose').onclick = () => { document.getElementByI
 document.getElementById('dataModal').onclick = e => { if(e.target.id === 'dataModal') e.currentTarget.style.display = 'none'; };
 document.addEventListener('keydown', e => {
   if(e.key !== 'Escape') return;
-  ['dataModal','uiModal','noteModal'].forEach(id => {
+  ['dataModal','uiModal','noteModal','keysModal'].forEach(id => {
     const el = document.getElementById(id);
     if(el) el.style.display = 'none';
   });
@@ -2847,6 +3241,17 @@ document.getElementById('uiModal').onclick = e => { if(e.target.id === 'uiModal'
     uiPref[key] = b.dataset.v; applyDisplay(); uiSave();
   });
 });
+document.getElementById('uiAutoOpts').addEventListener('click', e => {
+  const b = e.target.closest('.ui-opt'); if(!b) return;
+  if(b.dataset.v === 'off') uiPref.autoNext = false;
+  else { uiPref.autoNext = true; uiPref.autoDelay = Number(b.dataset.v) || 1500; }
+  applyDisplay(); uiSave();
+});
+document.getElementById('uiWrongOpts').addEventListener('click', e => {
+  const b = e.target.closest('.ui-opt'); if(!b) return;
+  uiPref.autoWrong = b.dataset.v === 'auto' ? 'auto' : 'stay';
+  applyDisplay(); uiSave();
+});
 try {
   const mq = window.matchMedia('(prefers-color-scheme:dark)');
   const onSys = () => { if(uiPref.theme === 'auto') applyDisplay(); };
@@ -2854,11 +3259,521 @@ try {
   else if(mq.addListener) mq.addListener(onSys);
 } catch(e) {}
 
+/* ---------- 知识点速记 · 关键词高亮 ---------- */
+let kpQueueName = '';
+const KP_TOPICS = [
+  ['绪论·历史主线与基本理论','总论','两大历史任务、社会性质与近现代史主线','#64748b',
+   ['两大历史任务','民族独立','人民解放','国家富强','人民幸福','历史任务','历史经验','封建社会','君主专制','中央集权','闭关自守','殖民扩张','资本主义生产方式','工业革命','海禁','自然经济','强军目标','听党指挥','能打胜仗','作风优良','对外开放','基本国策','互利共赢','精神文明','物质文明','计划和市场','本质区别','反腐败','腐败','新常态','大革命失败','国民党统治','资本主义道路','地主阶级','农民阶级','资产阶级','无产阶级','两个凡是','真理标准','实事求是','群众路线','三大法宝','统一战线','武装斗争','近代中国','国情','时代主题']],
+  ['列强侵华与民族危机','1840—1901','列强侵略、不平等条约与半殖民地半封建社会的形成','#dc2626',
+   ['鸦片战争','南京条约','第二次鸦片战争','甲午','马关条约','八国联军','辛丑条约','虎门销烟','林则徐','义和团','三元里','海关','庚子赔款','不平等条约','割占','赔款','势力范围','门户开放','半殖民地半封建','资本-帝国主义','资本帝国主义','侵略','魏源','师夷长技','海国图志','赫德','二十一条','租界','领事裁判权','协定关税','最惠国待遇','传教','清政府','英国人','瓜分','瓦德西']],
+  ['太平天国与洋务运动','1851—1895','农民战争与器物层面的自强求富','#d97706',
+   ['太平天国','天朝田亩制度','资政新篇','洪秀全','洋务运动','自强','求富','中体西用','中学为体','江南制造','福州船政','北洋水师','李鸿章','曾国藩','左宗棠','洋务派','近代企业','民用企业','军事工业','北洋海军','甲午战败']],
+  ['戊戌维新与思想启蒙','1895—1901','制度改良与维新思潮','#0891b2',
+   ['戊戌','维新','康有为','梁启超','谭嗣同','公车上书','百日维新','光绪','严复','天演论','君主立宪','改良派','新政','西学','启蒙']],
+  ['辛亥革命与民国初年','1905—1923','共和革命、帝制终结与北洋政局','#db2777',
+   ['辛亥革命','同盟会','三民主义','兴中会','武昌起义','中华民国','临时约法','孙中山','袁世凯','二次革命','护国','护法','清帝退位','保路','立宪派','复辟帝制','宋教仁','北洋军阀','革命派','共和','新三民主义','联俄','联共','扶助农工','国民党一大']],
+  ['新文化·五四与建党','1915—1923','思想解放、五四运动与中国共产党诞生','#7c3aed',
+   ['新文化运动','民主与科学','五四运动','巴黎和会','马克思主义','李大钊','陈独秀','中共一大','共产党','嘉兴','南湖','工人运动','白话文','十月革命','中国共产党成立','打倒孔家店','鲁迅','胡适','青年','无产阶级','共产主义小组','反帝反封建']],
+  ['国民革命与土地革命','1924—1937','国共合作、武装起义与红军长征','#0d9488',
+   ['国民革命','国共合作','北伐','黄埔','四一二','南昌起义','秋收起义','井冈山','长征','遵义会议','土地革命','苏维埃','红军','九一八','西安事变','蒋介石','反围剿','八七会议','古田会议','星星之火','枪杆子','抗日民族统一战线','张学良','杨虎城','农村包围城市','工农武装割据','右倾','左倾','王明']],
+  ['抗日战争','1931—1945','全民族抗战、两条战线与抗战胜利','#ea580c',
+   ['抗日战争','卢沟桥','七七事变','全面抗战','持久战','台儿庄','平型关','百团大战','敌后战场','正面战场','减租减息','三三制','中共七大','抗战胜利','侵华','沦陷区','陕甘宁','延安','八路军','新四军','日本帝国主义','论持久战','洛川会议','瓦窑堡','新民主主义论','论联合政府','为人民服务','窑洞对']],
+  ['解放战争与新中国成立','1945—1952','两种命运决战与人民政权建立','#4f46e5',
+   ['解放战争','重庆谈判','双十协定','辽沈','淮海','平津','渡江','七届二中全会','共同纲领','开国大典','中华人民共和国成立','土地改革','抗美援朝','西藏和平解放','镇压反革命','新民主主义革命胜利','政协','北平','南京解放','两个务必','民主党派','多党合作','民族区域自治','土地改革法','新中国成立']],
+  ['社会主义改造与制度确立','1949—1956','工业化起步、三大改造与社会主义制度','#16a34a',
+   ['社会主义改造','三大改造','一五','第一个五年计划','和平赎买','公私合营','农业合作化','手工业','1954年宪法','第一届全国人民代表大会','中共八大','社会主义基本制度','社会主义初级阶段','国家资本主义','工业化','统购包销','全行业公私合营','生产合作社','人民代表大会制度','主要矛盾','社会主义经济制度','社会主义制度']],
+  ['社会主义建设探索','1956—1978','曲折探索、建设成就与历史教训','#ca8a04',
+   ['大跃进','人民公社','大炼钢铁','八字方针','国民经济调整','三线建设','两弹一星','文化大革命','反右','整风运动','1975年整顿','四个现代化','论十大关系','正确处理人民内部矛盾','双百方针','独立自主','自力更生','综合平衡','稳步前进','庐山会议','七千人大会','刘少奇','周恩来']],
+  ['改革开放与现代化建设','1978—2012','伟大转折、市场经济与中国特色社会主义','#2563eb',
+   ['十一届三中全会','改革开放','家庭联产承包','经济特区','深圳','珠海','汕头','厦门','浦东新区','社会主义市场经济','邓小平理论','三个代表','科学发展观','加入世贸','WTO','一国两制','香港','澳门','中国特色社会主义','现代化建设','乡镇企业','南方谈话','十二届三中全会','经济体制改革','真理标准','实践是检验真理','十一届六中全会','历史问题的决议','拨乱反正','十四大','十五大','十六大','十七大','三步走','邓小平']],
+  ['新时代与百年奋斗','2012—至今','新时代思想、百年决议与中国式现代化','#9333ea',
+   ['习近平','新时代','十九大','二十大','十九届六中全会','百年奋斗','两个确立','两个维护','中国式现代化','中华民族伟大复兴','新发展理念','共同富裕','脱贫攻坚','全面小康','党史','人类命运共同体','一带一路','乡村振兴','全面深化改革','全面依法治国','全面从严治党','四个全面','五位一体','国家安全','生态文明','高质量发展','新质生产力','全过程人民民主','自我革命','第二个答案','党中央的核心']]
+];
+const KP_KW = {
+  y:{ label:'年代时间', words:['19世纪','20世纪','清末','民国初年','新中国成立初期','改革开放初期','党的十八大以来','新民主主义革命时期','社会主义革命和建设时期'] },
+  e:{ label:'历史事件', words:['鸦片战争','第二次鸦片战争','甲午战争','八国联军侵华','太平天国','洋务运动','戊戌维新','辛亥革命','五四运动','新文化运动','北伐战争','南昌起义','秋收起义','长征','九一八事变','西安事变','卢沟桥事变','全面抗战','抗日战争','解放战争','土地改革','抗美援朝','大跃进','人民公社','文化大革命','改革开放','香港回归','澳门回归','加入世贸','脱贫攻坚','反腐败斗争','国民革命','三大改造','一五计划','五四','护国运动','护法运动','百日维新','公车上书','开国大典','百团大战','台儿庄战役','平型关大捷','重庆谈判','渡江战役'] },
+  c:{ label:'会议文献', words:['中共一大','中共二大','八七会议','古田会议','遵义会议','瓦窑堡会议','洛川会议','中共七大','七届二中全会','中共八大','十一届三中全会','十一届六中全会','十二届三中全会','十四大','十五大','十六大','十七大','十八大','十九大','二十大','十九届六中全会','第一届全国人民代表大会','南京条约','天津条约','北京条约','马关条约','辛丑条约','天朝田亩制度','资政新篇','中华民国临时约法','共同纲领','1954年宪法','双十协定','论持久战','新民主主义论','论联合政府','关于建国以来党的若干历史问题的决议','中华人民共和国宪法','三民主义','新三民主义','毛泽东思想','邓小平理论','三个代表','科学发展观','习近平新时代中国特色社会主义思想','两个务必','两个确立','两个维护','八字方针','双百方针','一国两制','四个全面','五位一体','中国式现代化'] },
+  p:{ label:'关键人物', words:['林则徐','魏源','洪秀全','李鸿章','曾国藩','左宗棠','赫德','康有为','梁启超','谭嗣同','严复','孙中山','袁世凯','宋教仁','陈独秀','李大钊','鲁迅','胡适','毛泽东','周恩来','刘少奇','朱德','邓小平','蒋介石','张学良','杨虎城','江泽民','胡锦涛','习近平','瓦德西'] },
+  h:{ label:'题眼 / 易错', words:['实质','根本目的','根本原因','直接原因','最主要','标志','转折点','开端','起点','首次','第一次','决定性','关键','核心','中心','主体','性质','前提','基础','不属于','不正确','不包括','除外','错误','基本特征','历史任务','主要矛盾','出发点和落脚点','根本保证','重中之重'] }
+};
+const KP_CLS_ORDER = ['h','c','p','e','y'];
+const kpView = { focus:'', query:'', showAll:false, showAllPoints:false,
+  revealed:new Set(), known:new Set(), again:new Set() };
+let kpCache = null, kpReCacheKey = null, kpReCache = null, kpWordMap = null, kpDragMoved = false;
+function kpEscRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function kpBuildMap(){
+  if(kpWordMap) return kpWordMap;
+  const map = {};
+  Object.keys(KP_KW).forEach(cls => KP_KW[cls].words.forEach(w => { if(!map[w]) map[w] = cls; }));
+  kpWordMap = map;
+  return map;
+}
+function kpClassOf(w){
+  const map = kpBuildMap();
+  if(map[w]) return map[w];
+  if(/^(18|19|20)\d{2}年(\d{1,2}月)?$|^\d{1,2}世纪(\d{0,2}年代?)?$/.test(w)) return 'y';
+  return 'c';
+}
+function kpRegex(extra){
+  const key = extra || '';
+  if(kpReCache && kpReCacheKey === key) return kpReCache;
+  const words = Object.keys(kpBuildMap()).slice();
+  if(key && !kpWordMap[key]) words.push(key);
+  words.sort((a,b) => b.length - a.length);
+  const pat = words.map(kpEscRe).join('|') + '|(?:18|19|20)\\d{2}年(?:\\d{1,2}月)?|\\d{1,2}世纪(?:\\d{0,2}年代?)?';
+  kpReCache = new RegExp(pat, 'g'); kpReCacheKey = key;
+  return kpReCache;
+}
+function kpHl(text, extra){
+  if(!uiPref.kpHl && !extra) return esc(text || '');
+  const str = String(text || '');
+  if(!str) return '';
+  const re = kpRegex(extra || '');
+  re.lastIndex = 0;
+  let out = '', last = 0, m;
+  while((m = re.exec(str)) !== null){
+    if(!m[0]){ re.lastIndex++; continue; }
+    out += esc(str.slice(last, m.index));
+    const w = m[0];
+    const cls = (extra && w.toLowerCase() === extra.toLowerCase()) ? 's' : kpClassOf(w);
+    const st = kpView.focus === w ? ' focus' : (kpView.focus ? ' dim' : '');
+    out += `<mark class="kw kw-${cls}${st}" data-kw="${esc(w)}">${esc(w)}</mark>`;
+    last = m.index + w.length;
+  }
+  out += esc(str.slice(last));
+  return out;
+}
+function kpYear(txt){
+  const m = txt.match(/(18\d{2}|19\d{2}|20[0-2]\d)\s*年/);
+  return m ? Number(m[1]) : 0;
+}
+function kpFullText(q){
+  return q.stem + ' ' + (q.exp || '') + ' ' + q.opts.map(o => o[1]).join(' ');
+}
+function kpBuild(){
+  if(kpCache) return kpCache;
+  const yearBands = [[1840,1900,1],[1901,1911,3],[1912,1923,5],[1924,1937,6],[1938,1945,7],[1946,1949,8],[1950,1956,9],[1957,1978,10],[1979,2012,11],[2013,2030,12]];
+  const wordList = Object.keys(kpBuildMap()).filter(w => kpClassOf(w) !== 'h').sort((a,b) => b.length - a.length);
+  const topics = KP_TOPICS.map(t => ({ name:t[0], era:t[1], desc:t[2], accent:t[3], kws:t[4], ids:[] }));
+  ALL.forEach(q => {
+    const txt = kpFullText(q);
+    const scores = topics.map(t => {
+      let s = 0;
+      t.kws.forEach(k => { if(txt.includes(k)) s += k.length >= 4 ? 2 : 1; });
+      return s;
+    });
+    const y = kpYear(q.stem + ' ' + (q.exp || ''));
+    if(y){ const band = yearBands.find(b => y >= b[0] && y <= b[1]); if(band) scores[band[2]] += 1; }
+    let best = 0;
+    scores.forEach((v,i) => { if(v > scores[best]) best = i; });
+    topics[best].ids.push(q.id);
+  });
+  kpCache = topics.map(t => {
+    const done = t.ids.filter(id => saved.done[id] !== undefined).length;
+    const right = t.ids.filter(id => saved.done[id] === 1).length;
+    const wb = t.ids.filter(id => inBook(id)).length;
+    const freq = {};
+    t.ids.forEach(id => {
+      const txt = BY_ID[id].stem + ' ' + (BY_ID[id].exp || '');
+      const hit = wordList.filter(k => txt.includes(k));
+      hit.filter(k => !hit.some(o => o !== k && o.includes(k)))
+         .forEach(k => { freq[k] = (freq[k] || 0) + 1; });
+    });
+    const words = Object.entries(freq).sort((a,b) => b[1] - a[1] || b[0].length - a[0].length).slice(0,16)
+      .map(([w,n]) => ({ w, n, cls: kpClassOf(w) }));
+    return Object.assign(t, { done, right, wb, words, rate: done ? Math.round(right/done*100) : 0 });
+  });
+  return kpCache;
+}
+function kpTopicStat(t){
+  return `<div class="kp-tile-stats"><span>共 <b>${t.ids.length}</b> 题</span>
+    <span>已刷 <b>${t.done}</b></span><span>正确率 <b>${t.done ? t.rate + '%' : '—'}</b></span>
+    <span class="kp-wb">错题 <b>${t.wb}</b></span></div>
+    <div class="kp-mini-track"><div class="kp-mini-fill" style="width:${t.ids.length ? Math.round(t.done/t.ids.length*100) : 0}%"></div></div>`;
+}
+function kpOverviewHtml(){
+  const topics = kpBuild();
+  const totalWb = bookList(null).length;
+  return `<div class="kp-hero">
+      <h2>知识点速记 · 关键词高亮</h2>
+      <div class="sub">596 题按教材主线归入 ${topics.length} 个专题，考点全部取自题库真实解析；点击任意高亮词可聚焦该关键词</div>
+      <div class="kp-legend">
+        ${Object.keys(KP_KW).map(k => `<span class="kp-lg"><i style="background:var(--kw-${k}-bg);border:1px solid var(--kw-${k}-line)"></i>${KP_KW[k].label}</span>`).join('')}
+        <span class="kp-lg"><i style="background:var(--kw-s-bg);border:1px solid var(--kw-s-line)"></i>搜索命中</span>
+      </div>
+    </div>
+    ${kpToolsHtml()}
+    <div id="kpResults"></div>
+    <div class="kp-bar"><strong style="font-size:15px">专题目录</strong><span class="sub">错题本共 ${totalWb} 题 · 选择专题查看考点速记与关联真题</span></div>
+    <div class="kp-grid">${topics.map((t,i) => `
+      <div class="kp-tile" data-topic="${esc(t.name)}" style="--accent:${t.accent}">
+        <div class="kp-tile-head"><span class="kp-idx">${String(i+1).padStart(2,'0')}</span><span class="kp-era">${esc(t.era)}</span></div>
+        <h3>${esc(t.name)}</h3>
+        <div class="kp-desc">${esc(t.desc)}</div>
+        ${kpTopicStat(t)}
+        <div class="kp-tags">${t.words.slice(0,4).map(w => `<span class="kp-tag">${esc(w.w)}</span>`).join('')}</div>
+      </div>`).join('')}</div>`;
+}
+function kpOrderedWords(t){
+  const order = (uiPref.kpOrder && uiPref.kpOrder[t.name]) || [];
+  const hidden = new Set((uiPref.kpHidden && uiPref.kpHidden[t.name]) || []);
+  const vis = t.words.filter(w => !hidden.has(w.w));
+  vis.sort((a,b) => {
+    const ia = order.indexOf(a.w), ib = order.indexOf(b.w);
+    if(ia >= 0 && ib >= 0) return ia - ib;
+    if(ia >= 0) return -1;
+    if(ib >= 0) return 1;
+    return 0;
+  });
+  return { vis, hidden: t.words.length - vis.length, custom: order.length > 0 };
+}
+function kpHideWord(topic, w){
+  if(!uiPref.kpHidden[topic]) uiPref.kpHidden[topic] = [];
+  if(!uiPref.kpHidden[topic].includes(w)) uiPref.kpHidden[topic].push(w);
+  uiSave(); renderPointsView();
+  showToast(`已隐藏「${w}」，可点「恢复隐藏词」找回`);
+}
+function kpBindDrag(container, topic){
+  let el = null, ph = null, pid = null, sx = 0, sy = 0, gx = 0, gy = 0, moved = false;
+  container.addEventListener('pointerdown', e => {
+    if(e.button && e.button !== 0) return;
+    if(e.target.closest('.kp-card-x')) return;
+    const card = e.target.closest('.kp-card');
+    if(!card) return;
+    const r = card.getBoundingClientRect();
+    el = card; pid = e.pointerId; sx = e.clientX; sy = e.clientY;
+    gx = e.clientX - r.left; gy = e.clientY - r.top; moved = false;
+    try { container.setPointerCapture(pid); } catch(err) {}
+  });
+  container.addEventListener('pointermove', e => {
+    if(!el || e.pointerId !== pid) return;
+    if(!moved){
+      if(Math.hypot(e.clientX - sx, e.clientY - sy) < 6) return;
+      moved = true; kpDragMoved = true;
+      ph = document.createElement('div');
+      ph.className = 'kp-card-ph';
+      ph.style.width = el.offsetWidth + 'px';
+      ph.style.height = el.offsetHeight + 'px';
+      ph.dataset.kw = el.dataset.kw;
+      el.parentNode.insertBefore(ph, el);
+      el.style.width = el.offsetWidth + 'px';
+      el.style.position = 'fixed';
+      el.style.margin = '0';
+      el.classList.add('dragging');
+      container.classList.add('drag-on');
+      document.body.style.userSelect = 'none';
+    }
+    e.preventDefault();
+    el.style.left = (e.clientX - gx) + 'px';
+    el.style.top = (e.clientY - gy) + 'px';
+    const cards = [...container.querySelectorAll('.kp-card:not(.dragging)')];
+    let best = null, after = false, bestD = Infinity;
+    cards.forEach(c => {
+      const r = c.getBoundingClientRect();
+      const cx = r.left + r.width/2, cy = r.top + r.height/2;
+      const inside = e.clientX >= r.left - 4 && e.clientX <= r.right + 4 && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4;
+      const d = inside ? 0 : Math.hypot(e.clientX - cx, e.clientY - cy);
+      if(d < bestD){
+        bestD = d; best = c;
+        after = (Math.abs(e.clientY - cy) < r.height/2 && Math.abs(e.clientX - cx) < r.width/2)
+          ? (e.clientX > cx) : (e.clientY > cy);
+      }
+    });
+    if(best && bestD < 110){
+      if(after) best.parentNode.insertBefore(ph, best.nextSibling);
+      else best.parentNode.insertBefore(ph, best);
+    } else if(cards.length) container.appendChild(ph);
+  });
+  function finish(e){
+    if(!el) return;
+    try { container.releasePointerCapture(pid); } catch(err) {}
+    document.body.style.userSelect = '';
+    container.classList.remove('drag-on');
+    if(moved){
+      const order = [...container.querySelectorAll('.kp-card-ph,.kp-card:not(.dragging)')].map(x => x.dataset.kw).filter(Boolean);
+      uiPref.kpOrder[topic] = order;
+      uiSave(); renderPointsView();
+      showToast('高频词卡片顺序已保存');
+      setTimeout(() => { kpDragMoved = false; }, 80);
+    }
+    el = null; ph = null; pid = null; moved = false;
+  }
+  container.addEventListener('pointerup', finish);
+  container.addEventListener('pointercancel', finish);
+}
+function kpToolsHtml(){
+  return `<div class="kp-tools">
+      <input type="text" id="kpSearch" placeholder="跨全部考点与题干检索关键词，实时高亮…" value="${esc(kpView.query)}">
+      <label class="kp-switch"><input type="checkbox" id="kpHlOn" ${uiPref.kpHl ? 'checked' : ''}>关键词高亮</label>
+      <label class="kp-switch"><input type="checkbox" id="kpWrongOn" ${uiPref.kpWrong ? 'checked' : ''}>只看错题范围</label>
+      <label class="kp-switch"><input type="checkbox" id="kpCoverOn" ${uiPref.kpCover ? 'checked' : ''}>遮盖背诵</label>
+    </div>`;
+}
+function kpPointsHtml(t){
+  const i = kpBuild().indexOf(t);
+  const points = [];
+  const seen = new Set();
+  t.ids.forEach(id => {
+    const q = BY_ID[id];
+    if(uiPref.kpWrong && !inBook(id)) return;
+    if(!q.exp || q.exp.length < 10) return;
+    const key = q.exp.slice(0, 22).replace(/[\s，。；：、（）()]/g, '');
+    if(seen.has(key)) return;
+    seen.add(key);
+    let weight = 0;
+    t.kws.forEach(k => { if(q.exp.includes(k) || q.stem.includes(k)) weight += 2; });
+    if(/实质|根本|标志|转折|主要|不属于|不正确|核心|关键|原因/.test(q.stem + q.exp)) weight += 3;
+    if(inBook(id)) weight += 4;
+    if((q.papers || []).length >= 4) weight += 1;
+    points.push({ id, exp:q.exp, weight });
+  });
+  points.sort((a,b) => b.weight - a.weight || a.id - b.id);
+  const qs = t.ids.filter(id => !uiPref.kpWrong || inBook(id));
+  const shownQs = kpView.showAll ? qs : qs.slice(0, 20);
+  const cw = kpOrderedWords(t);
+  const shownPoints = kpView.showAllPoints ? points : points.slice(0, 18);
+  return `<div class="kp-bar">
+      <button class="btn sm" id="kpBack">← 全部专题</button>
+      <div style="display:flex;gap:6px">
+        <button class="btn sm" id="kpPrev" ${i <= 0 ? 'disabled' : ''}>上一专题</button>
+        <button class="btn sm" id="kpNext" ${i >= kpBuild().length - 1 ? 'disabled' : ''}>下一专题</button>
+      </div>
+    </div>
+    <div class="kp-detail-head" style="--accent:${t.accent}">
+      <div>
+        <h2><span class="kp-dot"></span>${esc(t.name)} <span class="kp-era">${esc(t.era)}</span></h2>
+        <div class="sub">${esc(t.desc)} · 共 ${t.ids.length} 题 · 已刷 ${t.done} · 正确率 ${t.done ? t.rate + '%' : '—'} · 错题 ${t.wb}</div>
+      </div>
+      <div class="kp-acts">
+        <button class="btn primary" id="kpPractice" ${t.ids.length ? '' : 'disabled'}>刷本专题（${t.ids.length} 题）</button>
+        <button class="btn" id="kpQuick10" ${t.ids.length ? '' : 'disabled'}>随机速练 ${Math.min(10, t.ids.length)} 题</button>
+        <button class="btn" id="kpWrongTest" ${t.wb ? '' : 'disabled'}>专题错题再测（${t.wb} 题）</button>
+      </div>
+    </div>
+    ${kpToolsHtml()}
+    <div id="kpResults"></div>
+    ${kpView.focus ? `<div class="kp-focus-bar"><span>已聚焦关键词「${esc(kpView.focus)}」，其余高亮已淡化</span><button class="btn sm" id="kpClearFocus">取消聚焦</button></div>` : ''}
+    <div class="kp-sec" id="kpCloudSec">
+      <div class="kp-sec-title"><h3>高频关键词卡片</h3>
+        <div class="kp-sec-acts"><span class="sub">拖动排序 · 点击聚焦 · × 隐藏</span>
+          ${cw.hidden ? `<button class="btn sm" id="kpRestoreWords">恢复 ${cw.hidden} 个隐藏词</button>` : ''}
+          ${cw.custom ? '<button class="btn sm" id="kpResetOrder">重置排序</button>' : ''}
+        </div></div>
+      <div class="kp-cloud" id="kpCloud">${cw.vis.map(w => `<div class="kp-card kw-${w.cls}${kpView.focus === w.w ? ' on' : ''}" data-kw="${esc(w.w)}" tabindex="0" title="按住拖动可排序，点击聚焦「${esc(w.w)}」"><span class="kp-handle" aria-hidden="true">⋮⋮</span><span>${esc(w.w)}</span><small>×${w.n}</small><button class="kp-card-x" data-hide="${esc(w.w)}" title="隐藏此词" aria-label="隐藏此词">×</button></div>`).join('') || '<span class="kp-empty">暂无高频词，可点右上角恢复隐藏词</span>'}</div>
+    </div>
+    <div class="kp-sec">
+      <div class="kp-sec-title"><h3>核心考点速记</h3><span class="sub">按题眼与错题权重排序 · 点击 #题号 定位原题${uiPref.kpCover ? ' · 先回忆再点开对照，自评后可直接专攻' : ''}</span></div>
+      ${uiPref.kpCover ? '<div class="kp-cover-note" id="kpCoverBar"></div>' : ''}
+      <div class="kp-points">${shownPoints.map(p => `
+        <div class="kp-point${uiPref.kpCover && !kpView.revealed.has(p.id) ? ' cv' : ''}${kpView.known.has(p.id) ? ' known' : ''}${kpView.again.has(p.id) ? ' again' : ''}" data-cid="${p.id}">
+          <div class="kp-point-txt">${kpHl(p.exp)}</div>
+          <div class="kp-point-meta"><button class="kp-ref" data-id="${p.id}">#${p.id}</button>${inBook(p.id) ? '<span class="kp-err">易错</span>' : ''}
+            ${uiPref.kpCover ? `<div class="kp-self"><button data-self="known" class="${kpView.known.has(p.id) ? 'on' : ''}">✓ 记住了</button><button data-self="again" class="${kpView.again.has(p.id) ? 'again-on' : ''}">再练</button></div>` : ''}</div>
+        </div>`).join('') || '<div class="kp-empty">当前筛选下暂无考点条目</div>'}</div>
+      ${points.length > 18 ? `<div style="margin-top:12px"><button class="btn sm" id="kpTogglePoints">${kpView.showAllPoints ? '收起部分考点' : '展开全部 ' + points.length + ' 条考点'}</button></div>` : ''}
+    </div>
+    <div class="kp-sec">
+      <div class="kp-sec-title"><h3>关联真题</h3><span class="sub">显示 ${shownQs.length} / ${qs.length} 题 · 点击条目进入刷题</span></div>
+      <div class="kp-qs">${shownQs.map(id => {
+        const q = BY_ID[id], r = saved.rec[id], ans = (q.ansText || '').replace(/^[A-D][.、．\s]*/, '').trim();
+        return `<div class="kp-q" data-id="${id}"><div class="kp-q-head"><b>#${id}</b><span>${esc(q.type)}</span>
+          ${r && r.w ? `<span class="kp-err">错 ${r.w} 次</span>` : ''}
+          ${saved.done[id] === 1 ? '<span style="color:var(--ok)">已答对</span>' : ''}</div>
+          <div class="kp-q-stem">${kpHl(q.stem)}</div>
+          ${ans ? `<div class="kp-q-ans"><span>正确答案</span>${kpHl(ans)}</div>` : ''}</div>`;
+      }).join('') || '<div class="kp-empty">当前筛选下暂无题目</div>'}</div>
+      ${qs.length > 20 ? `<div style="margin-top:12px"><button class="btn sm" id="kpToggleQs">${kpView.showAll ? '收起部分题目' : '展开全部 ' + qs.length + ' 题'}</button></div>` : ''}
+    </div>`;
+}
+function kpRenderResults(){
+  const box = document.getElementById('kpResults');
+  if(!box) return;
+  const q = kpView.query;
+  if(!q){ box.innerHTML = ''; return; }
+  const hits = ALL.filter(x => kpFullText(x).toLowerCase().includes(q.toLowerCase())).slice(0, 40);
+  const total = ALL.filter(x => kpFullText(x).toLowerCase().includes(q.toLowerCase())).length;
+  box.innerHTML = `<div class="kp-sec"><div class="kp-sec-title"><h3>检索「${esc(q)}」</h3>
+      <span class="sub">全库匹配 ${total} 题${total > 40 ? '（显示前 40 题）' : ''} · 点击跳题</span></div>
+      <div class="kp-qs">${hits.map(x => `<div class="kp-q" data-id="${x.id}"><div class="kp-q-head"><b>#${x.id}</b><span>${esc(x.type)}</span>${inBook(x.id) ? '<span class="kp-err">错题本</span>' : ''}</div>
+        <div class="kp-q-stem">${kpHl(x.stem, q)}</div>${x.exp ? `<div class="kp-q-ans"><span>解析</span>${kpHl(x.exp, q)}</div>` : ''}</div>`).join('') || '<div class="kp-empty">没有匹配的题目或解析</div>'}</div></div>`;
+}
+function kpUpdateCoverBar(){
+  const bar = document.getElementById('kpCoverBar');
+  if(!bar) return;
+  const k = kpView.known.size, a = kpView.again.size;
+  const cv = document.querySelectorAll('#viewPoints .kp-point.cv').length;
+  bar.innerHTML = `<span>遮盖背诵中 · 还有 <b>${cv}</b> 条未揭开 · 已记住 <b>${k}</b> 条 · 待再练 <b>${a}</b> 条</span>
+    <span style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn sm" data-cover="all">全部揭开</button>
+      <button class="btn sm" data-cover="reset">重新遮盖</button>
+      ${a ? `<button class="btn sm primary" data-cover="practice">练习待再练 ${a} 题</button>` : ''}
+    </span>`;
+}
+function kpSetFocus(w){
+  kpView.focus = (kpView.focus === w) ? '' : w;
+  renderPointsView();
+}
+function kpJumpQuestion(id){
+  state.view = 'quiz'; state.paper = 0; state.filter = 'all'; state.queue = null;
+  state.kpQueue = null; kpQueueName = '';
+  syncSeg('filterSeg', 'all'); uiSave();
+  jumpTo(id);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderPointsView(){
+  const box = document.getElementById('viewPoints');
+  const topics = kpBuild();
+  const cur = topics.find(t => t.name === uiPref.kpTopic);
+  box.innerHTML = cur ? kpPointsHtml(cur) : kpOverviewHtml();
+  kpRenderResults();
+  kpUpdateCoverBar();
+  const inp = document.getElementById('kpSearch');
+  if(inp) inp.oninput = e => { kpView.query = e.target.value.trim(); kpRenderResults(); };
+  const hlOn = document.getElementById('kpHlOn');
+  if(hlOn) hlOn.onchange = e => { uiPref.kpHl = e.target.checked; uiSave(); renderPointsView(); };
+  const woOn = document.getElementById('kpWrongOn');
+  if(woOn) woOn.onchange = e => { uiPref.kpWrong = e.target.checked; uiSave(); renderPointsView(); };
+  const cvOn = document.getElementById('kpCoverOn');
+  if(cvOn) cvOn.onchange = e => {
+    uiPref.kpCover = e.target.checked; kpView.revealed.clear(); uiSave(); renderPointsView();
+    showToast(uiPref.kpCover ? '已开启遮盖背诵：先回忆，再点击条文揭开对照' : '已关闭遮盖背诵');
+  };
+  const back = document.getElementById('kpBack');
+  if(back) back.onclick = () => { uiPref.kpTopic = ''; kpView.focus = ''; kpView.showAll = false; uiSave(); renderPointsView(); };
+  const prev = document.getElementById('kpPrev'), next = document.getElementById('kpNext');
+  if(prev) prev.onclick = () => { const i = topics.indexOf(cur); if(i > 0){ uiPref.kpTopic = topics[i-1].name; kpView.focus = ''; kpView.showAll = false; uiSave(); renderPointsView(); window.scrollTo({top:0,behavior:'smooth'}); } };
+  if(next) next.onclick = () => { const i = topics.indexOf(cur); if(i < topics.length-1){ uiPref.kpTopic = topics[i+1].name; kpView.focus = ''; kpView.showAll = false; uiSave(); renderPointsView(); window.scrollTo({top:0,behavior:'smooth'}); } };
+  const cf = document.getElementById('kpClearFocus');
+  if(cf) cf.onclick = () => { kpView.focus = ''; renderPointsView(); };
+  const tq = document.getElementById('kpToggleQs');
+  if(tq) tq.onclick = () => { kpView.showAll = !kpView.showAll; renderPointsView(); };
+  const tqp = document.getElementById('kpTogglePoints');
+  if(tqp) tqp.onclick = () => { kpView.showAllPoints = !kpView.showAllPoints; renderPointsView(); };
+  const rw = document.getElementById('kpRestoreWords');
+  if(rw) rw.onclick = () => { delete uiPref.kpHidden[cur.name]; uiSave(); renderPointsView(); showToast('已恢复隐藏的高频词'); };
+  const ro = document.getElementById('kpResetOrder');
+  if(ro) ro.onclick = () => { delete uiPref.kpOrder[cur.name]; uiSave(); renderPointsView(); showToast('已恢复按频次排序'); };
+  const cloud = document.getElementById('kpCloud');
+  if(cloud && cur){
+    kpBindDrag(cloud, cur.name);
+    cloud.addEventListener('keydown', e => {
+      if(e.key !== 'Enter' && e.key !== ' ') return;
+      if(e.target.closest('.kp-card-x')) return;
+      const card = e.target.closest('.kp-card');
+      if(card){ e.preventDefault(); kpSetFocus(card.dataset.kw); }
+    });
+  }
+  const prac = document.getElementById('kpPractice');
+  if(prac) prac.onclick = () => {
+    state.kpQueue = cur.ids.slice(); kpQueueName = cur.name;
+    state.paper = 0; state.filter = 'all'; state.order = 'seq';
+    syncSeg('orderSeg','seq'); syncSeg('filterSeg','all');
+    resetPos(); uiSave(); switchView('quiz');
+  };
+  const q10 = document.getElementById('kpQuick10');
+  if(q10) q10.onclick = () => {
+    const n = Math.min(10, cur.ids.length);
+    state.kpQueue = shuffle(cur.ids.slice()).slice(0, n);
+    kpQueueName = cur.name + ' · 随机速练';
+    state.paper = 0; state.filter = 'all'; state.order = 'seq';
+    syncSeg('orderSeg','seq'); syncSeg('filterSeg','all');
+    resetPos(); uiSave(); switchView('quiz');
+  };
+  const wt = document.getElementById('kpWrongTest');
+  if(wt) wt.onclick = () => {
+    const wrong = cur.ids.filter(id => inBook(id));
+    if(!wrong.length){ showToast('本专题暂无错题'); return; }
+    rt.ids = wrong.slice(); rt.scope = '知识点：' + cur.name; rt.paper = 0;
+    rt.count = Math.min(10, wrong.length);
+    fc.open = false; rtOpen = true; state.view = 'book'; uiSave();
+    if(rtDraw()){ renderBookView(); window.scrollTo({top:0,behavior:'smooth'}); showToast(`已抽取本专题错题 ${rt.qs.length} 题开始再测`); }
+  };
+  box.onclick = e => {
+    const ca = e.target.closest('[data-cover]');
+    if(ca){
+      const act = ca.dataset.cover;
+      if(act === 'all'){
+        document.querySelectorAll('#viewPoints .kp-point.cv').forEach(p => { kpView.revealed.add(Number(p.dataset.cid)); p.classList.remove('cv'); });
+        kpUpdateCoverBar();
+      } else if(act === 'reset'){
+        kpView.revealed.clear();
+        document.querySelectorAll('#viewPoints .kp-point').forEach(p => p.classList.add('cv'));
+        kpUpdateCoverBar();
+      } else if(act === 'practice'){
+        const ids = [...kpView.again].filter(id => BY_ID[id]);
+        if(!ids.length) return;
+        state.kpQueue = shuffle(ids); kpQueueName = '遮盖背诵 · 待再练考点';
+        state.paper = 0; state.filter = 'all'; state.order = 'seq';
+        syncSeg('orderSeg','seq'); syncSeg('filterSeg','all');
+        resetPos(); uiSave(); switchView('quiz');
+        showToast(`已抽取 ${ids.length} 道未记住的考点对应题目开始专攻`);
+      }
+      return;
+    }
+    const selfBtn = e.target.closest('[data-self]');
+    if(selfBtn){
+      const p = selfBtn.closest('.kp-point'); if(!p) return;
+      const id = Number(p.dataset.cid);
+      if(selfBtn.dataset.self === 'known'){ kpView.known.add(id); kpView.again.delete(id); }
+      else { kpView.again.add(id); kpView.known.delete(id); }
+      p.classList.toggle('known', kpView.known.has(id));
+      p.classList.toggle('again', kpView.again.has(id));
+      p.querySelectorAll('[data-self]').forEach(b => {
+        b.classList.toggle('on', b.dataset.self === 'known' && kpView.known.has(id));
+        b.classList.toggle('again-on', b.dataset.self === 'again' && kpView.again.has(id));
+      });
+      kpUpdateCoverBar();
+      return;
+    }
+    const cvText = e.target.closest('.kp-point.cv .kp-point-txt');
+    if(cvText){
+      const p = cvText.closest('.kp-point');
+      kpView.revealed.add(Number(p.dataset.cid)); p.classList.remove('cv');
+      kpUpdateCoverBar();
+      return;
+    }
+    const hideBtn = e.target.closest('.kp-card-x');
+    if(hideBtn && cur){ e.stopPropagation(); kpHideWord(cur.name, hideBtn.dataset.hide); return; }
+    const mark = e.target.closest('mark.kw');
+    if(mark){ kpSetFocus(mark.dataset.kw); return; }
+    const card = e.target.closest('.kp-card');
+    if(card && !kpDragMoved){ kpSetFocus(card.dataset.kw); return; }
+    const tile = e.target.closest('.kp-tile');
+    if(tile){ uiPref.kpTopic = tile.dataset.topic; kpView.query = ''; kpView.focus = ''; kpView.showAll = false; uiSave(); renderPointsView(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+    const item = e.target.closest('[data-id]');
+    if(item && (item.classList.contains('kp-q') || item.classList.contains('kp-ref'))){ kpJumpQuestion(Number(item.dataset.id)); }
+  };
+}
 /* 回到顶部按钮随滚动显隐 */
 const topBtn = document.getElementById('topBtn');
 function syncTopBtn(){ topBtn.classList.toggle('show', window.scrollY > 360); }
 window.addEventListener('scroll', syncTopBtn, {passive:true});
 syncTopBtn();
+/* ---------- 快捷键面板与全局快捷导航 ---------- */
+document.getElementById('btnKeys').onclick = () => { document.getElementById('keysModal').style.display = 'flex'; };
+document.getElementById('btnKeysClose').onclick = () => { document.getElementById('keysModal').style.display = 'none'; };
+document.getElementById('keysModal').onclick = e => { if(e.target.id === 'keysModal') e.currentTarget.style.display = 'none'; };
+document.addEventListener('keydown', e => {
+  if(e.ctrlKey || e.metaKey) return;
+  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName) || e.target.isContentEditable) return;
+  const anyModal = ['dataModal','uiModal','noteModal','keysModal'].some(id => {
+    const el = document.getElementById(id); return el && el.style.display !== 'none';
+  });
+  if(anyModal) return;
+  if(e.altKey && e.key >= '1' && e.key <= '5'){
+    e.preventDefault();
+    switchView(['quiz','book','exam','points','stats'][Number(e.key) - 1]);
+  } else if(e.altKey && (e.key === 'n' || e.key === 'N')){
+    e.preventDefault(); toggleAutoNext();
+  } else if(!e.altKey && e.key === '/'){
+    e.preventDefault();
+    if(state.view !== 'points') switchView('points');
+    const inp = document.getElementById('kpSearch');
+    if(inp) inp.focus();
+  } else if(e.key === 'Escape' && state.view === 'points' && (kpView.focus || kpView.query)){
+    kpView.focus = ''; kpView.query = ''; renderPointsView();
+  }
+});
 </script>
 </body>
 </html>
