@@ -22,6 +22,7 @@
   --surface:#fff; --soft:#f1f5f9; --soft2:#f8fafc; --nav-bg:rgba(245,247,250,.92); --line-soft:rgba(226,232,240,.85);
   --ink2:#334155; --ink3:#475569; --warn-soft:#fffbeb; --warn-line:#fde68a; --warn-deep:#b45309;
   --exp-bg:#e0e7ff; --exp-ink:#3730a3; --bar-bg:#e2e8f0; --ok-deep:#166534; --bad-deep:#991b1b;
+  --ans:#dc2626; --ans-soft:#fff1f2; --ans-deep:#b91c1c; --ans-line:#fecdd3;
   --kw-y-bg:#eef2ff; --kw-y-fg:#4338ca; --kw-y-line:#c7d2fe;
   --kw-e-bg:#fff7ed; --kw-e-fg:#c2410c; --kw-e-line:#fed7aa;
   --kw-c-bg:#eff6ff; --kw-c-fg:#1d4ed8; --kw-c-line:#bfdbfe;
@@ -43,6 +44,7 @@ html[data-theme="dark"]{
   --brand:#60a5fa; --brand-soft:#183659; --ok:#4ade80; --ok-soft:#14372b; --ok-deep:#86efac;
   --bad:#f87171; --bad-soft:#451e24; --bad-deep:#fca5a5; --warn:#fbbf24;
   --warn-soft:#3d2e12; --warn-line:#78561b; --warn-deep:#fcd34d; --exp-bg:#312e81; --exp-ink:#c7d2fe;
+  --ans:#fb7185; --ans-soft:#4a1d28; --ans-deep:#fda4af; --ans-line:#9f1239;
   --ink2:#cbd5e1; --ink3:#94a3b8; --bar-bg:#334155; --shadow:0 2px 12px rgba(0,0,0,.35);
   --kw-y-bg:#312e81; --kw-y-fg:#c7d2fe; --kw-y-line:#6366f1;
   --kw-e-bg:#4a2a12; --kw-e-fg:#fdba74; --kw-e-line:#9a3412;
@@ -129,11 +131,16 @@ select:focus,input:focus{outline:2px solid #bfdbfe;border-color:var(--brand)}
 .opt .key{flex:0 0 24px;height:24px;border-radius:6px;background:var(--soft);color:var(--ink3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
 .opt.sel{border-color:var(--brand);background:var(--brand-soft)}
 .opt.sel .key{background:var(--brand);color:#fff}
-.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
-.opt.correct .key{background:var(--ok);color:#fff}
-.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.opt.wrong .key{background:var(--bad);color:#fff}
+.opt.correct{border-color:var(--ans);background:var(--ans-soft)}
+.opt.correct .key{background:var(--ans);color:#fff}
+.opt.correct .txt{color:var(--ans-deep);font-weight:600}
+.opt.wrong{border-color:var(--warn);background:var(--warn-soft)}
+.opt.wrong .key{background:var(--warn);color:#fff}
+html[data-theme="dark"] .opt.correct{background:var(--ans-soft)}
+html[data-theme="dark"] .opt.wrong{background:var(--warn-soft)}
+html[data-theme="dark"] .opt.wrong .key{color:#422006}
 .opt .txt{flex:1;font-size:15px}
+.ans-txt{color:var(--ans-deep);font-weight:700}
 .opt.disabled{cursor:default}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
 .qprog{font-size:12px;color:var(--muted);margin-left:auto}
@@ -141,7 +148,7 @@ select:focus,input:focus{outline:2px solid #bfdbfe;border-color:var(--brand)}
 .feedback.show{display:block}
 .feedback.ok{background:var(--ok-soft);border:1px solid #bbf7d0;color:#166534}
 .feedback.bad{background:var(--bad-soft);border:1px solid #fecaca;color:#991b1b}
-.feedback .ans-line{margin-top:6px;font-weight:600;line-height:1.7}
+.feedback .ans-line{display:block;width:fit-content;max-width:100%;margin-top:6px;font-weight:700;line-height:1.7;color:var(--ans-deep);background:var(--card);border:1px solid var(--ans-line);border-radius:6px;padding:2px 9px}
 .feedback .exp{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(100,116,139,.35);line-height:1.75;font-weight:400;color:var(--ink2)}
 .feedback .exp-tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;margin-right:7px;border-radius:5px;background:var(--exp-bg);color:var(--exp-ink);vertical-align:1px}
 .feedback .extra{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(100,116,139,.35);font-size:13px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -176,8 +183,9 @@ kbd{background:var(--soft);border:1px solid var(--line);border-radius:4px;paddin
 .bdetail{margin-top:11px;border-top:1px dashed var(--line);padding-top:11px}
 .bdetail .opt{font-size:14px;padding:8px 12px;margin-bottom:6px;cursor:default}
 .bdetail .opt:hover{background:#fff;border-color:var(--line)}
-.bdetail .opt.correct:hover{border-color:var(--ok);background:var(--ok-soft)}
+.bdetail .opt.correct:hover{border-color:var(--ans);background:var(--ans-soft)}
 .bdetail .ansline{font-size:13px;font-weight:600;margin-bottom:8px}
+.bdetail .ansline .ans-txt{background:var(--ans-soft);border:1px solid var(--ans-line);border-radius:5px;padding:0 6px}
 .bdetail .exp{font-size:13px;color:#334155;line-height:1.75;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .bdetail .exp-tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;margin-right:7px;border-radius:5px;background:var(--exp-bg);color:var(--exp-ink)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#1e293b;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 24px rgba(15,23,42,.28);z-index:99;opacity:0;pointer-events:none;transition:.2s;max-width:92vw}
@@ -236,10 +244,13 @@ kbd{background:var(--soft);border:1px solid var(--line);border-radius:4px;paddin
 .ex-q .opt.disabled{cursor:default}
 .ex-q .opt.sel{border-color:var(--brand);background:var(--brand-soft)}
 .ex-q .opt.sel .key{background:var(--brand);color:#fff}
-.ex-q .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
-.ex-q .opt.correct .key{background:var(--ok);color:#fff}
-.ex-q .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.ex-q .opt.wrong .key{background:var(--bad);color:#fff}
+.ex-q .opt.correct{border-color:var(--ans);background:var(--ans-soft)}
+.ex-q .opt.correct .key{background:var(--ans);color:#fff}
+.ex-q .opt.correct .txt{color:var(--ans-deep);font-weight:600}
+.ex-q .opt.wrong{border-color:var(--warn);background:var(--warn-soft)}
+.ex-q .opt.wrong .key{background:var(--warn);color:#fff}
+html[data-theme="dark"] .ex-q .opt.wrong .key{color:#422006}
+.ex-q .eq-fb b.ans-txt{background:var(--card);border:1px solid var(--ans-line);border-radius:5px;padding:0 6px}
 .ex-q .eq-fb{margin-top:11px;border-top:1px dashed var(--line);padding-top:10px;font-size:13px;line-height:1.75}
 .ex-q .eq-fb .good{color:var(--ok);font-weight:700}
 .ex-q .eq-fb .bad{color:var(--bad);font-weight:700}
@@ -326,7 +337,7 @@ kbd{background:var(--soft);border:1px solid var(--line);border-radius:4px;paddin
 .fc-card.flipped .fc-tag{color:var(--ok)}
 .fc-stem{margin-top:18px;font-weight:600;white-space:pre-wrap}
 .fc-hint{margin-top:auto;padding-top:22px;font-size:12px;color:var(--muted)}
-.fc-ans{margin-top:14px;font-size:calc(15px * var(--fs));font-weight:700;color:var(--ok)}
+.fc-ans{margin-top:14px;font-size:calc(15px * var(--fs));font-weight:700;color:var(--ans-deep)}
 .fc-opts{margin-top:12px;display:flex;flex-direction:column;gap:7px}
 .fc-opts .opt{cursor:default}
 .fc-exp{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);color:var(--ink2)}
@@ -588,7 +599,7 @@ html[data-theme="dark"] .kp-card-x:hover{background:rgba(255,255,255,.12)}
 .kp-q-head{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:11px;color:var(--muted);margin-bottom:5px}
 .kp-q-head b{color:var(--brand);font-variant-numeric:tabular-nums}
 .kp-q-stem{font-size:calc(13.5px * var(--fs));line-height:var(--lh);color:var(--ink)}
-.kp-q-ans{font-size:12px;color:var(--ok-deep);margin-top:5px;line-height:1.55}
+.kp-q-ans{font-size:12px;color:var(--ans-deep);font-weight:600;margin-top:5px;line-height:1.55}
 .kp-q-ans span{color:var(--muted);margin-right:4px}
 /* 关键词高亮：五类语义色 + 可点击聚焦 */
 mark.kw{--kw-bg:var(--kw-c-bg);--kw-fg:var(--kw-c-fg);--kw-line:var(--kw-c-line);
@@ -666,8 +677,9 @@ html[data-theme="dark"] .kp-point.cv .kp-point-txt::after{color:#cbd5e1;backgrou
 .md-more{margin-top:9px}
 .md-empty{font-size:12.5px;color:var(--muted);padding:6px 0}
 /* 知识点原题详解卡 */
-.kd-ans{display:flex;gap:7px;align-items:baseline;margin-top:6px;font-size:calc(12px * var(--fs));color:var(--ok-deep);line-height:1.65}
-.kd-ans > span{flex-shrink:0;font-weight:700;font-size:10.5px;padding:1px 6px;border-radius:5px;background:var(--ok-soft);border:1px solid var(--ok);color:var(--ok-deep)}
+.kd-ans{display:flex;gap:7px;align-items:baseline;margin-top:6px;font-size:calc(12px * var(--fs));color:var(--ans-deep);font-weight:600;line-height:1.65}
+.kd-ans > span{flex-shrink:0;font-weight:700;font-size:10.5px;padding:1px 6px;border-radius:5px;background:var(--ans-soft);border:1px solid var(--ans-line);color:var(--ans-deep)}
+.kd-ans mark.kw{background:var(--ans-soft);color:var(--ans-deep);border-bottom-color:var(--ans-line)}
 .kd-btn{border:1px solid var(--brand);background:var(--brand-soft);color:var(--brand);border-radius:7px;padding:2px 9px;font-size:11px;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0}
 .kd-btn:hover{filter:brightness(.96)}
 .kd-box{display:none;margin-top:8px;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
@@ -680,15 +692,20 @@ html[data-theme="dark"] .kp-point.cv .kp-point-txt::after{color:#cbd5e1;backgrou
 .kd-opt:hover{border-color:var(--brand)}
 .kd-opt .kd-key{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700;color:var(--brand);flex-shrink:0;min-width:14px}
 .kd-opt.sel{border-color:var(--brand);background:var(--brand-soft)}
-.kd-opt.correct{border-color:var(--ok);background:var(--ok-soft)}
-.kd-opt.correct .kd-key{color:var(--ok-deep)}
-.kd-opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.kd-opt.wrong .kd-key{color:var(--bad-deep)}
+.kd-opt.correct{border-color:var(--ans);background:var(--ans-soft);color:var(--ans-deep);box-shadow:inset 3px 0 0 var(--ans)}
+.kd-opt.correct mark.kw{background:var(--ans-soft);color:var(--ans-deep);border-bottom-color:var(--ans-line)}
+.kd-opt.correct .kd-key{color:var(--ans-deep)}
+.kd-opt.correct::after{content:'✓ 正确答案';margin-left:auto;flex-shrink:0;font-size:10.5px;font-weight:700;color:var(--ans-deep);white-space:nowrap;align-self:center}
+.kd-opt.wrong{border-color:var(--warn);background:var(--warn-soft);opacity:.92}
+.kd-opt.wrong .kd-key{color:var(--warn-deep)}
+.kd-opt.wrong::after{content:'✗ 你的选择';margin-left:auto;flex-shrink:0;font-size:10.5px;font-weight:700;color:var(--warn-deep);white-space:nowrap;align-self:center}
 .kd-box.answered .kd-opt{cursor:default}
 .kd-fb{margin-top:9px;border-radius:8px;padding:9px 11px;font-size:12.5px;line-height:1.7}
 .kd-fb.ok{background:var(--ok-soft);border:1px solid var(--ok);color:var(--ok-deep)}
 .kd-fb.bad{background:var(--bad-soft);border:1px solid var(--bad);color:var(--bad-deep)}
 .kd-fb b{font-weight:700}
+.kd-fb .kd-right{display:inline-block;color:var(--ans-deep);font-weight:700;background:var(--card);border:1px solid var(--ans-line);border-radius:5px;padding:0 6px;margin:1px 0;line-height:1.55}
+html[data-theme="dark"] .kd-fb .kd-right{background:var(--ans-soft)}
 .kd-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:9px}
 .kd-grade{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:7px;padding:4px 12px;font-size:11.5px;cursor:pointer;font-family:inherit}
 .kd-hint{font-size:11px;color:var(--muted)}
@@ -702,6 +719,7 @@ html[data-theme="dark"] .kp-point.cv .kp-point-txt::after{color:#cbd5e1;backgrou
   .md-items li .md-point-txt{min-width:62%}
   .md-ref{padding:1px 5px;font-size:10px}
   .kd-box{padding:9px 10px}
+  .kd-opt.correct::after,.kd-opt.wrong::after{font-size:10px}
   .md-items li .kd-btn{margin-left:auto}
 }
 /* 错因标签 */
@@ -766,6 +784,7 @@ html[data-theme="dark"] .cause-tag.c-memory{background:#3b0764;border-color:#a21
     --brand:#2563eb;--brand-soft:#eff6ff;--ok:#16a34a;--ok-soft:#f0fdf4;--ok-deep:#166534;
     --bad:#dc2626;--bad-soft:#fef2f2;--bad-deep:#991b1b;--warn:#d97706;--warn-soft:#fffbeb;
     --warn-line:#fde68a;--warn-deep:#b45309;--exp-bg:#e0e7ff;--exp-ink:#3730a3;
+    --ans:#dc2626;--ans-soft:#fff1f2;--ans-deep:#b91c1c;--ans-line:#fecdd3;
     color-scheme:light;
   }
   .topnav,.top-btn,.note,.toolbar,.ex-paper-head .ph-acts,.ex-sheet,.ex-mobar,.ex-momask,.eq-mark,.eq-fb,.toast,.btn,.fc-bar{display:none!important}
@@ -1884,7 +1903,7 @@ function renderBook(){
       ? `<span class="due-tag">今日待复习</span>`
       : `<span style="color:var(--muted)">下次复习 ${fmtTime(nx)}</span>`;
     const detail = `<div class="bdetail" style="display:none">
-        <div class="ansline">正确答案：${esc(ansLabel(q))} · 累计答错 ${r.w} 次${r.r ? ' · 累计答对 '+r.r+' 次' : ''} · 当前连对 ${r.s}/${need} 次</div>
+        <div class="ansline"><span class="ans-txt">正确答案：${esc(ansLabel(q))}</span> · 累计答错 ${r.w} 次${r.r ? ' · 累计答对 '+r.r+' 次' : ''} · 当前连对 ${r.s}/${need} 次</div>
         ${opts.map(([k,v]) => `<div class="opt ${q.ans.includes(k)?'correct':''}"><span class="key">${k}</span><span class="txt">${esc(v)}</span></div>`).join('')}
         ${q.exp ? `<div class="exp"><span class="exp-tag">解析</span>${esc(q.exp)}</div>` : ''}
         ${noteOf(id) ? `<div class="bnote"><span class="exp-tag">我的笔记</span>${esc(noteOf(id))}</div>` : ''}
@@ -2051,7 +2070,7 @@ function rtQuestionHtml(id, num, isResult){
   const r = saved.rec[id], need = masterN();
   const fb = isResult ? `<div class="eq-fb">
       <span class="${right ? 'good' : 'bad'}">${right ? '✓ 回答正确' : '✗ 回答错误'}</span> ·
-      你的答案：<b>${sel.length ? esc(sel.join('')) : '未作答'}</b> · 正确答案：<b>${esc(ansLabel(q))}</b> ·
+      你的答案：<b>${sel.length ? esc(sel.join('')) : '未作答'}</b> · 正确答案：<b class="ans-txt">${esc(ansLabel(q))}</b> ·
       累计答错 <b>${r ? r.w : 0}</b> 次 · 连对 <b>${r ? r.s : 0}/${need}</b>${r && !r.inBook ? '（已移出错题本）' : ''}
       ${q.exp ? `<div class="exp"><span class="exp-tag">解析</span>${esc(q.exp)}</div>` : ''}
     </div>` : '';
@@ -2892,7 +2911,7 @@ function exQuestionHtml(item, num, isResult){
   }).join('');
   const fb = isResult ? `<div class="eq-fb">
       <span class="${right?'good':'bad'}">${right?'✓ 回答正确':'✗ 回答错误'} · 得 ${earned}/${item.pts} 分</span> ·
-      你的答案：<b>${sel.length?esc(sel.join('')):'未作答'}</b> · 正确答案：<b>${esc(ansLabel(q))}</b>
+      你的答案：<b>${sel.length?esc(sel.join('')):'未作答'}</b> · 正确答案：<b class="ans-txt">${esc(ansLabel(q))}</b>
       ${q.exp ? `<div class="exp"><span class="exp-tag">解析</span>${esc(q.exp)}</div>` : ''}
     </div>` : '';
   return `<div class="${cls}" data-id="${item.id}">
@@ -3682,7 +3701,7 @@ function kpDetailGrade(id, box){
   if(fb){
     fb.style.display = 'block';
     fb.className = 'kd-fb ' + (right ? 'ok' : 'bad');
-    fb.innerHTML = `<b>${right ? '✓ 答对了' : '✗ 答错了'}</b> · 正确答案：${esc(kpAnswerText(q))}
+    fb.innerHTML = `<b>${right ? '✓ 答对了' : '✗ 答错了'}</b> · 正确答案：<span class="kd-right">${esc(kpAnswerText(q))}</span>
       <div style="margin-top:5px;color:var(--ink2)">${kpHl(q.exp)}</div>
       ${!right && inBook(id) ? '<div style="margin-top:6px;font-size:11.5px">已自动加入错题本，可在错题本里标错因</div>' : ''}`;
   }
