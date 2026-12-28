@@ -692,10 +692,12 @@ html[data-theme="dark"] .kp-point.cv .kp-point-txt::after{color:#cbd5e1;backgrou
 .kd-opt:hover{border-color:var(--brand)}
 .kd-opt .kd-key{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700;color:var(--brand);flex-shrink:0;min-width:14px}
 .kd-opt.sel{border-color:var(--brand);background:var(--brand-soft)}
-.kd-opt.correct{border-color:var(--ans);background:var(--ans-soft);color:var(--ans-deep);box-shadow:inset 3px 0 0 var(--ans)}
-.kd-opt.correct mark.kw{background:var(--ans-soft);color:var(--ans-deep);border-bottom-color:var(--ans-line)}
-.kd-opt.correct .kd-key{color:var(--ans-deep)}
-.kd-opt.correct::after{content:'✓ 正确答案';margin-left:auto;flex-shrink:0;font-size:10.5px;font-weight:700;color:var(--ans-deep);white-space:nowrap;align-self:center}
+.kd-opt.correct,.kd-opt.ans{border-color:var(--ans);background:var(--ans-soft);color:var(--ans-deep);box-shadow:inset 3px 0 0 var(--ans)}
+.kd-opt.correct mark.kw,.kd-opt.ans mark.kw{background:var(--ans-soft);color:var(--ans-deep);border-bottom-color:var(--ans-line)}
+.kd-opt.correct .kd-key,.kd-opt.ans .kd-key{color:var(--ans-deep)}
+.kd-opt.correct::after,.kd-opt.ans::after{content:'✓ 正确答案';margin-left:auto;flex-shrink:0;font-size:10.5px;font-weight:700;color:var(--ans-deep);white-space:nowrap;align-self:center}
+.kd-opt.ans:hover{border-color:var(--ans)}
+.kd-opt.ans.sel{outline:2px solid var(--brand);outline-offset:-2px}
 .kd-opt.wrong{border-color:var(--warn);background:var(--warn-soft);opacity:.92}
 .kd-opt.wrong .kd-key{color:var(--warn-deep)}
 .kd-opt.wrong::after{content:'✗ 你的选择';margin-left:auto;flex-shrink:0;font-size:10.5px;font-weight:700;color:var(--warn-deep);white-space:nowrap;align-self:center}
@@ -719,7 +721,7 @@ html[data-theme="dark"] .kd-fb .kd-right{background:var(--ans-soft)}
   .md-items li .md-point-txt{min-width:62%}
   .md-ref{padding:1px 5px;font-size:10px}
   .kd-box{padding:9px 10px}
-  .kd-opt.correct::after,.kd-opt.wrong::after{font-size:10px}
+  .kd-opt.correct::after,.kd-opt.ans::after,.kd-opt.wrong::after{font-size:10px}
   .md-items li .kd-btn{margin-left:auto}
 }
 /* 错因标签 */
@@ -3645,7 +3647,8 @@ function kpDetailBoxTag(id){
 function kpDetailBoxHtml(id){
   const q = BY_ID[id]; if(!q) return '';
   const multi = q.type === '多选题';
-  const opts = q.opts.map(o => `<div class="kd-opt" data-k="${esc(o[0])}" data-q="${id}"><span class="kd-key">${esc(o[0])}</span><span>${kpHl(o[1])}</span></div>`).join('');
+  const rightKeys = q.type === '判断题' ? q.opts.filter(o => o[1] === q.ans).map(o => o[0]) : q.ans.split('');
+  const opts = q.opts.map(o => `<div class="kd-opt${rightKeys.includes(o[0]) ? ' ans' : ''}" data-k="${esc(o[0])}" data-q="${id}"><span class="kd-key">${esc(o[0])}</span><span>${kpHl(o[1])}</span></div>`).join('');
   return `<div class="kd-meta">#${id} · ${esc(q.type)} · ${multi ? '多选，选完点提交' : '点击选项立即判分'} · 作答会同步到错题本与学习看板</div>
     <div class="kd-stem">${kpHl(q.stem)}</div>
     <div class="kd-opts">${opts}</div>
@@ -3692,7 +3695,7 @@ function kpDetailGrade(id, box){
   const right = q.type === '多选题' ? picked === q.ans.split('').sort().join('') : norm(picked) === q.ans;
   const correctKeys = q.type === '判断题' ? q.opts.filter(o => o[1] === q.ans).map(o => o[0]) : q.ans.split('');
   box.querySelectorAll('.kd-opt').forEach(o => {
-    o.classList.remove('sel');
+    o.classList.remove('sel', 'ans');
     if(correctKeys.includes(o.dataset.k)) o.classList.add('correct');
     else if(picked.includes(o.dataset.k)) o.classList.add('wrong');
   });
