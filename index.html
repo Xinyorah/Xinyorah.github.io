@@ -618,6 +618,60 @@ html[data-theme="dark"] .kp-point.cv .kp-point-txt::after{color:#cbd5e1;backgrou
 .kp-self button.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok-deep);font-weight:700}
 .kp-self button.again-on{background:var(--bad-soft);border-color:var(--bad);color:var(--bad-deep);font-weight:700}
 .kp-cover-note{font-size:12px;color:var(--warn-deep);background:var(--warn-soft);border:1px solid var(--warn-line);border-radius:8px;padding:7px 11px;margin-bottom:11px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+/* ---------- 知识点 · 历史时间线 Markdown 排版 ---------- */
+.md-modebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:14px;box-shadow:var(--shadow)}
+.md-seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:2px;gap:2px}
+.md-seg button{border:0;background:transparent;color:var(--ink3);font-family:inherit;font-size:12.5px;padding:6px 14px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.md-seg button.on{background:var(--surface);color:var(--brand);font-weight:700;box-shadow:0 1px 4px rgba(15,23,42,.1)}
+.md-modebar .sub{font-size:12px}
+.md-doc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;box-shadow:var(--shadow);font-size:calc(13.5px * var(--fs));line-height:var(--lh)}
+.md-mark{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);opacity:.65;margin-right:8px;font-weight:400;user-select:none}
+.md-h1{font-size:calc(21px * var(--fs));font-weight:800;color:var(--ink);letter-spacing:.2px}
+.md-h2{font-size:calc(17px * var(--fs));font-weight:750;color:var(--ink);margin:0 0 6px}
+.md-h3{font-size:calc(14px * var(--fs));font-weight:700;color:var(--ink2);margin:16px 0 8px}
+.md-quote{border-left:3px solid var(--line);background:var(--soft2);color:var(--ink3);padding:7px 12px;border-radius:0 7px 7px 0;font-size:calc(12.5px * var(--fs));line-height:1.7;margin:8px 0}
+.md-doc code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.9em;color:var(--ink2)}
+.md-rule{height:1px;background:var(--line);margin:16px 0;position:relative}
+.md-rule::after{content:'---';position:absolute;right:0;top:-9px;background:var(--card);padding-left:8px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;color:var(--line);letter-spacing:1px}
+.md-toc{display:flex;flex-direction:column;gap:6px}
+.md-toc .md-h3{margin:0 0 2px}
+.md-toc ol{margin:0;padding-left:22px;columns:2;column-gap:24px}
+.md-toc li{font-size:calc(12.5px * var(--fs));color:var(--ink2);break-inside:avoid;margin-bottom:3px}
+.md-toc a{color:var(--brand);text-decoration:none}
+.md-toc a:hover{text-decoration:underline}
+.md-toc em{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;color:var(--muted);font-style:normal;margin-left:5px}
+.md-timeline{position:relative;padding-left:26px;margin-top:6px}
+.md-timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:0;width:2px;background:linear-gradient(var(--brand),var(--line))}
+.md-stage{position:relative;padding:0 0 24px}
+.md-node{position:absolute;left:-24px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--accent,var(--brand));border:2px solid var(--card);box-shadow:0 0 0 2px var(--accent,var(--brand))}
+.md-stage-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.md-num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;color:var(--muted)}
+.md-era{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.md-stat{font-size:11px;color:var(--muted);font-weight:500}
+.md-toggle{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink3);border-radius:6px;padding:2px 9px;font-size:11px;cursor:pointer;font-family:inherit}
+.md-toggle:hover{border-color:var(--brand);color:var(--brand)}
+.md-stage.collapsed .md-stage-body{display:none}
+.md-events,.md-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.md-events li{display:flex;gap:9px;align-items:baseline;padding:3px 0;font-size:calc(13px * var(--fs))}
+.md-events li::before{content:'-';color:var(--muted);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;flex-shrink:0}
+.md-year{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;color:var(--kw-y-fg);background:var(--kw-y-bg);border-radius:5px;padding:1px 6px;white-space:nowrap;font-variant-numeric:tabular-nums;flex-shrink:0}
+.md-year.approx{opacity:.6}
+.md-event{font-weight:650;color:var(--kw-e-fg)}
+.md-cnt{font-size:11px;color:var(--muted);white-space:nowrap}
+.md-points li{display:flex;gap:9px;align-items:flex-start;border-left:2px solid var(--kw-h-line);background:var(--soft2);border-radius:0 7px 7px 0;padding:7px 11px}
+.md-points li::before{content:'>';color:var(--muted);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;flex-shrink:0;opacity:.7}
+.md-point-txt{flex:1;color:var(--ink2);line-height:var(--lh);min-width:0}
+.md-ref{border:1px solid var(--line);background:var(--surface);color:var(--brand);border-radius:6px;padding:1px 7px;font-size:11px;cursor:pointer;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap;flex-shrink:0}
+.md-ref:hover{border-color:var(--brand);background:var(--brand-soft)}
+.md-more{margin-top:9px}
+.md-empty{font-size:12.5px;color:var(--muted);padding:6px 0}
+@media (max-width:640px){
+  .md-doc{padding:15px 14px}
+  .md-toc ol{columns:1}
+  .md-timeline{padding-left:20px}
+  .md-node{left:-18px}
+  .md-points li{flex-wrap:wrap}
+}
 /* 错因标签 */
 .cause-tag{font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--ink3);white-space:nowrap}
 .cause-tag.c-concept{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
@@ -653,6 +707,7 @@ html[data-theme="dark"] .cause-tag.c-memory{background:#3b0764;border-color:#a21
   .kp-detail-head,.kp-sec{padding:14px 15px}
   .kp-point{padding:8px 10px}
   .kp-bar{align-items:flex-start}
+  .md-modebar{padding:8px 10px}
 }
 @media print{
   html[data-theme="dark"]{
@@ -663,7 +718,12 @@ html[data-theme="dark"] .cause-tag.c-memory{background:#3b0764;border-color:#a21
     --kw-h-bg:#fef2f2;--kw-h-fg:#b91c1c;--kw-h-line:#fecaca;
     --kw-s-bg:#fef9c3;--kw-s-fg:#854d0e;--kw-s-line:#fde047;
   }
-  .kp-tools,.kp-acts,.kp-bar,.kp-card,.kp-card-x,.kp-ref,.kp-sec-acts,.kp-self,.kp-cover-note,.cause-pick,.auto-tip{display:none!important}
+  .kp-tools,.kp-acts,.kp-bar,.kp-card,.kp-card-x,.kp-ref,.kp-sec-acts,.kp-self,.kp-cover-note,.cause-pick,.auto-tip,
+  .md-modebar,.md-toggle,.md-more,.md-ref,.md-seg{display:none!important}
+  .md-doc{border:0;box-shadow:none;padding:0;border-radius:0}
+  .md-stage{break-inside:avoid}
+  .md-stage.collapsed .md-stage-body{display:block!important}
+  .md-rule::after{background:#fff}
   .kp-point.cv .kp-point-txt{color:var(--ink2);font-size:calc(13.5px * var(--fs));min-height:0}
   .kp-point.cv .kp-point-txt mark{color:inherit;font-size:inherit}
   .kp-point.cv .kp-point-txt::after{display:none}
@@ -690,7 +750,7 @@ html[data-theme="dark"] .cause-tag.c-memory{background:#3b0764;border-color:#a21
 <div class="wrap" id="top">
   <header>
     <h1>中国近现代史纲要 · 刷题页 <span style="font-size:13px;color:var(--brand);font-weight:600">错题本 + 知识点版</span></h1>
-    <div class="sub">596 题 · 20 套独立卷 · 错题计数 / 连对达标自动移出 / 100 分模拟测试卷 · 13 个知识点专题与关键词高亮</div>
+    <div class="sub">596 题 · 20 套独立卷 · 错题计数 / 连对达标自动移出 / 100 分模拟测试卷 · 13 个知识点专题与按历史时间顺序的 Markdown 时间线</div>
     <div class="h-acts" style="display:flex;gap:8px;align-items:center">
       <button class="btn sm" id="btnDisplay">显示设置</button>
       <button class="btn sm" id="btnData">数据备份 / 恢复</button>
@@ -910,7 +970,7 @@ html[data-theme="dark"] .cause-tag.c-memory{background:#3b0764;border-color:#a21
         <div><kbd>Alt</kbd>+<kbd>5</kbd> 学习看板</div><div><kbd>/</kbd> 快速搜索关键词</div>
         <div><kbd>←</kbd><kbd>→</kbd> 切题 / 翻卡切题</div><div><kbd>Enter</kbd> 提交答案 / 下一题</div>
         <div><kbd>1</kbd>–<kbd>4</kbd> 选 A–D 答案</div><div><kbd>Alt</kbd>+<kbd>N</kbd> 自动下一题开关</div>
-        <div><kbd>空格</kbd> 翻卡翻面 · <kbd>Esc</kbd> 关弹窗</div>
+        <div><kbd>空格</kbd> 翻卡翻面 · <kbd>Esc</kbd> 关弹窗</div><div><kbd>Alt</kbd>+<kbd>T</kbd> 专题 / 时间线互切</div>
       </div>
       <div class="ui-foot">在输入框中打字时数字与字母快捷键自动暂停，不会干扰搜索与记笔记。</div>
     </div>
@@ -1166,8 +1226,8 @@ function resetPos(){ state.idx = 0; state.sel = []; state.checked = false; state
 /* ---------- 界面偏好记忆 ---------- */
 const UI_STORE = 'zgjds_ui_v1';
 const uiPref = { theme:'light', size:'md', spacing:'normal', kpHl:true, kpWrong:false, kpTopic:'', kpOrder:{}, kpHidden:{},
-  kpCover:false, autoNext:false, autoDelay:1500, autoWrong:'stay' };
-function uiSave(){ try { localStorage.setItem(UI_STORE, JSON.stringify({ view: state.view, pickerOpen: state.pickerOpen, shuffleOpts: state.shuffleOpts, bookPaper: state.bookPaper, bookType: state.bookType, theme: uiPref.theme, size: uiPref.size, spacing: uiPref.spacing, kpHl: uiPref.kpHl, kpWrong: uiPref.kpWrong, kpTopic: uiPref.kpTopic, kpOrder: uiPref.kpOrder, kpHidden: uiPref.kpHidden, kpCover: uiPref.kpCover, autoNext: uiPref.autoNext, autoDelay: uiPref.autoDelay, autoWrong: uiPref.autoWrong })); } catch(e) {} }
+  kpCover:false, kpMode:'topics', autoNext:false, autoDelay:1500, autoWrong:'stay' };
+function uiSave(){ try { localStorage.setItem(UI_STORE, JSON.stringify({ view: state.view, pickerOpen: state.pickerOpen, shuffleOpts: state.shuffleOpts, bookPaper: state.bookPaper, bookType: state.bookType, theme: uiPref.theme, size: uiPref.size, spacing: uiPref.spacing, kpHl: uiPref.kpHl, kpWrong: uiPref.kpWrong, kpTopic: uiPref.kpTopic, kpOrder: uiPref.kpOrder, kpHidden: uiPref.kpHidden, kpCover: uiPref.kpCover, kpMode: uiPref.kpMode, autoNext: uiPref.autoNext, autoDelay: uiPref.autoDelay, autoWrong: uiPref.autoWrong })); } catch(e) {} }
 function applyDisplay(){
   const r = document.documentElement;
   r.dataset.theme = uiPref.theme === 'auto'
@@ -1203,6 +1263,7 @@ try {
     if(ui.kpOrder && typeof ui.kpOrder === 'object') uiPref.kpOrder = ui.kpOrder;
     if(ui.kpHidden && typeof ui.kpHidden === 'object') uiPref.kpHidden = ui.kpHidden;
     if(typeof ui.kpCover === 'boolean') uiPref.kpCover = ui.kpCover;
+    if(['topics','timeline'].includes(ui.kpMode)) uiPref.kpMode = ui.kpMode;
     if(typeof ui.autoNext === 'boolean') uiPref.autoNext = ui.autoNext;
     if([800,1500,2500].includes(ui.autoDelay)) uiPref.autoDelay = ui.autoDelay;
     if(['stay','auto'].includes(ui.autoWrong)) uiPref.autoWrong = ui.autoWrong;
@@ -1210,7 +1271,7 @@ try {
 } catch(e) {}
 applyDisplay();
 function switchView(v){
-  if(v === 'points') kpCache = null;
+  if(v === 'points'){ kpCache = null; kpTlCache = null; }
   state.view = v; uiSave(); render();
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -3298,7 +3359,7 @@ const KP_KW = {
 };
 const KP_CLS_ORDER = ['h','c','p','e','y'];
 const kpView = { focus:'', query:'', showAll:false, showAllPoints:false,
-  revealed:new Set(), known:new Set(), again:new Set() };
+  revealed:new Set(), known:new Set(), again:new Set(), mdExpand:new Set(), mdCollapsed:new Set() };
 let kpCache = null, kpReCacheKey = null, kpReCache = null, kpWordMap = null, kpDragMoved = false;
 function kpEscRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 function kpBuildMap(){
@@ -3385,6 +3446,202 @@ function kpBuild(){
   });
   return kpCache;
 }
+/* ---------- 历史时间线 · 事件年代表与 Markdown 排版 ---------- */
+const KP_EVENT_YEAR = {
+  '虎门销烟':1839,'鸦片战争':1840,'南京条约':1842,'三元里':1841,'太平天国':1851,'天朝田亩制度':1853,
+  '第二次鸦片战争':1856,'天津条约':1858,'资政新篇':1859,'北京条约':1860,'洋务运动':1861,
+  '甲午战争':1894,'马关条约':1895,'公车上书':1895,'戊戌维新':1898,'百日维新':1898,'门户开放':1899,
+  '义和团':1900,'八国联军侵华':1900,'辛丑条约':1901,'同盟会':1905,'三民主义':1905,
+  '辛亥革命':1911,'武昌起义':1911,'中华民国':1912,'清帝退位':1912,'中华民国临时约法':1912,
+  '二次革命':1913,'新文化运动':1915,'护国运动':1915,'十月革命':1917,'护法运动':1917,
+  '五四运动':1919,'五四':1919,'巴黎和会':1919,'中共一大':1921,'中国共产党成立':1921,'中共二大':1922,
+  '新三民主义':1924,'国民党一大':1924,'国共合作':1924,'国民革命':1924,'黄埔':1924,
+  '北伐战争':1926,'四一二':1927,'南昌起义':1927,'八七会议':1927,'秋收起义':1927,'井冈山':1927,
+  '古田会议':1929,'九一八事变':1931,'长征':1934,'遵义会议':1935,'瓦窑堡会议':1935,
+  '西安事变':1936,'卢沟桥事变':1937,'全面抗战':1937,'抗日战争':1937,'洛川会议':1937,
+  '平型关大捷':1937,'论持久战':1938,'台儿庄战役':1938,'新民主主义论':1940,'百团大战':1940,
+  '中共七大':1945,'毛泽东思想':1945,'论联合政府':1945,'抗战胜利':1945,'重庆谈判':1945,
+  '双十协定':1945,'解放战争':1946,'辽沈':1948,'淮海':1948,'平津':1948,
+  '七届二中全会':1949,'两个务必':1949,'渡江战役':1949,'共同纲领':1949,'开国大典':1949,
+  '中华人民共和国成立':1949,'土地改革':1950,'抗美援朝':1950,'西藏和平解放':1951,
+  '一五计划':1953,'三大改造':1953,'第一届全国人民代表大会':1954,'1954年宪法':1954,
+  '中华人民共和国宪法':1954,'中共八大':1956,'论十大关系':1956,'双百方针':1956,
+  '整风运动':1957,'反右':1957,'大跃进':1958,'人民公社':1958,'八字方针':1960,
+  '文化大革命':1966,'1975年整顿':1975,'两弹一星':1964,'三线建设':1964,
+  '真理标准':1978,'十一届三中全会':1978,'改革开放':1978,'家庭联产承包':1978,
+  '经济特区':1980,'一国两制':1984,'十一届六中全会':1981,'关于建国以来党的若干历史问题的决议':1981,
+  '十二届三中全会':1984,'南方谈话':1992,'十四大':1992,'社会主义市场经济':1992,'浦东':1990,
+  '香港回归':1997,'十五大':1997,'邓小平理论':1997,'澳门回归':1999,'三个代表':2000,
+  '加入世贸':2001,'十六大':2002,'科学发展观':2003,'十七大':2007,'十八大':2012,
+  '五位一体':2012,'新时代':2012,'四个全面':2014,'十九大':2017,
+  '习近平新时代中国特色社会主义思想':2017,'两个维护':2018,'脱贫攻坚':2020,
+  '十九届六中全会':2021,'两个确立':2021,'百年奋斗':2021,'二十大':2022,'中国式现代化':2022
+};
+let kpTlCache = null;
+function kpStageRange(era, i){
+  if(i === 0) return { start:0, end:0 };
+  const m = String(era).match(/(\d{4})[—-](\d{4}|至今)/);
+  return { start:m ? Number(m[1]) : 1840, end:m ? (m[2] === '至今' ? 2030 : Number(m[2])) : 2030 };
+}
+function kpEventYear(w, ids, fallback){
+  if(KP_EVENT_YEAR[w]) return { y:KP_EVENT_YEAR[w], approx:false };
+  const cnt = {};
+  ids.forEach(id => {
+    const q = BY_ID[id]; const txt = q.stem + ' ' + (q.exp || '');
+    if(!txt.includes(w)) return;
+    const y = kpYear(txt);
+    if(y) cnt[y] = (cnt[y] || 0) + 1;
+  });
+  const best = Object.entries(cnt).sort((a,b) => b[1]-a[1] || Number(a[0])-Number(b[0]))[0];
+  if(best && best[1] >= 2) return { y:Number(best[0]), approx:true };
+  return { y:fallback, approx:true };
+}
+function kpTimeline(){
+  if(kpTlCache) return kpTlCache;
+  const topics = kpBuild();
+  const evWords = [...new Set([...KP_KW.e.words, ...KP_KW.c.words.filter(w =>
+    /会议|全会|一大|二大|七大|八大|十大|宪法|约法|纲领|协定|条约|制度|新篇|决议|思想|理论|代表|观|方针|现代化|论持久战|新民主主义论|论联合政府|务必|确立|维护|世贸|回归|文革|革命|建设|改革|开放|抗战|起义|事变|长征|谈判|战役|协定/.test(w))])];
+  const hit = {}, yearOf = {};
+  evWords.forEach(w => {
+    hit[w] = topics.map(t => t.ids.filter(id => (BY_ID[id].stem + ' ' + (BY_ID[id].exp || '')).includes(w)).length);
+    yearOf[w] = kpEventYear(w, ALL.map(q => q.id), 0);
+  });
+  const owner = {};
+  evWords.forEach(w => {
+    const y = yearOf[w].y;
+    let best = -1, bestScore = -1;
+    topics.forEach((t, i) => {
+      const r = kpStageRange(t.era, i);
+      if(i === 0 || hit[w][i] === 0) return;
+      let score = hit[w][i] * 8;
+      if(y && y >= r.start && y <= r.end) score += 120 - (r.end - r.start) / 10;
+      else if(y) score -= Math.min(80, Math.abs((r.start + r.end)/2 - y) / 2);
+      if(score > bestScore){ bestScore = score; best = i; }
+    });
+    if(best >= 0) owner[w] = best;
+  });
+  kpTlCache = topics.map((t, i) => {
+    const r = kpStageRange(t.era, i);
+    const events = evWords.filter(w => owner[w] === i)
+      .map(w => ({ w, n:hit[w][i], year:yearOf[w] }))
+      .sort((a,b) => a.year.y - b.year.y || b.n - a.n);
+    const seen = new Set(), points = [];
+    t.ids.forEach(id => {
+      const q = BY_ID[id];
+      if(!q.exp || q.exp.length < 10) return;
+      const key = q.exp.slice(0, 22).replace(/[\s，。；：、（）()]/g, '');
+      if(seen.has(key)) return;
+      seen.add(key);
+      let year = { y: r.start, approx:true };
+      if(i > 0){
+        const explicit = kpYear(q.exp) || kpYear(q.stem);
+        if(explicit) year = { y:explicit, approx:false };
+        else {
+          const txt = q.stem + ' ' + q.exp, ys = [];
+          evWords.forEach(w => { if(KP_EVENT_YEAR[w] && txt.includes(w)) ys.push(KP_EVENT_YEAR[w]); });
+          if(ys.length){ ys.sort((a,b) => a-b); year = { y:ys[Math.floor(ys.length/2)], approx:true }; }
+        }
+      }
+      points.push({ id, exp:q.exp, year });
+    });
+    points.sort((a,b) => a.year.y - b.year.y || a.id - b.id);
+    return Object.assign({}, t, { idx:i, start:r.start, end:r.end, events, points });
+  });
+  return kpTlCache;
+}
+function kpMdYear(y){ return !y.y ? '总论' : (y.approx ? '~' + y.y : String(y.y)); }
+function kpModeBarHtml(){
+  const tl = uiPref.kpMode === 'timeline';
+  return `<div class="md-modebar">
+      <div class="md-seg" id="kpModeSeg">
+        <button data-mode="topics" class="${tl ? '' : 'on'}">专题速记</button>
+        <button data-mode="timeline" class="${tl ? 'on' : ''}">历史时间线</button>
+      </div>
+      <span class="sub">${tl ? '按年代 → 事件 → 考点组织 · 全部取自题库真实解析' : '13 个教材专题 · 卡片速记'}</span>
+      <button class="btn sm" id="kpExportMd" title="导出完整 Markdown 时间线文档">导出 Markdown ↓</button>
+    </div>`;
+}
+function kpTimelineHtml(){
+  const stages = kpTimeline();
+  const evN = stages.reduce((a,s) => a + s.events.length, 0);
+  const ptN = stages.reduce((a,s) => a + s.points.length, 0);
+  return `${kpModeBarHtml()}
+    ${kpToolsHtml()}
+    <div id="kpResults"></div>
+    ${kpView.focus ? `<div class="kp-focus-bar"><span>已聚焦关键词「${esc(kpView.focus)}」，其余高亮已淡化</span><button class="btn sm" id="kpClearFocus">取消聚焦</button></div>` : ''}
+    <div class="md-doc">
+      <div class="md-h1"><span class="md-mark">#</span>中国近现代史纲要 · 知识点时间线</div>
+      <div class="md-quote">按历史时间顺序编排 · ${stages.length} 个历史阶段 · ${evN} 个关键事件 · ${ptN} 条核心考点<br>
+        考点全部取自 596 题题库的真实解析，点击 <code>#题号</code> 可回到原题；年代前带 <code>~</code> 表示依据阶段推定。</div>
+      <div class="md-rule"></div>
+      <div class="md-toc">
+        <div class="md-h3"><span class="md-mark">##</span>目录</div>
+        <ol>${stages.map(s => `<li><a href="#mdStage${s.idx}" data-anchor="${s.idx}">${String(s.idx+1).padStart(2,'0')} ${esc(s.name)}</a><em>${esc(s.era)}</em></li>`).join('')}</ol>
+      </div>
+      <div class="md-rule"></div>
+      <div class="md-timeline">${stages.map(s => {
+        const collapsed = kpView.mdCollapsed.has(s.idx);
+        const expand = kpView.mdExpand.has(s.idx);
+        const pts = (uiPref.kpWrong ? s.points.filter(p => inBook(p.id)) : s.points);
+        const shown = expand ? pts : pts.slice(0, 8);
+        return `<section class="md-stage${collapsed ? ' collapsed' : ''}" id="mdStage${s.idx}" style="--accent:${s.accent}">
+          <div class="md-node"></div>
+          <div class="md-stage-head"><span class="md-num">${String(s.idx+1).padStart(2,'0')}</span>
+            <span class="md-era">${esc(s.era)}</span><span class="md-stat">${s.ids.length} 题 · ${s.events.length} 事件 · ${pts.length} 考点</span>
+            <button class="md-toggle" data-toggle="${s.idx}">${collapsed ? '展开' : '收起'}</button></div>
+          <div class="md-h2"><span class="md-mark">##</span>${esc(s.name)}</div>
+          <div class="md-quote">${esc(s.desc)}</div>
+          <div class="md-stage-body">
+            <div class="md-h3"><span class="md-mark">###</span>关键事件</div>
+            ${s.events.length ? `<ul class="md-events">${s.events.map(e => `<li><span class="md-year${e.year.approx ? ' approx' : ''}">${kpMdYear(e.year)}</span><span class="md-event">${esc(e.w)}</span><span class="md-cnt">出现 ${e.n} 题</span></li>`).join('')}</ul>` : `<div class="md-empty">${s.idx === 0 ? '总论 · 贯穿近现代史全程的基本理论与历史主线，不绑定具体年代' : '本阶段无独立事件条目'}</div>`}
+            <div class="md-h3"><span class="md-mark">###</span>核心考点</div>
+            ${shown.length ? `<ul class="md-points">${shown.map(p => `<li><span class="md-year${p.year.approx ? ' approx' : ''}">${kpMdYear(p.year)}</span><div class="md-point-txt">${kpHl(p.exp)}</div><button class="md-ref" data-id="${p.id}">#${p.id}</button></li>`).join('')}</ul>` : '<div class="md-empty">当前筛选下暂无考点</div>'}
+            ${pts.length > 8 ? `<div class="md-more"><button class="btn sm" data-more="${s.idx}">${expand ? '收起考点' : '展开全部 ' + pts.length + ' 条考点'}</button></div>` : ''}
+          </div>
+        </section>`;
+      }).join('')}</div>
+    </div>`;
+}
+function kpMdText(){
+  const stages = kpTimeline();
+  const evN = stages.reduce((a,s) => a + s.events.length, 0);
+  const ptN = stages.reduce((a,s) => a + s.points.length, 0);
+  const d = new Date();
+  const stamp = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  const out = [];
+  out.push('# 中国近现代史纲要 · 知识点时间线', '');
+  out.push(`> 按历史时间顺序编排 · ${stages.length} 个历史阶段 · ${evN} 个关键事件 · ${ptN} 条核心考点`);
+  out.push('> 考点全部取自 596 题题库的真实解析，`#题号` 可回原题查看；年代前带 `~` 表示依据阶段推定。');
+  out.push(`> 导出时间：${stamp}`, '', '---', '');
+  out.push('## 目录', '');
+  stages.forEach(s => out.push(`${s.idx+1}. ${s.name} \`${s.era}\` — ${s.ids.length} 题 / ${s.points.length} 考点`));
+  out.push('', '---', '');
+  const mdClean = t => String(t || '').replace(/`/g, "'").replace(/\s+/g, ' ').trim();
+  stages.forEach(s => {
+    out.push(`## ${String(s.idx+1).padStart(2,'0')} ${s.name} \`${s.era}\``, '');
+    out.push(`> ${s.desc} · 共 ${s.ids.length} 题 · 已刷 ${s.done} · 正确率 ${s.done ? s.rate + '%' : '—'} · 错题 ${s.wb}`, '');
+    out.push('### 关键事件', '');
+    if(s.events.length) s.events.forEach(e => out.push(`- \`${kpMdYear(e.year)}\` **${e.w}** — 出现于 ${e.n} 题`));
+    else out.push('- （本阶段无独立事件条目）');
+    out.push('', '### 核心考点', '');
+    s.points.forEach(p => out.push(`> - \`${kpMdYear(p.year)}\` ${mdClean(p.exp)} （\`#${p.id}\`）`));
+    out.push('', '---', '');
+  });
+  return out.join('\n');
+}
+function kpExportMd(){
+  try {
+    const blob = new Blob(['\ufeff', kpMdText()], { type:'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const d = new Date();
+    const stamp = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+    a.href = url; a.download = `中国近现代史纲要_知识点时间线_${stamp}.md`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast('已导出完整 Markdown 时间线文档');
+  } catch(e){ showToast('导出失败：' + e.message); }
+}
 function kpTopicStat(t){
   return `<div class="kp-tile-stats"><span>共 <b>${t.ids.length}</b> 题</span>
     <span>已刷 <b>${t.done}</b></span><span>正确率 <b>${t.done ? t.rate + '%' : '—'}</b></span>
@@ -3402,6 +3659,7 @@ function kpOverviewHtml(){
         <span class="kp-lg"><i style="background:var(--kw-s-bg);border:1px solid var(--kw-s-line)"></i>搜索命中</span>
       </div>
     </div>
+    ${kpModeBarHtml()}
     ${kpToolsHtml()}
     <div id="kpResults"></div>
     <div class="kp-bar"><strong style="font-size:15px">专题目录</strong><span class="sub">错题本共 ${totalWb} 题 · 选择专题查看考点速记与关联真题</span></div>
@@ -3502,11 +3760,12 @@ function kpBindDrag(container, topic){
   container.addEventListener('pointercancel', finish);
 }
 function kpToolsHtml(){
+  const tl = uiPref.kpMode === 'timeline';
   return `<div class="kp-tools">
       <input type="text" id="kpSearch" placeholder="跨全部考点与题干检索关键词，实时高亮…" value="${esc(kpView.query)}">
       <label class="kp-switch"><input type="checkbox" id="kpHlOn" ${uiPref.kpHl ? 'checked' : ''}>关键词高亮</label>
       <label class="kp-switch"><input type="checkbox" id="kpWrongOn" ${uiPref.kpWrong ? 'checked' : ''}>只看错题范围</label>
-      <label class="kp-switch"><input type="checkbox" id="kpCoverOn" ${uiPref.kpCover ? 'checked' : ''}>遮盖背诵</label>
+      ${tl ? '' : `<label class="kp-switch"><input type="checkbox" id="kpCoverOn" ${uiPref.kpCover ? 'checked' : ''}>遮盖背诵</label>`}
     </div>`;
 }
 function kpPointsHtml(t){
@@ -3532,7 +3791,8 @@ function kpPointsHtml(t){
   const shownQs = kpView.showAll ? qs : qs.slice(0, 20);
   const cw = kpOrderedWords(t);
   const shownPoints = kpView.showAllPoints ? points : points.slice(0, 18);
-  return `<div class="kp-bar">
+  return `${kpModeBarHtml()}
+    <div class="kp-bar">
       <button class="btn sm" id="kpBack">← 全部专题</button>
       <div style="display:flex;gap:6px">
         <button class="btn sm" id="kpPrev" ${i <= 0 ? 'disabled' : ''}>上一专题</button>
@@ -3623,10 +3883,39 @@ function kpJumpQuestion(id){
 function renderPointsView(){
   const box = document.getElementById('viewPoints');
   const topics = kpBuild();
-  const cur = topics.find(t => t.name === uiPref.kpTopic);
-  box.innerHTML = cur ? kpPointsHtml(cur) : kpOverviewHtml();
+  const cur = uiPref.kpMode === 'timeline' ? null : topics.find(t => t.name === uiPref.kpTopic);
+  box.innerHTML = uiPref.kpMode === 'timeline' ? kpTimelineHtml() : (cur ? kpPointsHtml(cur) : kpOverviewHtml());
   kpRenderResults();
   kpUpdateCoverBar();
+  const seg = document.getElementById('kpModeSeg');
+  if(seg) seg.onclick = e => {
+    const b = e.target.closest('button[data-mode]'); if(!b) return;
+    uiPref.kpMode = b.dataset.mode;
+    if(uiPref.kpMode === 'topics'){ uiPref.kpTopic = ''; kpView.focus = ''; }
+    kpTlCache = null; uiSave(); renderPointsView(); window.scrollTo({top:0,behavior:'smooth'});
+    showToast(uiPref.kpMode === 'timeline' ? '已切换到按历史时间顺序的知识点时间线' : '已切换到专题速记');
+  };
+  const exp = document.getElementById('kpExportMd');
+  if(exp) exp.onclick = kpExportMd;
+  const tog = box.querySelectorAll('[data-toggle]');
+  tog.forEach(b => b.onclick = () => {
+    const i = Number(b.dataset.toggle);
+    if(kpView.mdCollapsed.has(i)) kpView.mdCollapsed.delete(i); else kpView.mdCollapsed.add(i);
+    const st = document.getElementById('mdStage' + i);
+    if(st){ st.classList.toggle('collapsed', kpView.mdCollapsed.has(i)); b.textContent = kpView.mdCollapsed.has(i) ? '展开' : '收起'; }
+  });
+  box.querySelectorAll('[data-more]').forEach(b => b.onclick = () => {
+    const i = Number(b.dataset.more);
+    if(kpView.mdExpand.has(i)) kpView.mdExpand.delete(i); else kpView.mdExpand.add(i);
+    renderPointsView();
+  });
+  box.querySelectorAll('.md-toc a[data-anchor]').forEach(a => a.onclick = e => {
+    e.preventDefault();
+    const i = Number(a.dataset.anchor), st = document.getElementById('mdStage' + i);
+    if(!st) return;
+    if(kpView.mdCollapsed.has(i)){ kpView.mdCollapsed.delete(i); st.classList.remove('collapsed'); const b = st.querySelector('[data-toggle]'); if(b) b.textContent = '收起'; }
+    st.scrollIntoView({behavior:'smooth', block:'start'});
+  });
   const inp = document.getElementById('kpSearch');
   if(inp) inp.oninput = e => { kpView.query = e.target.value.trim(); kpRenderResults(); };
   const hlOn = document.getElementById('kpHlOn');
@@ -3741,7 +4030,7 @@ function renderPointsView(){
     const tile = e.target.closest('.kp-tile');
     if(tile){ uiPref.kpTopic = tile.dataset.topic; kpView.query = ''; kpView.focus = ''; kpView.showAll = false; uiSave(); renderPointsView(); window.scrollTo({top:0,behavior:'smooth'}); return; }
     const item = e.target.closest('[data-id]');
-    if(item && (item.classList.contains('kp-q') || item.classList.contains('kp-ref'))){ kpJumpQuestion(Number(item.dataset.id)); }
+    if(item && (item.classList.contains('kp-q') || item.classList.contains('kp-ref') || item.classList.contains('md-ref'))){ kpJumpQuestion(Number(item.dataset.id)); }
   };
 }
 /* 回到顶部按钮随滚动显隐 */
@@ -3765,6 +4054,13 @@ document.addEventListener('keydown', e => {
     switchView(['quiz','book','exam','points','stats'][Number(e.key) - 1]);
   } else if(e.altKey && (e.key === 'n' || e.key === 'N')){
     e.preventDefault(); toggleAutoNext();
+  } else if(e.altKey && (e.key === 't' || e.key === 'T')){
+    e.preventDefault();
+    if(state.view !== 'points') switchView('points');
+    uiPref.kpMode = uiPref.kpMode === 'timeline' ? 'topics' : 'timeline';
+    if(uiPref.kpMode === 'topics') uiPref.kpTopic = '';
+    kpTlCache = null; uiSave(); renderPointsView();
+    showToast(uiPref.kpMode === 'timeline' ? '已切换到历史时间线' : '已切换到专题速记');
   } else if(!e.altKey && e.key === '/'){
     e.preventDefault();
     if(state.view !== 'points') switchView('points');
