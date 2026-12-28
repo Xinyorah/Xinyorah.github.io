@@ -22,7 +22,7 @@
   --surface:#fff; --soft:#f1f5f9; --soft2:#f8fafc; --nav-bg:rgba(245,247,250,.92); --line-soft:rgba(226,232,240,.85);
   --ink2:#334155; --ink3:#475569; --warn-soft:#fffbeb; --warn-line:#fde68a; --warn-deep:#b45309;
   --exp-bg:#e0e7ff; --exp-ink:#3730a3; --bar-bg:#e2e8f0; --ok-deep:#166534; --bad-deep:#991b1b;
-  --ans:#dc2626; --ans-soft:#fff1f2; --ans-deep:#b91c1c; --ans-line:#fecdd3;
+  --ans:#16a34a; --ans-soft:#f0fdf4; --ans-deep:#166534; --ans-line:#bbf7d0;
   --kw-y-bg:#eef2ff; --kw-y-fg:#4338ca; --kw-y-line:#c7d2fe;
   --kw-e-bg:#fff7ed; --kw-e-fg:#c2410c; --kw-e-line:#fed7aa;
   --kw-c-bg:#eff6ff; --kw-c-fg:#1d4ed8; --kw-c-line:#bfdbfe;
@@ -44,7 +44,7 @@ html[data-theme="dark"]{
   --brand:#60a5fa; --brand-soft:#183659; --ok:#4ade80; --ok-soft:#14372b; --ok-deep:#86efac;
   --bad:#f87171; --bad-soft:#451e24; --bad-deep:#fca5a5; --warn:#fbbf24;
   --warn-soft:#3d2e12; --warn-line:#78561b; --warn-deep:#fcd34d; --exp-bg:#312e81; --exp-ink:#c7d2fe;
-  --ans:#fb7185; --ans-soft:#4a1d28; --ans-deep:#fda4af; --ans-line:#9f1239;
+  --ans:#4ade80; --ans-soft:#14372b; --ans-deep:#86efac; --ans-line:#166534;
   --ink2:#cbd5e1; --ink3:#94a3b8; --bar-bg:#334155; --shadow:0 2px 12px rgba(0,0,0,.35);
   --kw-y-bg:#312e81; --kw-y-fg:#c7d2fe; --kw-y-line:#6366f1;
   --kw-e-bg:#4a2a12; --kw-e-fg:#fdba74; --kw-e-line:#9a3412;
@@ -134,13 +134,15 @@ select:focus,input:focus{outline:2px solid #bfdbfe;border-color:var(--brand)}
 .opt.correct{border-color:var(--ans);background:var(--ans-soft)}
 .opt.correct .key{background:var(--ans);color:#fff}
 .opt.correct .txt{color:var(--ans-deep);font-weight:600}
-.opt.wrong{border-color:var(--warn);background:var(--warn-soft)}
-.opt.wrong .key{background:var(--warn);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .key{background:var(--bad);color:#fff}
 html[data-theme="dark"] .opt.correct{background:var(--ans-soft)}
-html[data-theme="dark"] .opt.wrong{background:var(--warn-soft)}
-html[data-theme="dark"] .opt.wrong .key{color:#422006}
+html[data-theme="dark"] .opt.wrong{background:var(--bad-soft)}
+html[data-theme="dark"] .opt.correct .key{color:#14372b}
+html[data-theme="dark"] .opt.wrong .key{color:#451e24}
 .opt .txt{flex:1;font-size:15px}
 .ans-txt{color:var(--ans-deep);font-weight:700}
+.ans-lab{color:var(--ans-deep);font-weight:700}
 .opt.disabled{cursor:default}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
 .qprog{font-size:12px;color:var(--muted);margin-left:auto}
@@ -247,9 +249,10 @@ kbd{background:var(--soft);border:1px solid var(--line);border-radius:4px;paddin
 .ex-q .opt.correct{border-color:var(--ans);background:var(--ans-soft)}
 .ex-q .opt.correct .key{background:var(--ans);color:#fff}
 .ex-q .opt.correct .txt{color:var(--ans-deep);font-weight:600}
-.ex-q .opt.wrong{border-color:var(--warn);background:var(--warn-soft)}
-.ex-q .opt.wrong .key{background:var(--warn);color:#fff}
-html[data-theme="dark"] .ex-q .opt.wrong .key{color:#422006}
+.ex-q .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.ex-q .opt.wrong .key{background:var(--bad);color:#fff}
+html[data-theme="dark"] .ex-q .opt.correct .key{color:#14372b}
+html[data-theme="dark"] .ex-q .opt.wrong .key{color:#451e24}
 .ex-q .eq-fb b.ans-txt{background:var(--card);border:1px solid var(--ans-line);border-radius:5px;padding:0 6px}
 .ex-q .eq-fb{margin-top:11px;border-top:1px dashed var(--line);padding-top:10px;font-size:13px;line-height:1.75}
 .ex-q .eq-fb .good{color:var(--ok);font-weight:700}
@@ -603,6 +606,8 @@ html[data-theme="dark"] .kp-card-x:hover{background:rgba(255,255,255,.12)}
 .kp-q-stem{font-size:calc(13.5px * var(--fs));line-height:var(--lh);color:var(--ink)}
 .kp-q-ans{font-size:12px;color:var(--ans-deep);font-weight:600;margin-top:5px;line-height:1.55}
 .kp-q-ans span{color:var(--ans-deep);background:var(--ans-soft);border:1px solid var(--ans-line);border-radius:4px;padding:0 5px;margin-right:5px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.kp-q-ans.kp-q-exp{color:var(--ink2);font-weight:400}
+.kp-q-ans.kp-q-exp span{color:var(--muted);background:var(--soft);border-color:var(--line)}
 /* 关键词高亮：五类语义色 + 可点击聚焦 */
 mark.kw{--kw-bg:var(--kw-c-bg);--kw-fg:var(--kw-c-fg);--kw-line:var(--kw-c-line);
   background:var(--kw-bg);color:var(--kw-fg);border-bottom:1.5px solid var(--kw-line);
@@ -688,7 +693,7 @@ html[data-theme="dark"] .kp-point.cv .kp-point-txt::after{color:#cbd5e1;backgrou
 .kd-box.open{display:block}
 .md-items li .kd-box{flex:0 0 100%;width:100%;margin:4px 0 2px}
 .kd-meta{font-size:11px;color:var(--muted);margin-bottom:7px}
-.kd-err{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--ans-soft);border:1px solid var(--ans-line);color:var(--ans-deep);white-space:nowrap}
+.kd-err{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--bad-soft);border:1px solid var(--bad);color:var(--bad-deep);white-space:nowrap}
 .kd-err.soft{background:var(--soft);border-color:var(--line);color:var(--ink3);font-weight:600}
 .kd-stem{font-size:calc(13.5px * var(--fs));line-height:var(--lh-stem);color:var(--ink);font-weight:600;margin-bottom:9px}
 .kd-opts{display:flex;flex-direction:column;gap:5px}
@@ -702,9 +707,10 @@ html[data-theme="dark"] .kp-point.cv .kp-point-txt::after{color:#cbd5e1;backgrou
 .kd-opt.correct::after,.kd-opt.ans::after{content:'✓ 正确答案';margin-left:auto;flex-shrink:0;font-size:10.5px;font-weight:700;color:var(--ans-deep);white-space:nowrap;align-self:center}
 .kd-opt.ans:hover{border-color:var(--ans)}
 .kd-opt.ans.sel{outline:2px solid var(--brand);outline-offset:-2px}
-.kd-opt.wrong{border-color:var(--warn);background:var(--warn-soft);opacity:.92}
-.kd-opt.wrong .kd-key{color:var(--warn-deep)}
-.kd-opt.wrong::after{content:'✗ 你的选择';margin-left:auto;flex-shrink:0;font-size:10.5px;font-weight:700;color:var(--warn-deep);white-space:nowrap;align-self:center}
+.kd-opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad-deep);opacity:.92}
+.kd-opt.wrong mark.kw{background:var(--bad-soft);color:var(--bad-deep);border-bottom-color:var(--bad)}
+.kd-opt.wrong .kd-key{color:var(--bad-deep)}
+.kd-opt.wrong::after{content:'✗ 你的选择';margin-left:auto;flex-shrink:0;font-size:10.5px;font-weight:700;color:var(--bad-deep);white-space:nowrap;align-self:center}
 .kd-box.answered .kd-opt{cursor:default}
 .kd-fb{margin-top:9px;border-radius:8px;padding:9px 11px;font-size:12.5px;line-height:1.7}
 .kd-fb.ok{background:var(--ok-soft);border:1px solid var(--ok);color:var(--ok-deep)}
@@ -790,7 +796,7 @@ html[data-theme="dark"] .cause-tag.c-memory{background:#3b0764;border-color:#a21
     --brand:#2563eb;--brand-soft:#eff6ff;--ok:#16a34a;--ok-soft:#f0fdf4;--ok-deep:#166534;
     --bad:#dc2626;--bad-soft:#fef2f2;--bad-deep:#991b1b;--warn:#d97706;--warn-soft:#fffbeb;
     --warn-line:#fde68a;--warn-deep:#b45309;--exp-bg:#e0e7ff;--exp-ink:#3730a3;
-    --ans:#dc2626;--ans-soft:#fff1f2;--ans-deep:#b91c1c;--ans-line:#fecdd3;
+    --ans:#16a34a;--ans-soft:#f0fdf4;--ans-deep:#166534;--ans-line:#bbf7d0;
     color-scheme:light;
   }
   .topnav,.top-btn,.note,.toolbar,.ex-paper-head .ph-acts,.ex-sheet,.ex-mobar,.ex-momask,.eq-mark,.eq-fb,.toast,.btn,.fc-bar{display:none!important}
@@ -2076,7 +2082,7 @@ function rtQuestionHtml(id, num, isResult){
   const r = saved.rec[id], need = masterN();
   const fb = isResult ? `<div class="eq-fb">
       <span class="${right ? 'good' : 'bad'}">${right ? '✓ 回答正确' : '✗ 回答错误'}</span> ·
-      你的答案：<b>${sel.length ? esc(sel.join('')) : '未作答'}</b> · 正确答案：<b class="ans-txt">${esc(ansLabel(q))}</b> ·
+      你的答案：<b>${sel.length ? esc(sel.join('')) : '未作答'}</b> · <span class="ans-lab">正确答案：</span><b class="ans-txt">${esc(ansLabel(q))}</b> ·
       累计答错 <b>${r ? r.w : 0}</b> 次 · 连对 <b>${r ? r.s : 0}/${need}</b>${r && !r.inBook ? '（已移出错题本）' : ''}
       ${q.exp ? `<div class="exp"><span class="exp-tag">解析</span>${esc(q.exp)}</div>` : ''}
     </div>` : '';
@@ -2947,7 +2953,7 @@ function exQuestionHtml(item, num, isResult){
   }).join('');
   const fb = isResult ? `<div class="eq-fb">
       <span class="${right?'good':'bad'}">${right?'✓ 回答正确':'✗ 回答错误'} · 得 ${earned}/${item.pts} 分</span> ·
-      你的答案：<b>${sel.length?esc(sel.join('')):'未作答'}</b> · 正确答案：<b class="ans-txt">${esc(ansLabel(q))}</b>
+      你的答案：<b>${sel.length?esc(sel.join('')):'未作答'}</b> · <span class="ans-lab">正确答案：</span><b class="ans-txt">${esc(ansLabel(q))}</b>
       ${q.exp ? `<div class="exp"><span class="exp-tag">解析</span>${esc(q.exp)}</div>` : ''}
     </div>` : '';
   return `<div class="${cls}" data-id="${item.id}">
@@ -3744,7 +3750,7 @@ function kpDetailGrade(id, box){
   if(fb){
     fb.style.display = 'block';
     fb.className = 'kd-fb ' + (right ? 'ok' : 'bad');
-    fb.innerHTML = `<b>${right ? '✓ 答对了' : '✗ 答错了'}</b> · 正确答案：<span class="kd-right">${esc(kpAnswerText(q))}</span>
+    fb.innerHTML = `<b>${right ? '✓ 答对了' : '✗ 答错了'}</b> · <span class="ans-lab">正确答案：</span><span class="kd-right">${esc(kpAnswerText(q))}</span>
       <div style="margin-top:5px;color:var(--ink2)">${kpHl(q.exp)}</div>
       ${!right && inBook(id) ? '<div style="margin-top:6px;font-size:11.5px">已自动加入错题本，可在错题本里标错因</div>' : ''}`;
   }
@@ -4083,7 +4089,7 @@ function kpRenderResults(){
   box.innerHTML = `<div class="kp-sec"><div class="kp-sec-title"><h3>检索「${esc(q)}」</h3>
       <span class="sub">全库匹配 ${total} 题${total > 40 ? '（显示前 40 题）' : ''} · 点击跳题</span></div>
       <div class="kp-qs">${hits.map(x => `<div class="kp-q" data-id="${x.id}"><div class="kp-q-head"><b>#${x.id}</b><span>${esc(x.type)}</span>${inBook(x.id) ? '<span class="kp-err">错题本</span>' : ''}</div>
-        <div class="kp-q-stem">${kpHl(x.stem, q)}</div>${x.exp ? `<div class="kp-q-ans"><span>解析</span>${kpHl(x.exp, q)}</div>` : ''}</div>`).join('') || '<div class="kp-empty">没有匹配的题目或解析</div>'}</div></div>`;
+        <div class="kp-q-stem">${kpHl(x.stem, q)}</div>${x.exp ? `<div class="kp-q-ans kp-q-exp"><span>解析</span>${kpHl(x.exp, q)}</div>` : ''}</div>`).join('') || '<div class="kp-empty">没有匹配的题目或解析</div>'}</div></div>`;
 }
 function kpUpdateCoverBar(){
   const bar = document.getElementById('kpCoverBar');
