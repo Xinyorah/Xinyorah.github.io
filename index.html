@@ -28,6 +28,7 @@
   --kw-c-bg:#eff6ff; --kw-c-fg:#1d4ed8; --kw-c-line:#bfdbfe;
   --kw-p-bg:#ecfdf5; --kw-p-fg:#047857; --kw-p-line:#a7f3d0;
   --kw-h-bg:#fef2f2; --kw-h-fg:#b91c1c; --kw-h-line:#fecaca;
+  --kw-q-bg:#faf5ff; --kw-q-fg:#7e22ce; --kw-q-line:#e9d5ff;
   --kw-s-bg:#fef9c3; --kw-s-fg:#854d0e; --kw-s-line:#fde047;
   --fs:1; --lh:1.65; --lh-stem:1.75;
 }
@@ -51,6 +52,7 @@ html[data-theme="dark"]{
   --kw-c-bg:#183659; --kw-c-fg:#93c5fd; --kw-c-line:#2563eb;
   --kw-p-bg:#123a32; --kw-p-fg:#6ee7b7; --kw-p-line:#059669;
   --kw-h-bg:#451e24; --kw-h-fg:#fca5a5; --kw-h-line:#b91c1c;
+  --kw-q-bg:#3b1f4d; --kw-q-fg:#d8b4fe; --kw-q-line:#9333ea;
   --kw-s-bg:#42340f; --kw-s-fg:#fde68a; --kw-s-line:#a16207;
   color-scheme:dark;
 }
@@ -540,6 +542,7 @@ body{font-size:calc(13px * var(--fs));line-height:var(--lh)}
 .kp-legend{display:flex;flex-wrap:wrap;gap:8px}
 .kp-lg{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink3);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:3px 9px}
 .kp-lg i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.keys-lg{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
 .kp-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:14px;box-shadow:var(--shadow)}
 .kp-tools input[type=text]{flex:1;min-width:190px}
 .kp-switch{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink3);cursor:pointer;user-select:none;white-space:nowrap}
@@ -619,6 +622,7 @@ mark.kw-e{--kw-bg:var(--kw-e-bg);--kw-fg:var(--kw-e-fg);--kw-line:var(--kw-e-lin
 mark.kw-c{--kw-bg:var(--kw-c-bg);--kw-fg:var(--kw-c-fg);--kw-line:var(--kw-c-line)}
 mark.kw-p{--kw-bg:var(--kw-p-bg);--kw-fg:var(--kw-p-fg);--kw-line:var(--kw-p-line)}
 mark.kw-h{--kw-bg:var(--kw-h-bg);--kw-fg:var(--kw-h-fg);--kw-line:var(--kw-h-line)}
+mark.kw-q{--kw-bg:var(--kw-q-bg);--kw-fg:var(--kw-q-fg);--kw-line:var(--kw-q-line)}
 mark.kw-s{--kw-bg:var(--kw-s-bg);--kw-fg:var(--kw-s-fg);--kw-line:var(--kw-s-line)}
 mark.kw.dim{opacity:.28}
 mark.kw.focus{opacity:1;box-shadow:0 0 0 2px var(--kw-fg);font-weight:700}
@@ -782,6 +786,7 @@ html[data-theme="dark"] .cause-tag.c-memory{background:#3b0764;border-color:#a21
     --kw-c-bg:#eff6ff;--kw-c-fg:#1d4ed8;--kw-c-line:#bfdbfe;
     --kw-p-bg:#ecfdf5;--kw-p-fg:#047857;--kw-p-line:#a7f3d0;
     --kw-h-bg:#fef2f2;--kw-h-fg:#b91c1c;--kw-h-line:#fecaca;
+    --kw-q-bg:#faf5ff;--kw-q-fg:#7e22ce;--kw-q-line:#e9d5ff;
     --kw-s-bg:#fef9c3;--kw-s-fg:#854d0e;--kw-s-line:#fde047;
   }
   .kp-tools,.kp-acts,.kp-bar,.kp-card,.kp-card-x,.kp-ref,.kp-sec-acts,.kp-self,.kp-cover-note,.cause-pick,.auto-tip,
@@ -1040,6 +1045,15 @@ html[data-theme="dark"] .cause-tag.c-memory{background:#3b0764;border-color:#a21
         <div><kbd>空格</kbd> 翻卡翻面 · <kbd>Esc</kbd> 关弹窗</div><div><kbd>Alt</kbd>+<kbd>T</kbd> 专题 / 时间线互切</div>
         <div><kbd>Alt</kbd>+<kbd>D</kbd> 原题详解开关</div><div><kbd>Alt</kbd>+<kbd>N</kbd> 自动下一题</div>
       </div>
+      <div class="keys-lg">
+        <span class="kp-lg"><i style="background:var(--kw-h-bg);border:1px solid var(--kw-h-line)"></i>限定 / 陷阱（先圈）</span>
+        <span class="kp-lg"><i style="background:var(--kw-q-bg);border:1px solid var(--kw-q-line)"></i>设问核心</span>
+        <span class="kp-lg"><i style="background:var(--kw-y-bg);border:1px solid var(--kw-y-line)"></i>时间锚</span>
+        <span class="kp-lg"><i style="background:var(--kw-e-bg);border:1px solid var(--kw-e-line)"></i>事件</span>
+        <span class="kp-lg"><i style="background:var(--kw-c-bg);border:1px solid var(--kw-c-line)"></i>会议 / 文献</span>
+        <span class="kp-lg"><i style="background:var(--kw-p-bg);border:1px solid var(--kw-p-line)"></i>人物 / 主体</span>
+      </div>
+      <div class="ui-foot">题目里的高亮按「审题」来标：红=先圈的限定/陷阱（否定词、程度范围、设问指向），紫=设问核心，黄=时间，橙=事件，蓝=会议文献，绿=人物主体；选项里只标影响取舍的绝对化/程度词与专名，同一个词只圈第一次。鼠标悬停任一高亮可看它管什么。</div>
       <div class="ui-foot">在输入框中打字时数字与字母快捷键自动暂停，不会干扰搜索与记笔记。</div>
     </div>
   </div>
@@ -1350,24 +1364,135 @@ function kpHl(text, extra){
   out += esc(str.slice(last));
   return out;
 }
-/* 题目文本（题干/选项）关键词高亮：与知识点同一词表，但不叠加聚焦淡化；noH 时跳过题眼词（选项里「错误」等易误读） */
-function qHl(text, noH){
-  if(!uiPref.kpHl) return esc(text == null ? '' : text);
-  const str = String(text == null ? '' : text);
-  if(!str) return '';
-  const re = kpRegex('');
-  re.lastIndex = 0;
-  let out = '', last = 0, m;
-  while((m = re.exec(str)) !== null){
-    if(!m[0]){ re.lastIndex++; continue; }
-    out += esc(str.slice(last, m.index));
-    const w = m[0], cls = kpClassOf(w);
-    if(noH && cls === 'h') out += esc(w);
-    else out += `<mark class="kw kw-${cls}" data-kw="${esc(w)}">${esc(w)}</mark>`;
-    last = m.index + w.length;
+/* ---------- 题目「审题标记」：站在做题人视角标关键词 ----------
+   h 红：限定 / 陷阱（否定词、程度范围、设问指向）—— 先圈它，决定选对还是选错、怎么排
+   y 黄：时间锚（年份、年代、时期） ｜ e 橙：事件定位 ｜ c 蓝：会议 / 文献 ｜ p 绿：人物 / 主体
+   q 紫：设问核心（末尾「……的是（ ）」里被问的那个短语）
+   选项里只留影响取舍的词（绝对化 / 程度 / 时间 / 专名），跳过「错误」这类字面词，同一个词只圈第一次 */
+const Q_KW = {
+  abs: ['彻底','完全','始终','唯一','全部','一切','任何','永远','从来','前所未有','开天辟地','翻天覆地','第一次','第一个','第一批','首批','首次','最先','最早','最终'],
+  absOpt: ['开始','已经','最初','刚刚','初步'],
+  p: ['清政府','北洋政府','北洋军阀','国民政府','南京国民政府','南京临时政府','中华民国临时政府','湖北军政府','维新派','洋务派','顽固派','革命派','资产阶级革命派','保皇派','立宪派','地主阶级','农民阶级','工人阶级','无产阶级','资产阶级','民族资产阶级','小资产阶级','大资产阶级','官僚资产阶级','买办','中国共产党','国民党','中国国民党','共产国际','同盟会','兴中会','华兴会','光复会','强学会','中华苏维埃共和国','陕甘宁边区','红军','八路军','新四军','人民解放军','志愿军','中国人民志愿军','帝国主义列强','帝国主义','西方列强','列强','八国联军','英国','美国','日本','俄国','沙俄','苏联','法国','德国','葡萄牙','荷兰','西班牙'],
+  e: ['井冈山革命根据地','农村革命根据地','革命根据地','敌后抗日根据地','七七事变','华北事变','一二·九运动','一二九运动','中法战争','镇南关大捷','镇南关起义','义和团运动','义和团','保路运动','武昌起义','黄花岗起义','萍浏醴起义','广州起义','百色起义','安庆起义','五卅运动','省港大罢工','京汉铁路工人大罢工','安源路矿工人大罢工','香港海员大罢工','整风运动','大生产运动','延安整风','精兵简政','三三制','减租减息','辽沈战役','淮海战役','平津战役','淞沪会战','徐州会战','武汉会战','皖南事变','二次革命','清末新政','预备立宪','戊戌变法','维新运动'],
+  c: ['中国人民政治协商会议共同纲领','中国人民政治协商会议','新青年','民报','时务报','天演论','海国图志','四洲志','警世钟','猛回头','中华民国约法','五四指示','中国土地法大纲','井冈山土地法','兴国土地法','论十大关系','关于正确处理人民内部矛盾的问题','实践是检验真理的唯一标准','党和国家领导制度的改革'],
+  h: ['主题','主线','灵魂','精髓','本质','本质要求','本质特征','本质属性','根本动力','根本任务','总任务','总目标','中心任务','首要任务','主要任务','基本任务','战略目标','战略布局','总体布局','基本方略','基本路线','基本纲领','根本立场','根本宗旨','最高原则','生命线','必由之路','重中之重','最大优势','鲜明特征','显著优势','最大增量','主要矛盾','基本经验','历史意义','伟大意义','历史贡献','主要贡献','主要依据','根本依据','主要标志','根本标志','首要前提','根本前提','根本途径','主要途径','显著特征','最高理想','最终目标','共同理想','核心要义','精神实质','科学内涵','历史地位','当代价值','时代价值','主要内容','核心内容','基本内容','主要表现','突出表现','重要体现','集中体现','主要目的','根本目的','根本利益','根本出发点','力量源泉','根本力量','主体力量','主要力量','基本力量','阶级基础','群众基础','思想基础','物质基础','组织基础','客观原因','主观原因','历史原因','社会原因','伟大转折','历史转折','根本转折','重要标志','里程碑','分水岭','试金石','总方针','总政策','总路线','最大公约数','显著标志','根本尺度','根本标准','战略任务','中心环节','关键一招','重要法宝','三大法宝','活的灵魂','最大政治','最根本的','最主要','最重要的','最本质','最鲜明','最显著','最突出','最根本','最关键','最核心','最深厚','最持久','最广泛','最真实','最管用','最本质的特征','最本质特征','最鲜明特征','最高政治领导力量','根本政治前提','根本保障','政治保证','思想保证','组织保证','不是','不能','没有','不符合','不包含','未能','尚未','并非','以下属于','下列属于','以下不属于','下列不属于','以下各项中','下列各项中','以下关于','下列关于','以下表述','下列表述','下列说法','下列说法中','下列选项中','以下选项中','以下各项','下列各项'],
+  y: ['鸦片战争以来','鸦片战争以后','鸦片战争后','甲午战争后','甲午战争以来','辛亥革命后','辛亥革命以来','五四运动后','五四运动以来','中共成立后','中国共产党成立后','建党以来','国民革命时期','大革命时期','大革命失败后','大革命失败之后','土地革命时期','土地革命战争时期','抗日战争时期','抗战时期','抗战胜利后','全民族抗战开始后','解放战争时期','新中国成立后','新中国成立以来','新中国成立初期','新中国成立前夕','建国后','建国以来','建国初期','抗美援朝时期','土地改革后','三大改造完成后','社会主义改造基本完成后','社会主义改造完成后','改革开放以来','改革开放后','改革开放初期','党的十八大以来','十九大以来','新时代以来','新民主主义革命时期','社会主义革命和建设时期','社会主义建设时期','社会主义初级阶段','过渡时期','国民经济恢复时期','全面建设社会主义时期','文化大革命时期','文革时期','粉碎“四人帮”后','十一届三中全会以来','十一届三中全会后','党的十九大以来','党的二十大以来','新时代','鸦片战争前后','五四运动前后','辛亥革命前后','一百年来','近百年来','百年来']
+};
+const Q_NEG = new Set(['错误','不正确','不属于','不包括','不符合','不是','不能','没有','除外','不包含','未能','尚未','并非']);
+const Q_OPT_ONLY = new Set(Q_KW.absOpt);
+const Q_TIP = {
+  h:'限定 / 陷阱：否定词、程度范围、设问指向，审题先圈它',
+  y:'时间锚：年份 / 时期，先用它卡时间',
+  e:'事件定位：题干考的是这件事',
+  c:'会议 / 文献定位',
+  p:'人物 / 主体定位',
+  q:'设问核心：题目要你判断的就是它'
+};
+/* 设问核心里太泛的中心语：遇到它们就把修饰语一起带上（「社会主义改造采取的方法」而不是「方法」） */
+const Q_GENERIC = new Set(['方法','方式','途径','道路','任务','目标','标志','原因','内容','主张','表现','特点','意义','作用','性质','实质','经验','教训','启示','贡献','结果','目的','时间','地点','人物','事件','会议','文件','著作','文章','理论','思想','观点','政策','方针','路线','纲领','方案','计划','特征','原则','条件','前提','基础','保证','要求','动力','主题','主线','核心','关键','灵魂','精髓','力量','阶级','政党','国家','制度','局面','方向','选择','抉择','问题','结论','传统','精神','特色','阶段','环节','武器','法宝','源泉','保障','利益','变化','转折','里程碑','地位','生命线','立场','宗旨','属性','关系','过程','活动','方面','领域','部分','做法','举措','措施','成就','成果','胜利','失败','发展','建设','改革','开放','统一','安全','复兴','现代化','梦想','旗帜','形象','故事','答案','选项','表述','说法','不同之处','相同之处','区别','联系','规律','条约','文献','法典','报刊','口号','含义','形式','主因','要义','内涵','本质','战略','决策','部署','安排','重心','中心','重点','焦点','要点','要素','体系','格局','布局','工程','事业','进程','历程','趋势','潮流','觉醒','飞跃','突破','创新','转变','变革','功绩','优良传统','优良作风','作风','历史条件','社会条件','时代条件','群众基础','阶级基础','历史任务','中心任务','首要任务','战略任务','根本任务','总任务','总目标','战略目标','奋斗目标','主要目的','根本目的','伟大胜利','重要思想','主要内容','中心内容','核心内容','主要表现','基本特征','历史特点','时代精神','战略决策','战略选择','本质要求','根本要求','基本要求','精神实质','核心要义','重要文件','重要文章','重要著作','重要论断','重要会议','理论著作','重要贡献','重大贡献','重大创新','重大突破','重大意义','历史意义','历史功绩','历史经验','基本经验','基本方针','战略方针','总方针','基本路线','政治纲领','革命纲领','中心议题','核心议题','主要议题','特性','主权','领土']);
+const Q_VERB = new Set(['主要','确定','正确','错误','概括','包括','表明','说明','指出','强调','认为','规定','宣布','实行','确立','形成','开始','结束','完成','胜利','失败','召开','举行','发表','颁布','签订','建立','成立','作出','进行','开展','实现','发展','坚持','走上','进入','提','指','主要由于','分别','同时','从而','所谓','这样','这些','那些','是什么','为什么','实现','属于','成为','标志着','意味着','反映','体现','称为','称作','发生','出现','推翻','废除','创办','创建','开辟','采取','领导','指挥','做出','说出','指的是','是指','是','有','为','必须','首先','应当','应该','需要']);
+const Q_STEM_RE = /(?:主要是|主要|是|有|在于|表现为|属于|包括|发生在|出现于|始于|结束于|是在|是指|指的是)$/;
+let qWordMap = null, qMarkRe = null, qPatRes = null;
+function qEscRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function qBuildRe(){
+  if(qMarkRe) return qMarkRe;
+  const map = {};
+  Object.keys(KP_KW).forEach(c => KP_KW[c].words.forEach(w => { if(!map[w]) map[w] = c; }));
+  Object.keys(Q_KW).forEach(k => Q_KW[k].forEach(w => { if(!map[w]) map[w] = (k === 'abs' || k === 'absOpt') ? 'h' : k; }));
+  qWordMap = map;
+  const lits = Object.keys(map).sort((a, b) => b.length - a.length).map(qEscRe);
+  const pats = [
+    ['y', '(?:18|19|20)\\d{2}\\s*年(?:\\s*(?:1[0-2]|0?[1-9])\\s*月(?:\\s*(?:[12]\\d|3[01]|0?[1-9])\\s*日)?)?(?:春|夏|秋|冬|底|初|末|中)?'],
+    ['y', '\\d{1,2}\\s*世纪(?:\\s*(?:\\d{1,2}|[一二三四五六七八九十]{1,2})\\s*年代)?(?:初|末|中叶|上半叶|下半叶|中)?'],
+    ['y', '\\d+\\s*余年|数十年|几十年|百余年|半个多世纪|半个世纪|百年'],
+    ['y', '(?:鸦片战争|甲午战争|辛亥革命|五四运动|中共成立|中国共产党成立|国民革命|土地革命|大革命|抗日战争|抗战|解放战争|新中国成立|中华人民共和国成立|建国|改革开放|党的十八大|十九大|二十大|新时代|新民主主义革命|社会主义革命和建设|社会主义建设|社会主义初级阶段|过渡时期|国民经济恢复|全面建设社会主义|文化大革命|十一届三中全会|中共十一届三中全会|全民族抗战)(?:以来|以后|之后|时期|阶段|初期|前夕|胜利后|失败后|失败之后|开始后|前后)'],
+    ['h', '第[一二三四五六七八九十0-9]+(?:次|个|批|部|篇|届|条|支|项|位|场|首)'],
+    ['h', '(?:根本|基本|主要|首要|中心|核心|本质|关键|最高|最大|最终|直接|共同|总|最|决定性|战略性)(?:的)?(?:原因|动力|任务|目标|保证|要求|特征|属性|原则|途径|道路|标志|依据|标准|经验|教训|意义|作用|贡献|主张|路线|方针|政策|纲领|矛盾|前提|基础|条件|力量|优势|立场|宗旨|性质|地位|目的|主题|主线|灵魂|精髓|生命线|法宝|源泉|保障|利益|变化|转折|里程碑|内容|表现|体现|方向|格局|理念|方略|布局|选择|抉择|问题|结论|启示|传统|精神|特色|制度|阶段|环节|一招|武器|工程|斗争|战线|旗帜)'],
+    ['h', '最(?:本质|鲜明|显著|突出)?(?:的)?(?:特征|优势|特点|标志|要求|保证|属性|表现|价值|意义|目标|任务|动力|底线|大局)']
+  ];
+  qPatRes = pats.map(p => ({ cls: p[0], re: new RegExp('^(?:' + p[1] + ')$') }));
+  qMarkRe = new RegExp(lits.concat(pats.map(p => '(?:' + p[1] + ')')).join('|'), 'g');
+  return qMarkRe;
+}
+/* 设问核心：只处理末尾带空的「……的是（ ）」，从右往左找一个「的」切开，切出来的中心语不能太空泛 */
+function qAskSpan(stem){
+  const m = /[（(]\s*[）)]\s*[。.]?\s*$/.exec(stem);
+  if(!m) return null;
+  let t = stem.slice(0, m.index);
+  t = t.replace(/(?:主要在于|是在于|在于|主要表现为|表现为|主要是指|是指|指的是|属于|包括|发生在|出现于|始于|结束于|是在|是|有)$/, '');
+  if(!/目的$/.test(t)) t = t.replace(/的$/, '');
+  let cut = 0;
+  for(const ch of '。；！？，：、'){ const i = t.lastIndexOf(ch); if(i + 1 > cut) cut = i + 1; }
+  let off = cut, seg = t.slice(cut);
+  if(!seg) return null;
+  let lead;
+  while((lead = seg.match(/^(?:[”’」』）)》】"]+|以下|下列|其中|属于|各项中|各项)+/))){ off += lead[0].length; seg = seg.slice(lead[0].length); }
+  { const tr = seg.match(/\s+$/); if(tr) seg = seg.slice(0, seg.length - tr[0].length); }
+  if(!seg) return null;
+  // 引号里也有逗号：若片段右引号多于左引号，从右引号后开始
+  { const opens = (seg.match(/[“‘《（(「『]/g) || []).length, closes = (seg.match(/[”’》）》」』]/g) || []).length;
+    if(closes > opens){ const qi = Math.max(seg.lastIndexOf('”'), seg.lastIndexOf('’'), seg.lastIndexOf('》'), seg.lastIndexOf('）'), seg.lastIndexOf('」')); if(qi >= 0 && qi + 1 < seg.length){ off += qi + 1; seg = seg.slice(qi + 1); } } }
+  if(seg.length > 12 || Q_GENERIC.has(seg)){
+    let idx = seg.length, pick = -1;
+    for(;;){
+      const di = seg.lastIndexOf('的', idx - 1);
+      if(di <= 0) break;
+      const cand = seg.slice(di + 1);
+      if(cand.length >= 2 && cand.length <= 12 && !Q_GENERIC.has(cand)){ pick = di; break; }
+      idx = di;
+    }
+    if(pick < 0) return null;
+    off += pick + 1; seg = seg.slice(pick + 1);
   }
-  out += esc(str.slice(last));
+  { const z = seg.match(/^[的之]+/); if(z){ off += z[0].length; seg = seg.slice(z[0].length); } }
+  if(seg.length < 2 || seg.length > 12) return null;
+  if(Q_VERB.has(seg) || Q_GENERIC.has(seg) || /^是/.test(seg)) return null;
+  if(/一开始|起来|下去|出来|上来|下来/.test(seg)) return null;
+  if(/不正确|不属于|不包括|错误|不符合|不是|不能|没有|除外|不包含|说法|表述|选项/.test(seg)) return null;
+  if(/^[不没非未因仍也都就还并已的得地着和与及或在是有为把将被让使对向从于以之其所但而且又更很较太连同再才仅只]/.test(seg)) return null;
+  if(/[不没非未因仍也都就还并已的得地着过和与及或把将被让使向从于为在以之其所但而且又更很较太连同再才仅只呢吗吧啊然]$/.test(seg)) return null;
+  if(/^(?:具有|作为|成为|包含|指出|强调|认为|提出|主张|标志|表明|说明|反映|体现|意味着|决定|宣布|归纳|正确|实际上|主要|大战|洋务)/.test(seg)) return null;
+  if(/^(?:这|那|该|此|上述|它|他|其|以上|必须|首先|应当|应该|需要|可以|能够|只有|只要|不论|无论)/.test(seg)) return null;
+  if(/^(?:什么|哪|哪里|谁|怎样|如何|为什么|多少|几)/.test(seg)) return null;
+  return [off, off + seg.length, seg];
+}
+function qMarks(text, role){
+  const re = qBuildRe();
+  const ms = [];
+  re.lastIndex = 0;
+  let m;
+  while((m = re.exec(text)) !== null){
+    if(!m[0]){ re.lastIndex++; continue; }
+    const w = m[0];
+    let cls = qWordMap[w];
+    if(!cls){ for(const p of qPatRes){ if(p.re.test(w)){ cls = p.cls; break; } } cls = cls || 'h'; }
+    if(role === 'opt' && cls === 'h' && Q_NEG.has(w)) continue;       // 选项里的「错误」多是字面义
+    if(role !== 'opt' && Q_OPT_ONLY.has(w)) continue;                 // 「开始/已经」只在选项里当陷阱词
+    ms.push({ s: m.index, e: m.index + w.length, w, cls });
+  }
+  const ask = role === 'opt' ? null : qAskSpan(text);
+  const seen = new Set(), out = [];
+  for(const x of ms){
+    if(seen.has(x.w)) continue;                                       // 同一个词只圈第一次
+    if(ask && x.s < ask[1] && x.e > ask[0]) continue;                 // 设问核心内部不再叠别的色
+    seen.add(x.w);
+    out.push(x);
+  }
+  if(ask && !seen.has(ask[2])) out.push({ s: ask[0], e: ask[1], w: ask[2], cls: 'q' });
+  out.sort((a, b) => a.s - b.s);
   return out;
+}
+function qHl(text, role){
+  const str = String(text == null ? '' : text);
+  if(!uiPref.kpHl || !str) return esc(str);
+  const ms = qMarks(str, role || 'stem');
+  if(!ms.length) return esc(str);
+  let out = '', last = 0;
+  for(const x of ms){
+    out += esc(str.slice(last, x.s)) + `<mark class="kw kw-${x.cls}" data-kw="${esc(x.w)}" title="审题 · ${Q_TIP[x.cls] || ''}">${esc(x.w)}</mark>`;
+    last = x.e;
+  }
+  return out + esc(str.slice(last));
 }
 function uiSave(){ try { localStorage.setItem(UI_STORE, JSON.stringify({ view: state.view, pickerOpen: state.pickerOpen, shuffleOpts: state.shuffleOpts, bookPaper: state.bookPaper, bookType: state.bookType, theme: uiPref.theme, size: uiPref.size, spacing: uiPref.spacing, kpHl: uiPref.kpHl, kpWrong: uiPref.kpWrong, kpTopic: uiPref.kpTopic, kpOrder: uiPref.kpOrder, kpHidden: uiPref.kpHidden, kpCover: uiPref.kpCover, kpMode: uiPref.kpMode, kpDetail: uiPref.kpDetail, autoNext: uiPref.autoNext, autoDelay: uiPref.autoDelay, autoWrong: uiPref.autoWrong })); } catch(e) {} }
 function applyDisplay(){
@@ -1634,7 +1759,7 @@ function render(){
       if(ansLetters.includes(k)) cls += ' correct';
       else if(isSel) cls += ' wrong';
     } else if(isSel) cls += ' sel';
-    return `<div class="${cls}" data-k="${k}"><span class="key">${k}</span><span class="txt">${qHl(v, true)}</span></div>`;
+    return `<div class="${cls}" data-k="${k}"><span class="key">${k}</span><span class="txt">${qHl(v, 'opt')}</span></div>`;
   }).join('');
 
   const r = saved.rec[q.id];
@@ -1879,7 +2004,7 @@ function renderFlip(){
   const body = fc.flipped
     ? `<div class="fc-tag">背面 · 答案与解析</div>
        <div class="fc-ans">正确答案：${esc(ansLabel(q))}</div>
-       <div class="fc-opts">${opts.map(([k,v]) => `<div class="opt ${q.ans.includes(k)?'correct':''}"><span class="key">${k}</span><span class="txt">${qHl(v, true)}</span></div>`).join('')}</div>
+       <div class="fc-opts">${opts.map(([k,v]) => `<div class="opt ${q.ans.includes(k)?'correct':''}"><span class="key">${k}</span><span class="txt">${qHl(v, 'opt')}</span></div>`).join('')}</div>
        ${q.exp ? `<div class="fc-exp"><span class="exp-tag">解析</span>${esc(q.exp)}</div>` : ''}
        ${noteOf(id) ? `<div class="fc-note-box"><span class="exp-tag">我的笔记</span>${esc(noteOf(id))}</div>` : ''}
        <div class="fc-hint">点击卡片返回正面 · <kbd>空格</kbd> 翻面 · <kbd>←</kbd><kbd>→</kbd> 切题</div>`
@@ -1994,7 +2119,7 @@ function renderBook(){
       : `<span style="color:var(--muted)">下次复习 ${fmtTime(nx)}</span>`;
     const detail = `<div class="bdetail" style="display:none">
         <div class="ansline"><span class="ans-txt">正确答案：${esc(ansLabel(q))}</span> · 累计答错 ${r.w} 次${r.r ? ' · 累计答对 '+r.r+' 次' : ''} · 当前连对 ${r.s}/${need} 次</div>
-        ${opts.map(([k,v]) => `<div class="opt ${q.ans.includes(k)?'correct':''}"><span class="key">${k}</span><span class="txt">${qHl(v, true)}</span></div>`).join('')}
+        ${opts.map(([k,v]) => `<div class="opt ${q.ans.includes(k)?'correct':''}"><span class="key">${k}</span><span class="txt">${qHl(v, 'opt')}</span></div>`).join('')}
         ${q.exp ? `<div class="exp"><span class="exp-tag">解析</span>${esc(q.exp)}</div>` : ''}
         ${noteOf(id) ? `<div class="bnote"><span class="exp-tag">我的笔记</span>${esc(noteOf(id))}</div>` : ''}
       </div>`;
@@ -2155,7 +2280,7 @@ function rtQuestionHtml(id, num, isResult){
     let cls = 'opt';
     if(isResult){ cls += ' disabled'; if(ans.includes(k)) cls += ' correct'; else if(sel.includes(k)) cls += ' wrong'; }
     else if(sel.includes(k)) cls += ' sel';
-    return `<div class="${cls}" data-k="${esc(k)}"><span class="key">${esc(k)}</span><span class="txt">${qHl(v, true)}</span></div>`;
+    return `<div class="${cls}" data-k="${esc(k)}"><span class="key">${esc(k)}</span><span class="txt">${qHl(v, 'opt')}</span></div>`;
   }).join('');
   const r = saved.rec[id], need = masterN();
   const fb = isResult ? `<div class="eq-fb">
@@ -3027,7 +3152,7 @@ function exQuestionHtml(item, num, isResult){
       if(ans.includes(k)) oc += ' correct';
       else if(sel.includes(k)) oc += ' wrong';
     } else if(sel.includes(k)) oc += ' sel';
-    return `<div class="${oc}" data-k="${esc(k)}"><span class="key">${esc(k)}</span><span class="txt">${qHl(v, true)}</span></div>`;
+    return `<div class="${oc}" data-k="${esc(k)}"><span class="key">${esc(k)}</span><span class="txt">${qHl(v, 'opt')}</span></div>`;
   }).join('');
   const fb = isResult ? `<div class="eq-fb">
       <span class="${right?'good':'bad'}">${right?'✓ 回答正确':'✗ 回答错误'} · 得 ${earned}/${item.pts} 分</span> ·
@@ -4019,7 +4144,7 @@ function kpToolsHtml(){
   const tl = uiPref.kpMode === 'timeline';
   return `<div class="kp-tools">
       <input type="text" id="kpSearch" placeholder="跨全部考点与题干检索关键词，实时高亮…" value="${esc(kpView.query)}">
-      <label class="kp-switch"><input type="checkbox" id="kpHlOn" ${uiPref.kpHl ? 'checked' : ''}>关键词高亮</label>
+      <label class="kp-switch" title="题目按审题视角标关键词（限定/时间/设问/定位），知识点页同步高亮"><input type="checkbox" id="kpHlOn" ${uiPref.kpHl ? 'checked' : ''}>关键词高亮</label>
       <label class="kp-switch"><input type="checkbox" id="kpWrongOn" ${uiPref.kpWrong ? 'checked' : ''}>只看错题范围</label>
       <label class="kp-switch" title="展开每条知识点的完整题干、选项、答案，可直接作答"><input type="checkbox" id="kpDetailOn" ${uiPref.kpDetail ? 'checked' : ''}>原题详解</label>
       ${tl ? '' : `<label class="kp-switch"><input type="checkbox" id="kpCoverOn" ${uiPref.kpCover ? 'checked' : ''}>遮盖背诵</label>`}
