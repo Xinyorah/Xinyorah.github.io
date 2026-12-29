@@ -622,6 +622,10 @@ mark.kw-h{--kw-bg:var(--kw-h-bg);--kw-fg:var(--kw-h-fg);--kw-line:var(--kw-h-lin
 mark.kw-s{--kw-bg:var(--kw-s-bg);--kw-fg:var(--kw-s-fg);--kw-line:var(--kw-s-line)}
 mark.kw.dim{opacity:.28}
 mark.kw.focus{opacity:1;box-shadow:0 0 0 2px var(--kw-fg);font-weight:700}
+/* 题目（题干/选项）内关键词高亮：收紧间距，避免改变题干行宽；判分后随正确/错误状态色 */
+.qstem mark.kw,.eq-stem mark.kw,.fc-stem mark.kw,.bstem mark.kw,.res mark.kw,.opt mark.kw{padding:0 2px;margin:0}
+.opt.correct mark.kw{--kw-bg:var(--ans-soft);--kw-fg:var(--ans-deep);--kw-line:var(--ans-line)}
+.opt.wrong mark.kw{--kw-bg:var(--bad-soft);--kw-fg:var(--bad-deep);--kw-line:var(--bad)}
 .kp-empty{font-size:13px;color:var(--muted);padding:12px 2px}
 /* 考点遮盖背诵 */
 .kp-point.cv .kp-point-txt{position:relative;cursor:pointer;color:transparent;font-size:0;min-height:40px}
@@ -1291,6 +1295,80 @@ function resetPos(){ state.idx = 0; state.sel = []; state.checked = false; state
 const UI_STORE = 'zgjds_ui_v1';
 const uiPref = { theme:'light', size:'md', spacing:'normal', kpHl:true, kpWrong:false, kpTopic:'', kpOrder:{}, kpHidden:{},
   kpCover:false, kpMode:'topics', kpDetail:false, autoNext:false, autoDelay:1500, autoWrong:'stay' };
+const KP_KW = {
+  y:{ label:'年代时间', words:['19世纪','20世纪','清末','民国初年','新中国成立初期','改革开放初期','党的十八大以来','新民主主义革命时期','社会主义革命和建设时期'] },
+  e:{ label:'历史事件', words:['鸦片战争','第二次鸦片战争','甲午战争','八国联军侵华','太平天国','洋务运动','戊戌维新','辛亥革命','五四运动','新文化运动','北伐战争','南昌起义','秋收起义','长征','九一八事变','西安事变','卢沟桥事变','全面抗战','抗日战争','解放战争','土地改革','抗美援朝','大跃进','人民公社','文化大革命','改革开放','香港回归','澳门回归','加入世贸','脱贫攻坚','反腐败斗争','国民革命','三大改造','一五计划','五四','护国运动','护法运动','百日维新','公车上书','开国大典','百团大战','台儿庄战役','平型关大捷','重庆谈判','渡江战役'] },
+  c:{ label:'会议文献', words:['中共一大','中共二大','八七会议','古田会议','遵义会议','瓦窑堡会议','洛川会议','中共七大','七届二中全会','中共八大','十一届三中全会','十一届六中全会','十二届三中全会','十四大','十五大','十六大','十七大','十八大','十九大','二十大','十九届六中全会','第一届全国人民代表大会','南京条约','天津条约','北京条约','马关条约','辛丑条约','天朝田亩制度','资政新篇','中华民国临时约法','共同纲领','1954年宪法','双十协定','论持久战','新民主主义论','论联合政府','关于建国以来党的若干历史问题的决议','中华人民共和国宪法','三民主义','新三民主义','毛泽东思想','邓小平理论','三个代表','科学发展观','习近平新时代中国特色社会主义思想','两个务必','两个确立','两个维护','八字方针','双百方针','一国两制','四个全面','五位一体','中国式现代化'] },
+  p:{ label:'关键人物', words:['林则徐','魏源','洪秀全','李鸿章','曾国藩','左宗棠','赫德','康有为','梁启超','谭嗣同','严复','孙中山','袁世凯','宋教仁','陈独秀','李大钊','鲁迅','胡适','毛泽东','周恩来','刘少奇','朱德','邓小平','蒋介石','张学良','杨虎城','江泽民','胡锦涛','习近平','瓦德西'] },
+  h:{ label:'题眼 / 易错', words:['实质','根本目的','根本原因','直接原因','最主要','标志','转折点','开端','起点','首次','第一次','决定性','关键','核心','中心','主体','性质','前提','基础','不属于','不正确','不包括','除外','错误','基本特征','历史任务','主要矛盾','出发点和落脚点','根本保证','重中之重'] }
+};
+const KP_CLS_ORDER = ['h','c','p','e','y'];
+const kpView = { focus:'', query:'', showAll:false, showAllPoints:false,
+  revealed:new Set(), known:new Set(), again:new Set(), mdExpand:new Set(), mdCollapsed:new Set(),
+  detailOn:new Set(), detailOff:new Set() };
+let kpCache = null, kpReCacheKey = null, kpReCache = null, kpWordMap = null, kpDragMoved = false;
+function kpEscRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function kpBuildMap(){
+  if(kpWordMap) return kpWordMap;
+  const map = {};
+  Object.keys(KP_KW).forEach(cls => KP_KW[cls].words.forEach(w => { if(!map[w]) map[w] = cls; }));
+  kpWordMap = map;
+  return map;
+}
+function kpClassOf(w){
+  const map = kpBuildMap();
+  if(map[w]) return map[w];
+  if(/^(18|19|20)\d{2}年(\d{1,2}月)?$|^\d{1,2}世纪(\d{0,2}年代?)?$/.test(w)) return 'y';
+  return 'c';
+}
+function kpRegex(extra){
+  const key = extra || '';
+  if(kpReCache && kpReCacheKey === key) return kpReCache;
+  const words = Object.keys(kpBuildMap()).slice();
+  if(key && !kpWordMap[key]) words.push(key);
+  words.sort((a,b) => b.length - a.length);
+  const pat = words.map(kpEscRe).join('|') + '|(?:18|19|20)\\d{2}年(?:\\d{1,2}月)?|\\d{1,2}世纪(?:\\d{0,2}年代?)?';
+  kpReCache = new RegExp(pat, 'g'); kpReCacheKey = key;
+  return kpReCache;
+}
+function kpHl(text, extra){
+  if(!uiPref.kpHl && !extra) return esc(text || '');
+  const str = String(text || '');
+  if(!str) return '';
+  const re = kpRegex(extra || '');
+  re.lastIndex = 0;
+  let out = '', last = 0, m;
+  while((m = re.exec(str)) !== null){
+    if(!m[0]){ re.lastIndex++; continue; }
+    out += esc(str.slice(last, m.index));
+    const w = m[0];
+    const cls = (extra && w.toLowerCase() === extra.toLowerCase()) ? 's' : kpClassOf(w);
+    const st = kpView.focus === w ? ' focus' : (kpView.focus ? ' dim' : '');
+    out += `<mark class="kw kw-${cls}${st}" data-kw="${esc(w)}">${esc(w)}</mark>`;
+    last = m.index + w.length;
+  }
+  out += esc(str.slice(last));
+  return out;
+}
+/* 题目文本（题干/选项）关键词高亮：与知识点同一词表，但不叠加聚焦淡化；noH 时跳过题眼词（选项里「错误」等易误读） */
+function qHl(text, noH){
+  if(!uiPref.kpHl) return esc(text == null ? '' : text);
+  const str = String(text == null ? '' : text);
+  if(!str) return '';
+  const re = kpRegex('');
+  re.lastIndex = 0;
+  let out = '', last = 0, m;
+  while((m = re.exec(str)) !== null){
+    if(!m[0]){ re.lastIndex++; continue; }
+    out += esc(str.slice(last, m.index));
+    const w = m[0], cls = kpClassOf(w);
+    if(noH && cls === 'h') out += esc(w);
+    else out += `<mark class="kw kw-${cls}" data-kw="${esc(w)}">${esc(w)}</mark>`;
+    last = m.index + w.length;
+  }
+  out += esc(str.slice(last));
+  return out;
+}
 function uiSave(){ try { localStorage.setItem(UI_STORE, JSON.stringify({ view: state.view, pickerOpen: state.pickerOpen, shuffleOpts: state.shuffleOpts, bookPaper: state.bookPaper, bookType: state.bookType, theme: uiPref.theme, size: uiPref.size, spacing: uiPref.spacing, kpHl: uiPref.kpHl, kpWrong: uiPref.kpWrong, kpTopic: uiPref.kpTopic, kpOrder: uiPref.kpOrder, kpHidden: uiPref.kpHidden, kpCover: uiPref.kpCover, kpMode: uiPref.kpMode, kpDetail: uiPref.kpDetail, autoNext: uiPref.autoNext, autoDelay: uiPref.autoDelay, autoWrong: uiPref.autoWrong })); } catch(e) {} }
 function applyDisplay(){
   const r = document.documentElement;
@@ -1556,7 +1634,7 @@ function render(){
       if(ansLetters.includes(k)) cls += ' correct';
       else if(isSel) cls += ' wrong';
     } else if(isSel) cls += ' sel';
-    return `<div class="${cls}" data-k="${k}"><span class="key">${k}</span><span class="txt">${esc(v)}</span></div>`;
+    return `<div class="${cls}" data-k="${k}"><span class="key">${k}</span><span class="txt">${qHl(v, true)}</span></div>`;
   }).join('');
 
   const r = saved.rec[q.id];
@@ -1616,7 +1694,7 @@ function render(){
   card.innerHTML = `
     <div class="qhead"><span class="qno">#${q.id} · ${q.type}${state.paper && state.filter!=='wrong' ? ' · 第'+String(state.paper).padStart(2,'0')+'套' : ''}${wbTag}</span>
       <span>${modeTag}第 ${state.idx+1} / ${arr.length} 题</span></div>
-    <p class="qstem">${esc(q.stem)}</p>
+    <p class="qstem">${qHl(q.stem)}</p>
     <div class="opts">${optHtml}</div>
     <div class="actions">
       ${!shown ? `<button class="btn primary" id="btnSubmit">提交答案</button>`
@@ -1801,12 +1879,12 @@ function renderFlip(){
   const body = fc.flipped
     ? `<div class="fc-tag">背面 · 答案与解析</div>
        <div class="fc-ans">正确答案：${esc(ansLabel(q))}</div>
-       <div class="fc-opts">${opts.map(([k,v]) => `<div class="opt ${q.ans.includes(k)?'correct':''}"><span class="key">${k}</span><span class="txt">${esc(v)}</span></div>`).join('')}</div>
+       <div class="fc-opts">${opts.map(([k,v]) => `<div class="opt ${q.ans.includes(k)?'correct':''}"><span class="key">${k}</span><span class="txt">${qHl(v, true)}</span></div>`).join('')}</div>
        ${q.exp ? `<div class="fc-exp"><span class="exp-tag">解析</span>${esc(q.exp)}</div>` : ''}
        ${noteOf(id) ? `<div class="fc-note-box"><span class="exp-tag">我的笔记</span>${esc(noteOf(id))}</div>` : ''}
        <div class="fc-hint">点击卡片返回正面 · <kbd>空格</kbd> 翻面 · <kbd>←</kbd><kbd>→</kbd> 切题</div>`
     : `<div class="fc-tag">正面 · 先自己回想答案</div>
-       <div class="fc-stem">${esc(q.stem)}</div>
+       <div class="fc-stem">${qHl(q.stem)}</div>
        <div class="fc-hint">点击卡片或按 <kbd>空格</kbd> 翻面看答案 · <kbd>←</kbd><kbd>→</kbd> 切题</div>`;
   box.innerHTML = `
     <div class="fc-head">
@@ -1916,7 +1994,7 @@ function renderBook(){
       : `<span style="color:var(--muted)">下次复习 ${fmtTime(nx)}</span>`;
     const detail = `<div class="bdetail" style="display:none">
         <div class="ansline"><span class="ans-txt">正确答案：${esc(ansLabel(q))}</span> · 累计答错 ${r.w} 次${r.r ? ' · 累计答对 '+r.r+' 次' : ''} · 当前连对 ${r.s}/${need} 次</div>
-        ${opts.map(([k,v]) => `<div class="opt ${q.ans.includes(k)?'correct':''}"><span class="key">${k}</span><span class="txt">${esc(v)}</span></div>`).join('')}
+        ${opts.map(([k,v]) => `<div class="opt ${q.ans.includes(k)?'correct':''}"><span class="key">${k}</span><span class="txt">${qHl(v, true)}</span></div>`).join('')}
         ${q.exp ? `<div class="exp"><span class="exp-tag">解析</span>${esc(q.exp)}</div>` : ''}
         ${noteOf(id) ? `<div class="bnote"><span class="exp-tag">我的笔记</span>${esc(noteOf(id))}</div>` : ''}
       </div>`;
@@ -1931,7 +2009,7 @@ function renderBook(){
         ${revTag}
         <span class="btime">${r.t ? '最近答错 ' + fmtTime(r.t) : '旧版刷题记录导入'}</span>
       </div>
-      <div class="bstem">${esc(q.stem)}</div>
+      <div class="bstem">${qHl(q.stem)}</div>
       <div class="bacts">
         <button class="btn sm primary" data-act="redo">重做这道</button>
         <button class="btn sm" data-act="toggle">答案 / 解析</button>
@@ -2077,7 +2155,7 @@ function rtQuestionHtml(id, num, isResult){
     let cls = 'opt';
     if(isResult){ cls += ' disabled'; if(ans.includes(k)) cls += ' correct'; else if(sel.includes(k)) cls += ' wrong'; }
     else if(sel.includes(k)) cls += ' sel';
-    return `<div class="${cls}" data-k="${esc(k)}"><span class="key">${esc(k)}</span><span class="txt">${esc(v)}</span></div>`;
+    return `<div class="${cls}" data-k="${esc(k)}"><span class="key">${esc(k)}</span><span class="txt">${qHl(v, true)}</span></div>`;
   }).join('');
   const r = saved.rec[id], need = masterN();
   const fb = isResult ? `<div class="eq-fb">
@@ -2088,7 +2166,7 @@ function rtQuestionHtml(id, num, isResult){
     </div>` : '';
   return `<div class="ex-q" data-id="${id}">
     <div class="eq-head"><span class="eq-no">${num}.</span><span>${q.type} · 题库 #${id}${r ? ` · 历史错 ${r.w} 次` : ''}</span></div>
-    <p class="eq-stem">${esc(q.stem)}</p>
+    <p class="eq-stem">${qHl(q.stem)}</p>
     <div class="opts">${opts}</div>${fb}
   </div>`;
 }
@@ -2538,7 +2616,7 @@ document.getElementById('inpSearch').oninput = e => {
   searchHits = all.slice(0, 30);
   const head = `<div style="font-size:11px;color:var(--muted);margin-bottom:5px">共 ${all.length} 条匹配${all.length > 30 ? '（显示前 30 条）' : ''} · 回车跳到第一条</div>`;
   box.innerHTML = searchHits.length ? head + searchHits.map(q =>
-    `<div class="res" data-id="${q.id}"><b>#${q.id} · ${q.type}${inBook(q.id) ? ' · 错题本' : ''}</b>${esc(q.stem)}</div>`
+    `<div class="res" data-id="${q.id}"><b>#${q.id} · ${q.type}${inBook(q.id) ? ' · 错题本' : ''}</b>${qHl(q.stem)}</div>`
   ).join('') : '<div style="font-size:12px;color:var(--muted)">没有匹配的题目</div>';
   box.querySelectorAll('.res').forEach(el => el.onclick = () => jumpTo(Number(el.dataset.id)));
 };
@@ -2949,7 +3027,7 @@ function exQuestionHtml(item, num, isResult){
       if(ans.includes(k)) oc += ' correct';
       else if(sel.includes(k)) oc += ' wrong';
     } else if(sel.includes(k)) oc += ' sel';
-    return `<div class="${oc}" data-k="${esc(k)}"><span class="key">${esc(k)}</span><span class="txt">${esc(v)}</span></div>`;
+    return `<div class="${oc}" data-k="${esc(k)}"><span class="key">${esc(k)}</span><span class="txt">${qHl(v, true)}</span></div>`;
   }).join('');
   const fb = isResult ? `<div class="eq-fb">
       <span class="${right?'good':'bad'}">${right?'✓ 回答正确':'✗ 回答错误'} · 得 ${earned}/${item.pts} 分</span> ·
@@ -2961,7 +3039,7 @@ function exQuestionHtml(item, num, isResult){
       <span>${q.type} · 题库 #${item.id}</span>
       ${!isResult ? `<button class="btn sm eq-mark" data-act="mark">${ex.marked[item.id]?'★ 已标记':'☆ 标记'}</button>` : ''}
     </div>
-    <p class="eq-stem">${esc(q.stem)}</p>
+    <p class="eq-stem">${qHl(q.stem)}</p>
     <div class="opts">${opts}</div>
     ${fb}
   </div>`;
@@ -3447,61 +3525,6 @@ const KP_TOPICS = [
   ['新时代与百年奋斗','2012—至今','新时代思想、百年决议与中国式现代化','#9333ea',
    ['习近平','新时代','十九大','二十大','十九届六中全会','百年奋斗','两个确立','两个维护','中国式现代化','中华民族伟大复兴','新发展理念','共同富裕','脱贫攻坚','全面小康','党史','人类命运共同体','一带一路','乡村振兴','全面深化改革','全面依法治国','全面从严治党','四个全面','五位一体','国家安全','生态文明','高质量发展','新质生产力','全过程人民民主','自我革命','第二个答案','党中央的核心']]
 ];
-const KP_KW = {
-  y:{ label:'年代时间', words:['19世纪','20世纪','清末','民国初年','新中国成立初期','改革开放初期','党的十八大以来','新民主主义革命时期','社会主义革命和建设时期'] },
-  e:{ label:'历史事件', words:['鸦片战争','第二次鸦片战争','甲午战争','八国联军侵华','太平天国','洋务运动','戊戌维新','辛亥革命','五四运动','新文化运动','北伐战争','南昌起义','秋收起义','长征','九一八事变','西安事变','卢沟桥事变','全面抗战','抗日战争','解放战争','土地改革','抗美援朝','大跃进','人民公社','文化大革命','改革开放','香港回归','澳门回归','加入世贸','脱贫攻坚','反腐败斗争','国民革命','三大改造','一五计划','五四','护国运动','护法运动','百日维新','公车上书','开国大典','百团大战','台儿庄战役','平型关大捷','重庆谈判','渡江战役'] },
-  c:{ label:'会议文献', words:['中共一大','中共二大','八七会议','古田会议','遵义会议','瓦窑堡会议','洛川会议','中共七大','七届二中全会','中共八大','十一届三中全会','十一届六中全会','十二届三中全会','十四大','十五大','十六大','十七大','十八大','十九大','二十大','十九届六中全会','第一届全国人民代表大会','南京条约','天津条约','北京条约','马关条约','辛丑条约','天朝田亩制度','资政新篇','中华民国临时约法','共同纲领','1954年宪法','双十协定','论持久战','新民主主义论','论联合政府','关于建国以来党的若干历史问题的决议','中华人民共和国宪法','三民主义','新三民主义','毛泽东思想','邓小平理论','三个代表','科学发展观','习近平新时代中国特色社会主义思想','两个务必','两个确立','两个维护','八字方针','双百方针','一国两制','四个全面','五位一体','中国式现代化'] },
-  p:{ label:'关键人物', words:['林则徐','魏源','洪秀全','李鸿章','曾国藩','左宗棠','赫德','康有为','梁启超','谭嗣同','严复','孙中山','袁世凯','宋教仁','陈独秀','李大钊','鲁迅','胡适','毛泽东','周恩来','刘少奇','朱德','邓小平','蒋介石','张学良','杨虎城','江泽民','胡锦涛','习近平','瓦德西'] },
-  h:{ label:'题眼 / 易错', words:['实质','根本目的','根本原因','直接原因','最主要','标志','转折点','开端','起点','首次','第一次','决定性','关键','核心','中心','主体','性质','前提','基础','不属于','不正确','不包括','除外','错误','基本特征','历史任务','主要矛盾','出发点和落脚点','根本保证','重中之重'] }
-};
-const KP_CLS_ORDER = ['h','c','p','e','y'];
-const kpView = { focus:'', query:'', showAll:false, showAllPoints:false,
-  revealed:new Set(), known:new Set(), again:new Set(), mdExpand:new Set(), mdCollapsed:new Set(),
-  detailOn:new Set(), detailOff:new Set() };
-let kpCache = null, kpReCacheKey = null, kpReCache = null, kpWordMap = null, kpDragMoved = false;
-function kpEscRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-function kpBuildMap(){
-  if(kpWordMap) return kpWordMap;
-  const map = {};
-  Object.keys(KP_KW).forEach(cls => KP_KW[cls].words.forEach(w => { if(!map[w]) map[w] = cls; }));
-  kpWordMap = map;
-  return map;
-}
-function kpClassOf(w){
-  const map = kpBuildMap();
-  if(map[w]) return map[w];
-  if(/^(18|19|20)\d{2}年(\d{1,2}月)?$|^\d{1,2}世纪(\d{0,2}年代?)?$/.test(w)) return 'y';
-  return 'c';
-}
-function kpRegex(extra){
-  const key = extra || '';
-  if(kpReCache && kpReCacheKey === key) return kpReCache;
-  const words = Object.keys(kpBuildMap()).slice();
-  if(key && !kpWordMap[key]) words.push(key);
-  words.sort((a,b) => b.length - a.length);
-  const pat = words.map(kpEscRe).join('|') + '|(?:18|19|20)\\d{2}年(?:\\d{1,2}月)?|\\d{1,2}世纪(?:\\d{0,2}年代?)?';
-  kpReCache = new RegExp(pat, 'g'); kpReCacheKey = key;
-  return kpReCache;
-}
-function kpHl(text, extra){
-  if(!uiPref.kpHl && !extra) return esc(text || '');
-  const str = String(text || '');
-  if(!str) return '';
-  const re = kpRegex(extra || '');
-  re.lastIndex = 0;
-  let out = '', last = 0, m;
-  while((m = re.exec(str)) !== null){
-    if(!m[0]){ re.lastIndex++; continue; }
-    out += esc(str.slice(last, m.index));
-    const w = m[0];
-    const cls = (extra && w.toLowerCase() === extra.toLowerCase()) ? 's' : kpClassOf(w);
-    const st = kpView.focus === w ? ' focus' : (kpView.focus ? ' dim' : '');
-    out += `<mark class="kw kw-${cls}${st}" data-kw="${esc(w)}">${esc(w)}</mark>`;
-    last = m.index + w.length;
-  }
-  out += esc(str.slice(last));
-  return out;
-}
 function kpYear(txt){
   const m = txt.match(/(18\d{2}|19\d{2}|20[0-2]\d)\s*年/);
   return m ? Number(m[1]) : 0;
